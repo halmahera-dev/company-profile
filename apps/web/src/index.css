@@ -17,7 +17,7 @@
 @custom-variant active (&:active, &[data-preview~="active"]);
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has([data-page="profile"]) {
+  html:has([data-page="profile"], [data-page="home"]) {
     scroll-behavior: smooth;
   }
 }

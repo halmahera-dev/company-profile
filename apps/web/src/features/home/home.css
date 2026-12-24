@@ -1,0 +1,175 @@
+/* The content is 1088px wide, the same as on the team page. */
+[data-page="home"] {
+  --home-margin: max(80px, calc(50% - 544px));
+}
+
+.home-display {
+  font-size: 64px;
+  font-weight: 510;
+  line-height: 64px;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home-headline {
+  font-size: 48px;
+  font-weight: 510;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.home-column {
+  padding-inline: var(--home-margin);
+}
+
+@media (max-width: 1000px) {
+  [data-page="home"] {
+    --home-margin: 28px;
+  }
+
+  .home-display {
+    font-size: 48px;
+    line-height: 50px;
+  }
+
+  .home-headline {
+    font-size: 34px;
+    line-height: 38px;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-page="home"] {
+    --home-margin: 20px;
+  }
+
+  .home-display {
+    font-size: 38px;
+    line-height: 41px;
+  }
+}
+
+.home-header {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 40px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  translate: -50% 0;
+  transition:
+    translate 260ms var(--ease-in-out),
+    opacity 200ms var(--ease-out);
+}
+
+.home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+    translate: -50% 0;
+  }
+}
+
+.crew {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-top: 101px;
+  padding-inline: var(--home-margin);
+}
+
+.crew-horizon {
+  position: absolute;
+  top: 296px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+.crew-member {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.crew-member img {
+  width: 96px;
+  height: 200px;
+  translate: 0 var(--drop);
+}
+
+/* On a light page the white people turn dark and the signs above them keep their hue. */
+html:not(.dark) .crew-member img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.crew-member p {
+  margin-top: 99px;
+}
+
+/* The people stand on the curve, so the outer ones stand lower. On a wide screen the curve is flatter under them. */
+.crew {
+  --outer-drop: clamp(4px, 34px - 1.4vw, 17px);
+}
+
+.crew-member:nth-of-type(1),
+.crew-member:nth-of-type(5) {
+  --drop: var(--outer-drop);
+}
+
+.crew-member:nth-of-type(2),
+.crew-member:nth-of-type(4) {
+  --drop: calc(var(--outer-drop) / 4);
+}
+
+@media (max-width: 1000px) {
+  .crew {
+    padding-inline: 0;
+  }
+
+  .crew-horizon {
+    object-fit: cover;
+  }
+
+  .crew-member:nth-of-type(1),
+  .crew-member:nth-of-type(5) {
+    --drop: 4px;
+  }
+
+  .crew-member:nth-of-type(2),
+  .crew-member:nth-of-type(4) {
+    --drop: 1px;
+  }
+}
+
+@media (max-width: 639px) {
+  .crew {
+    padding-top: 64px;
+    padding-inline: 8px;
+  }
+
+  .crew-horizon {
+    top: 180px;
+  }
+
+  .crew-member img {
+    width: 58px;
+    height: 121px;
+  }
+
+  .crew-member p {
+    margin-top: 48px;
+  }
+}

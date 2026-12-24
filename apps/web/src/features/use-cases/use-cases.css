@@ -1,0 +1,214 @@
+.chapter {
+  display: grid;
+  gap: 56px;
+  padding-block: 56px;
+  scroll-margin-top: 40px;
+}
+
+.chapter:not([data-layout="wide"]) {
+  grid-template-columns: 520fr 512fr;
+}
+
+.chapter[data-layout="photo-last"] .chapter-photo {
+  order: 1;
+}
+
+.chapter-photo {
+  position: relative;
+  height: 600px;
+  padding: 26px 28px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: var(--foreground);
+  background-color: var(--card);
+}
+
+.chapter-photo .letter-photo {
+  border-radius: inherit;
+}
+
+.chapter-question {
+  position: relative;
+  max-width: 340px;
+  margin-top: 6px;
+  font-size: 36px;
+  font-weight: 510;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.chapter-title {
+  font-size: 28px;
+  font-weight: 510;
+  line-height: 33px;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.chapter-answer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+}
+
+.chapter[data-layout="wide"] {
+  gap: 32px;
+}
+
+.chapter[data-layout="wide"] .chapter-photo {
+  height: 480px;
+}
+
+.chapter[data-layout="wide"] .chapter-question {
+  max-width: 430px;
+  font-size: 44px;
+  line-height: 48px;
+}
+
+.chapter[data-layout="wide"] .chapter-answer {
+  display: grid;
+  grid-template-columns: 520fr 512fr;
+  gap: 32px 56px;
+  align-items: start;
+}
+
+/* How each photo is cropped. See letter-photo.css. */
+#government {
+  --zoom: 1.9;
+  --at-x: 0.66;
+  --at-y: 0.62;
+}
+
+#hospitals {
+  --zoom: 1.04;
+  --at-x: 0.5;
+  --at-y: 0.6;
+}
+
+#freight {
+  --zoom: 1.12;
+  --at-x: 0.52;
+  --at-y: 0.66;
+}
+
+#distributors {
+  --zoom: 1.5;
+  --cover: 1.36;
+  --at-x: 0.7;
+  --at-y: 0.7;
+}
+
+#exporters {
+  --zoom: 1.5;
+  --at-x: 0.5;
+  --at-y: 0.68;
+}
+
+.example-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 318px;
+  padding: 18px;
+}
+
+.farm-map {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+}
+
+.farm-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--rule);
+  mask: url("/use-cases/farm-hills.svg") center / cover;
+}
+
+.farm-dot {
+  position: absolute;
+  top: calc(var(--down) * 86% + 7%);
+  left: calc(var(--across) * 92% + 4%);
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 999px;
+  translate: -50% -50%;
+}
+
+.farm-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--muted-foreground);
+  transition: background-color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .farm-dot:hover::before {
+    background-color: var(--foreground);
+  }
+}
+
+.farm-dot[aria-pressed="true"]::before {
+  background-color: var(--brand);
+  scale: 1.5;
+}
+
+.farm-dot:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+@media (max-width: 1000px) {
+  .chapter:is([data-layout]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 36px;
+    scroll-margin-top: 60px;
+  }
+
+  .chapter[data-layout="photo-last"] .chapter-photo {
+    order: 0;
+  }
+
+  .chapter-photo {
+    height: min(118vw, 560px);
+  }
+
+  .chapter[data-layout="wide"] .chapter-photo {
+    height: min(84vw, 460px);
+  }
+
+  .chapter[data-layout="wide"] .chapter-answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .chapter-photo {
+    padding: 18px;
+  }
+
+  .chapter-question,
+  .chapter[data-layout="wide"] .chapter-question {
+    max-width: 270px;
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .chapter-title {
+    font-size: 25px;
+    line-height: 30px;
+  }
+
+  .example-screen {
+    min-height: 300px;
+    padding: 16px 8px;
+  }
+}

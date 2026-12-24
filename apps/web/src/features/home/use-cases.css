@@ -1,0 +1,153 @@
+.use-case-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 330px);
+  grid-template-areas:
+    "government government hospitals freight"
+    "distributors exporters hospitals freight";
+  gap: 10px;
+}
+
+.use-case-cards [data-card="government"] {
+  --zoom: 2;
+  --at-x: 0.68;
+  --at-y: 0.6;
+  grid-area: government;
+}
+
+.use-case-cards [data-card="hospitals"] {
+  --zoom: 1.04;
+  --at-x: 0.5;
+  --at-y: 0.56;
+  grid-area: hospitals;
+}
+
+.use-case-cards [data-card="freight"] {
+  --zoom: 1.12;
+  --at-x: 0.5;
+  --at-y: 0.64;
+  grid-area: freight;
+}
+
+.use-case-cards [data-card="distributors"] {
+  --zoom: 1.75;
+  --at-x: 0.5;
+  --at-y: 0.66;
+  grid-area: distributors;
+}
+
+.use-case-cards [data-card="exporters"] {
+  --zoom: 1.55;
+  --at-x: 0.5;
+  --at-y: 0.68;
+  grid-area: exporters;
+}
+
+.use-case-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--foreground);
+  background-color: var(--card);
+  transition: scale 160ms var(--ease-out);
+}
+
+.use-case-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.use-case-card .letter-photo {
+  border-radius: inherit;
+}
+
+.use-case-card-industry,
+.use-case-card-question {
+  position: relative;
+}
+
+.use-case-card-industry {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--body);
+}
+
+.use-case-card-question {
+  max-width: 205px;
+  margin-top: 6px;
+  font-size: 23px;
+  font-weight: 510;
+  line-height: 27px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+[data-card="government"] .use-case-card {
+  padding: 22px 24px;
+}
+
+[data-card="government"] .use-case-card-question {
+  max-width: 300px;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.028em;
+}
+
+@media (max-width: 1000px) {
+  .use-case-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 300px repeat(2, max(270px, 37vw)) 300px;
+    grid-template-areas:
+      "government government"
+      "hospitals distributors"
+      "hospitals exporters"
+      "freight freight";
+  }
+
+  /* This card is wide here, so the person moves aside for the text. */
+  .use-case-cards [data-card="distributors"] {
+    --zoom: 2.1;
+    --cover: 1.36;
+    --at-x: 0.7;
+    --at-y: 0.8;
+  }
+}
+
+@media (max-width: 639px) {
+  .use-case-cards {
+    grid-template-rows: repeat(4, 250px);
+    gap: 8px;
+  }
+
+  .use-case-cards [data-card="distributors"] {
+    --zoom: 1.75;
+    --cover: 1.04;
+    --at-x: 0.5;
+    --at-y: 0.66;
+  }
+
+  .use-case-card {
+    padding: 14px 12px 14px 14px;
+  }
+
+  .use-case-card-industry {
+    font-size: 12px;
+  }
+
+  .use-case-card-question {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  [data-card="government"] .use-case-card {
+    padding: 16px;
+  }
+
+  [data-card="government"] .use-case-card-question {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}

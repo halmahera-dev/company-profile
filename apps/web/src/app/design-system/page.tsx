@@ -25,7 +25,7 @@ export default function DesignSystemPage() {
   return (
     <div id="top" className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-40 px-4 pt-4">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border glass py-2 pr-2 pl-6">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full glass py-2 pr-2 pl-6">
           <Link href="/" className="flex items-center gap-2 font-heading text-sm font-semibold">
             Halmahera
           </Link>
@@ -62,7 +62,7 @@ export default function DesignSystemPage() {
         <FoundationsSection />
         <LazyDesignSystemSections />
       </main>
-      <Toaster richColors />
+      <Toaster />
     </div>
   );
 }

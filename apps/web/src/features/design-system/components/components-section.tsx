@@ -118,7 +118,12 @@ import {
   TableRow,
 } from "@halmahera/ui/components/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@halmahera/ui/components/tabs";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@halmahera/ui/components/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@halmahera/ui/components/tooltip";
 import { InboxIcon, Leaf01Icon, Notification01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
@@ -357,6 +362,16 @@ export function ComponentsSection() {
               <AlertTitle>Rain on Thursday</AlertTitle>
               <AlertDescription>Plant the seedlings before Wednesday evening.</AlertDescription>
             </Alert>
+            <Alert variant="success">
+              <HugeiconsIcon icon={Notification01Icon} />
+              <AlertTitle>Plan saved</AlertTitle>
+              <AlertDescription>Your team can see it now.</AlertDescription>
+            </Alert>
+            <Alert variant="warning">
+              <HugeiconsIcon icon={Notification01Icon} />
+              <AlertTitle>Water is low in Sawah Barat</AlertTitle>
+              <AlertDescription>Open the north gate before Friday.</AlertDescription>
+            </Alert>
             <Alert variant="destructive">
               <HugeiconsIcon icon={Notification01Icon} />
               <AlertTitle>Pest report in Sawah Timur</AlertTitle>
@@ -470,12 +485,14 @@ export function ComponentsSection() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Tooltip>
-            <TooltipTrigger render={<Button variant="secondary" />}>
-              Hover for tooltip
-            </TooltipTrigger>
-            <TooltipContent>Works</TooltipContent>
-          </Tooltip>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="secondary" />}>
+                Hover for tooltip
+              </TooltipTrigger>
+              <TooltipContent>Works</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
 
           <HoverCard>
             <HoverCardTrigger render={<Button variant="link" />}>@koperasi-makmur</HoverCardTrigger>

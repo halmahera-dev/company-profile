@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@halmahera/ui/components/badge";
+import { Badge, BadgeMarker } from "@halmahera/ui/components/badge";
 import { Button } from "@halmahera/ui/components/button";
 import { ButtonGroup, ButtonGroupSeparator } from "@halmahera/ui/components/button-group";
 import { Checkbox } from "@halmahera/ui/components/checkbox";
@@ -54,7 +54,17 @@ const buttonVariants = [
   "link",
 ] as const;
 
-const badgeVariants = ["default", "brand", "secondary", "outline", "destructive"] as const;
+const badgeVariants = [
+  "default",
+  "brand",
+  "secondary",
+  "outline",
+  "success",
+  "warning",
+  "destructive",
+  "info",
+  "ghost",
+] as const;
 
 const cropItems = [
   { label: "Rice (IR64)", value: "rice" },
@@ -140,15 +150,33 @@ export function ControlsSection() {
           </ShowcaseBlock>
         </div>
 
-        <ShowcaseBlock title="Badge" description="Pills for status. Red only for urgency.">
+        <ShowcaseBlock
+          title="Badge"
+          description="Pills for status. A square mark always has a word beside it."
+        >
           <div className="flex flex-wrap items-center gap-2">
             {badgeVariants.map((variant) => (
               <Badge key={variant} variant={variant}>
                 {variant}
               </Badge>
             ))}
-            <Badge variant="destructive">1 spot left!</Badge>
-            <Badge variant="brand">Ready to harvest</Badge>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="success">
+              <BadgeMarker />
+              Planted
+            </Badge>
+            <Badge variant="warning">
+              <BadgeMarker />
+              Water is low
+            </Badge>
+            <Badge variant="destructive">
+              <BadgeMarker />1 spot left!
+            </Badge>
+            <Badge variant="brand">
+              <BadgeMarker />
+              Ready to harvest
+            </Badge>
           </div>
         </ShowcaseBlock>
       </ShowcaseSection>

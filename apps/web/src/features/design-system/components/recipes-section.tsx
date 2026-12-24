@@ -121,7 +121,7 @@ export function RecipesSection() {
           title="Floating navbar"
           description="Glass bar with a hairline edge, ghost links, and an ink CTA."
         >
-          <nav className="flex items-center justify-between gap-4 rounded-full border glass px-4 py-3 sm:px-8">
+          <nav className="flex items-center justify-between gap-4 rounded-full glass px-4 py-3 sm:px-8">
             <span className="font-heading text-lg font-medium tracking-tight">One Field</span>
             <div className="hidden items-center gap-1 md:flex">
               <Button variant="ghost">Fields</Button>

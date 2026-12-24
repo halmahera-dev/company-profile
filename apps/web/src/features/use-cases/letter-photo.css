@@ -1,0 +1,63 @@
+/*
+ * The frame that uses a photo sets how it is cropped:
+ * --zoom is the photo's height as a share of the frame's height,
+ * --cover is its smallest width as a share of the frame's width,
+ * --at-x and --at-y are where the photo's focus point stands in the frame.
+ */
+.letter-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container: letter-photo / size;
+}
+
+.letter-photo img {
+  --photo-height: max(var(--zoom) * 100cqh, var(--cover, 1.04) * 100cqw / var(--ratio));
+  --photo-width: calc(var(--photo-height) * var(--ratio));
+  position: absolute;
+  top: min(
+    0px,
+    max(100cqh - var(--photo-height), var(--at-y) * 100cqh - var(--focus-y) * var(--photo-height))
+  );
+  left: min(
+    0px,
+    max(100cqw - var(--photo-width), var(--at-x) * 100cqw - var(--focus-x) * var(--photo-width))
+  );
+  width: var(--photo-width);
+  max-width: none;
+  height: var(--photo-height);
+  filter: brightness(var(--brightness));
+}
+
+.letter-photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A shade keeps the text on the photo readable. The hairline is on top of it. */
+.letter-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
+  background: linear-gradient(#08090aeb, #08090a96 50%, #08090a00) top / 100% min(60%, 300px)
+    no-repeat;
+}
+
+.letter-photo[data-surface="card"]::after {
+  background:
+    linear-gradient(#08090aeb, #08090a9e 50%, #08090a00) top / 100% min(72%, 240px) no-repeat,
+    linear-gradient(#08090a00, #08090a80) bottom / 100% 90px no-repeat;
+}
+
+/* The opening quote stands outside the text edge, so the first letter lines up with the line below. */
+.hanging-quote {
+  text-indent: -0.34em;
+}
+
+.hanging-quote-small {
+  text-indent: -0.45em;
+}

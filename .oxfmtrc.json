@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "tabWidth": 2,
+  "ignorePatterns": ["apps/web/public/home/software-engine.json"],
   "sortTailwindcss": {
     "stylesheet": "./packages/ui/src/styles/globals.css",
     "functions": ["clsx", "cn", "cva"],
