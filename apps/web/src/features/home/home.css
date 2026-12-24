@@ -1,9 +1,3 @@
-/* The home page is always dark. This also colours the overscroll area and the scrollbar. */
-html:has([data-page="home"]) {
-  color-scheme: dark;
-  background-color: #08090a;
-}
-
 /* The content is 1088px wide, the same as on the team page. */
 [data-page="home"] {
   --home-margin: max(80px, calc(50% - 544px));
@@ -62,6 +56,7 @@ html:has([data-page="home"]) {
   left: 50%;
   z-index: 30;
   display: flex;
+  gap: 4px;
   align-items: center;
   height: 40px;
   padding: 4px 6px;
@@ -113,6 +108,11 @@ html:has([data-page="home"]) {
   width: 96px;
   height: 200px;
   translate: 0 var(--drop);
+}
+
+/* On a light page the white people turn dark and the signs above them keep their hue. */
+html:not(.dark) .crew-member img {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .crew-member p {

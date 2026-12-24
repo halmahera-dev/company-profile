@@ -10,9 +10,24 @@ export const DOT_COUNT = 2600;
 
 export type Color = [number, number, number];
 
-export const INK: Color = [247, 248, 248];
 const ROSE: Color = [255, 35, 87];
 const INDIGO: Color = [97, 95, 255];
+
+interface Palette {
+  ink: Color;
+  line: Color;
+  isLight: boolean;
+}
+
+const nightPalette: Palette = { ink: [247, 248, 248], line: [208, 211, 217], isLight: false };
+const dayPalette: Palette = { ink: [38, 37, 30], line: [107, 103, 93], isLight: true };
+
+/* Dots keep the colour they are made with, so choose the palette before making them. */
+export let palette = nightPalette;
+
+export function choosePalette(isLight: boolean) {
+  palette = isLight ? dayPalette : nightPalette;
+}
 
 /* What a frame needs to know about the stage. Lengths ending in "px" are screen pixels, the rest are scene units. */
 export interface View {
@@ -116,7 +131,7 @@ function makeSkyDot(): Dot {
     x: 0,
     y: 0,
     size: 2,
-    color: INK,
+    color: palette.ink,
     alpha: 0.05 + 0.25 * random() ** 2,
     place(out, _time, view) {
       out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
@@ -154,7 +169,7 @@ export function makePersonCloud(): Cloud {
   const left = SCENE_CENTER - (5 * block) / 2;
   const top = HORIZON_Y - PERSON.length * block + 2;
   const dots: Dot[] = [];
-  const base = { size: 8, color: INK, alpha: 1, isPerson: true };
+  const base = { size: 8, color: palette.ink, alpha: 1, isPerson: true };
 
   PERSON.forEach(function addRow(row, rowIndex) {
     [...row].forEach(function addBlock(cell, columnIndex) {
@@ -226,7 +241,7 @@ export function makeGalaxyCloud(): Cloud {
       x: 0,
       y: 0,
       size: 3,
-      color: INK,
+      color: palette.ink,
       alpha: (0.95 - 0.62 * outward) * (0.4 + 0.6 * random()),
       place(out, time) {
         const angle = startAngle + time * 0.2;

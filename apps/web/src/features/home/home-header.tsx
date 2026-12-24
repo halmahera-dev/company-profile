@@ -30,12 +30,12 @@ function useHiddenOnScrollDown() {
   return isHidden;
 }
 
-export function HomeHeader() {
+export function HomeHeader({ currentPage }: { currentPage?: string }) {
   const isHidden = useHiddenOnScrollDown();
 
   return (
     <header data-hidden={isHidden} className="home-header">
-      <a href="#top" className="flex items-center gap-2 px-3 text-sm font-semibold">
+      <a href="/#top" className="flex items-center gap-2 px-3 text-sm font-semibold">
         <Mark className="size-5" />
         Halmahera
       </a>
@@ -47,7 +47,9 @@ export function HomeHeader() {
               variant="ghost"
               size="sm"
               nativeButton={false}
-              render={<a href={link.href} />}
+              render={
+                <a href={link.href} aria-current={link.href === currentPage ? "page" : undefined} />
+              }
             >
               {link.label}
             </Button>

@@ -1,7 +1,12 @@
 .story-track {
   --screen: 100svh;
+  --story-shadow: rgb(0 0 0 / 0.28);
   position: relative;
   height: calc(var(--screen) * var(--track-screens));
+}
+
+.dark .story-track {
+  --story-shadow: #000;
 }
 
 /* A link to a stop lands where the story has arrived there. */
@@ -51,19 +56,27 @@
 
 .story-window {
   border-radius: 1.2%;
-  box-shadow: 0 40px 120px #000;
+  box-shadow: 0 40px 120px var(--story-shadow);
 }
 
 .story-panel {
   overflow: hidden;
   border-radius: 12px;
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 24px 70px rgb(0 0 0 / 0.8);
+    0 0 0 1px var(--border),
+    0 24px 70px var(--story-shadow);
 }
 
 .story-engine svg {
   height: 100%;
+}
+
+.story-engine .e-name {
+  fill: var(--foreground);
+}
+
+.story-engine .e-say {
+  fill: var(--muted-foreground);
 }
 
 .story-beat {
@@ -318,6 +331,14 @@
   }
 
   .story-copy,
+  .story-engine .e-name {
+    fill: var(--foreground);
+  }
+
+  .story-engine .e-say {
+    fill: var(--muted-foreground);
+  }
+
   .story-beat {
     position: static;
     width: auto;

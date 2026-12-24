@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ThemeSwitch } from "@/components/theme-switch";
 import { pageLinks } from "@/features/home/links";
 import { Mark } from "@/features/mark/mark";
 import { contactEmail } from "@/features/profile/components/site-header";
@@ -27,9 +28,12 @@ export function HomeFooter() {
           </a>
         </nav>
       </div>
-      <a href={`mailto:${contactEmail}`} className={linkStyle}>
-        {contactEmail}
-      </a>
+      <div className="flex flex-wrap items-center gap-6">
+        <a href={`mailto:${contactEmail}`} className={linkStyle}>
+          {contactEmail}
+        </a>
+        <ThemeSwitch />
+      </div>
     </footer>
   );
 }

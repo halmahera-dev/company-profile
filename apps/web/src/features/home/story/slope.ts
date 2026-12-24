@@ -1,7 +1,6 @@
-import { type Cloud, type Dot, type View, fillCloud, INK, litBall, rgb } from "./dots";
+import { type Cloud, type Dot, type View, fillCloud, litBall, palette, rgb } from "./dots";
 import { mix, random, smooth } from "./math";
 
-const LINE_COLOR = [208, 211, 217] as [number, number, number];
 const LINE_COUNT = 44;
 const LINE_DOT_GAP = 3.2;
 const FULL_STAR_SIZE = 27;
@@ -76,7 +75,7 @@ function makeGroup(rows: string[], spot: number, shift: number): Dot[] {
           x: 0,
           y: 0,
           size: 1,
-          color: INK,
+          color: palette.ink,
           alpha: 1,
           place(out, _time, view) {
             const block = personBlockPx(view.isWide) / view.zoom;
@@ -99,7 +98,7 @@ function makeWavingArm(): Dot[] {
       x: 0,
       y: 0,
       size: 1,
-      color: INK,
+      color: palette.ink,
       alpha: 1,
       place(out, time, view) {
         const block = personBlockPx(view.isWide) / view.zoom;
@@ -151,7 +150,7 @@ function makeLineDot(): Dot {
     x: 0,
     y: 0,
     size: 1.3,
-    color: LINE_COLOR,
+    color: palette.line,
     alpha: lineAlpha(line) * 1.25,
     place(out, _time, view) {
       const column = Math.round((start * view.widthPx) / LINE_DOT_GAP);
@@ -187,7 +186,7 @@ export function paintSlope(view: View) {
   canvas.height = Math.round(view.heightPx * view.pixelRatio);
   const context = canvas.getContext("2d")!;
   const size = Math.max(1, Math.round(1.3 * view.pixelRatio));
-  context.fillStyle = rgb(LINE_COLOR);
+  context.fillStyle = rgb(palette.line);
 
   for (let line = 0; line < LINE_COUNT; line++) {
     for (let column = 0; column < view.widthPx; column += LINE_DOT_GAP) {
@@ -230,7 +229,7 @@ export function drawClimber(
     );
   }
 
-  context.fillStyle = rgb(INK);
+  context.fillStyle = rgb(palette.ink);
   context.globalAlpha = alpha;
   ADULT.slice(0, 7).forEach(function drawRow(row, rowIndex) {
     [...row].forEach(function drawCell(cell, columnIndex) {

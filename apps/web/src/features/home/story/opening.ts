@@ -1,4 +1,4 @@
-import { type View, groundColor, INK, PERSON, rgb, WAVE_REST_ANGLE, waveAngle } from "./dots";
+import { type View, groundColor, palette, PERSON, rgb, WAVE_REST_ANGLE, waveAngle } from "./dots";
 import { clamp, mix, random, smooth } from "./math";
 
 const CHILD = [".##.", ".##.", "....", "####", ".##.", ".##.", ".##."];
@@ -144,7 +144,9 @@ function paintHorizon(view: View, textBottom: number): Horizon {
       if (x < 0 || x > width || y > height) continue;
       const distance = (x - centerX) / width;
       const shine =
-        line < 3 ? 0.42 * Math.max(0, 1 - Math.abs(distance) / 0.5) ** 1.5 * (1 - line / 3) : 0;
+        line < 3 && !palette.isLight
+          ? 0.42 * Math.max(0, 1 - Math.abs(distance) / 0.5) ** 1.5 * (1 - line / 3)
+          : 0;
       const [red, green, blue] = groundColor(distance * 1.5).map(
         (channel) => mix(channel, 255, shine) * (1 - 0.35 * depth),
       );
@@ -278,7 +280,7 @@ export function createOpening() {
         Math.round(horizon.picture.height * zoom),
       );
       const starSize = Math.max(1, Math.round(1.5 * pixelRatio));
-      context.fillStyle = rgb(INK);
+      context.fillStyle = rgb(palette.ink);
       for (const star of stars) {
         const reach = horizon.radius - 6 - star.altitude * heightPx * 0.42;
         const angle = (((star.turn + time * 0.0035) % 1) - 0.5) * 1.3;
@@ -295,7 +297,7 @@ export function createOpening() {
       }
     }
 
-    context.fillStyle = rgb(INK);
+    context.fillStyle = rgb(palette.ink);
     context.globalAlpha = appear * frame.alpha;
     peopleFor(widthPx).forEach(function drawOne(person, index) {
       const homeX = person.across * widthPx;

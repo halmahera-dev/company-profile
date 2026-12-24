@@ -5,14 +5,15 @@ import {
   type LayerName,
   type Placement,
   type View,
+  choosePalette,
   DOT_COUNT,
   glowColors,
-  INK,
   makeGalaxyCloud,
   makeGroundDot,
   makePersonCloud,
   makePictureCloud,
   mixColor,
+  palette,
   rgb,
   SCENE_CENTER,
   SCENE_HEIGHT,
@@ -103,7 +104,8 @@ function pictureSpace(widthPx: number) {
 }
 
 /* Plays the scroll story inside a track. Returns a function that stops it. */
-export function playStory(track: HTMLElement) {
+export function playStory(track: HTMLElement, isLight: boolean) {
+  choosePalette(isLight);
   restartRandom();
 
   function find<Type extends Element = HTMLElement>(name: string) {
@@ -332,7 +334,8 @@ export function playStory(track: HTMLElement) {
 
   function drawGlow(view: View, x: number, y: number, radius: number, alpha: number) {
     if (alpha < 0.01) return;
-    context.globalCompositeOperation = "lighter";
+    // Light adds up in the dark. On a light page it would turn white.
+    context.globalCompositeOperation = palette.isLight ? "source-over" : "lighter";
     context.globalAlpha = alpha * 0.4;
     for (const { color, shift } of glowColors()) {
       const centerX = (x + shift * radius * 0.45) * view.pixelRatio;
@@ -433,7 +436,7 @@ export function playStory(track: HTMLElement) {
       solidity(SOFTWARE, current),
       solidity(BUSINESS, current) * 0.8,
     );
-    context.fillStyle = rgb(INK);
+    context.fillStyle = rgb(palette.ink);
     const textRight = copy.offsetLeft + copy.offsetWidth;
     const textBottom = copy.offsetTop + copy.offsetHeight;
     // The opening keeps the sky dark at the top and behind its text.
