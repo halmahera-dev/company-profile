@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ThemeSwitch } from "@/components/theme-switch";
 import { pageLinks } from "@/features/home/links";
 import { Mark } from "@/features/mark/mark";
@@ -13,9 +15,9 @@ export function HomeFooter() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
           {pageLinks.map(function renderLink(link) {
             return (
-              <a key={link.href} href={link.href} className={linkStyle}>
+              <Link key={link.href} href={link.href} className={linkStyle}>
                 {link.label}
-              </a>
+              </Link>
             );
           })}
           <a href="https://github.com/halmahera-dev" className={linkStyle}>

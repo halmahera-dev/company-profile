@@ -515,6 +515,8 @@ export function playStory(track: HTMLElement, isLight: boolean) {
         const flown =
           change <= 0 || change >= 1 ? change : smooth(change * 1.5 - flight.delay * 0.5);
 
+        if ((flown <= 0 && isLeavingSolid) || (flown >= 1 && isArrivingSolid)) continue;
+
         if (flown < 1) {
           placeDot(leavingDot, from, leavingTime, view, leavingDrop, leaving.cell);
           from.alpha *= isLeavingSolid ? 0 : dim * arrival;

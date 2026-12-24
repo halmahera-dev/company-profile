@@ -118,7 +118,12 @@ import {
   TableRow,
 } from "@halmahera/ui/components/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@halmahera/ui/components/tabs";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@halmahera/ui/components/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@halmahera/ui/components/tooltip";
 import { InboxIcon, Leaf01Icon, Notification01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { toast } from "sonner";
@@ -480,12 +485,14 @@ export function ComponentsSection() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Tooltip>
-            <TooltipTrigger render={<Button variant="secondary" />}>
-              Hover for tooltip
-            </TooltipTrigger>
-            <TooltipContent>Works</TooltipContent>
-          </Tooltip>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="secondary" />}>
+                Hover for tooltip
+              </TooltipTrigger>
+              <TooltipContent>Works</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
 
           <HoverCard>
             <HoverCardTrigger render={<Button variant="link" />}>@koperasi-makmur</HoverCardTrigger>

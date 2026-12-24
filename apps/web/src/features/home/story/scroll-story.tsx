@@ -54,12 +54,14 @@ export function ScrollStory() {
           <img
             data-story="window-image"
             src="/home/freight-window.webp"
+            fetchPriority="low"
             alt="A shipment from Jakarta to Rotterdam, shown as one line of stops"
           />
         </div>
         <div data-story="panel" className="story-layer story-panel">
           <img
             src="/home/freight-panel.webp"
+            fetchPriority="low"
             alt="The truck reached the port, with a note that the container is a day early"
           />
         </div>

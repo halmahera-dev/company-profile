@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Button } from "@halmahera/ui/components/button";
 import Link from "next/link";
 
-import { OrreryFigure } from "@/features/not-found/art";
+import { LazyOrreryFigure } from "@/features/not-found/lazy-figure";
 import { SiteFooter } from "@/features/profile/components/site-footer";
 import { SiteHeader } from "@/features/profile/components/site-header";
 
@@ -28,7 +28,7 @@ export default function NotFound() {
           </Button>
         </div>
         <div className="rise-in">
-          <OrreryFigure />
+          <LazyOrreryFigure />
         </div>
       </main>
       <SiteFooter />

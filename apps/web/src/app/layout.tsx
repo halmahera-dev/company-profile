@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import interLatin from "@halmahera/ui/fonts/inter-latin.woff2";
+import { preload } from "react-dom";
+
 import "../index.css";
 import Providers from "@/components/providers";
 import { siteDescription, siteUrl } from "@/lib/seo";
@@ -27,6 +30,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preload(interLatin, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="antialiased">

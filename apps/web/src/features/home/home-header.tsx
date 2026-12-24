@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@halmahera/ui/components/button";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { pageLinks } from "@/features/home/links";
@@ -39,10 +40,10 @@ export function HomeHeader({ currentPage }: { currentPage?: string }) {
 
   return (
     <header data-hidden={isHidden} className="home-header">
-      <a href="/#top" className="flex items-center gap-2 px-3 text-sm font-semibold">
+      <Link href="/#top" className="flex items-center gap-2 px-3 text-sm font-semibold">
         <Mark className="size-5" />
         Halmahera
-      </a>
+      </Link>
       <nav aria-label="Main" className="hidden lg:flex">
         {pageLinks.map(function renderLink(link) {
           return (
@@ -52,7 +53,10 @@ export function HomeHeader({ currentPage }: { currentPage?: string }) {
               size="sm"
               nativeButton={false}
               render={
-                <a href={link.href} aria-current={link.href === currentPage ? "page" : undefined} />
+                <Link
+                  href={link.href}
+                  aria-current={link.href === currentPage ? "page" : undefined}
+                />
               }
             >
               {link.label}
