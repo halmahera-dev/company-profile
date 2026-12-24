@@ -12,7 +12,7 @@ export const thingLinks = [
 
 export const pageLinks = [
   ...thingLinks.map(function toLink({ id, label }) {
-    return { href: `#${id}`, label };
+    return { href: `/#${id}`, label };
   }),
-  { href: "#work", label: "Use cases" },
+  { href: "/use-cases", label: "Use cases" },
 ];
