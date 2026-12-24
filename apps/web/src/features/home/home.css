@@ -4,6 +4,11 @@ html:has([data-page="home"]) {
   background-color: #08090a;
 }
 
+/* The content is 1088px wide, the same as on the team page. */
+[data-page="home"] {
+  --home-margin: max(80px, calc(50% - 544px));
+}
+
 .home-display {
   font-size: 64px;
   font-weight: 510;
@@ -21,10 +26,14 @@ html:has([data-page="home"]) {
 }
 
 .home-column {
-  padding-inline: max(80px, calc(50% - 640px));
+  padding-inline: var(--home-margin);
 }
 
 @media (max-width: 1000px) {
+  [data-page="home"] {
+    --home-margin: 28px;
+  }
+
   .home-display {
     font-size: 48px;
     line-height: 50px;
@@ -34,20 +43,16 @@ html:has([data-page="home"]) {
     font-size: 34px;
     line-height: 38px;
   }
-
-  .home-column {
-    padding-inline: 28px;
-  }
 }
 
 @media (max-width: 639px) {
+  [data-page="home"] {
+    --home-margin: 20px;
+  }
+
   .home-display {
     font-size: 38px;
     line-height: 41px;
-  }
-
-  .home-column {
-    padding-inline: 20px;
   }
 }
 
@@ -86,6 +91,7 @@ html:has([data-page="home"]) {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding-top: 101px;
+  padding-inline: var(--home-margin);
 }
 
 .crew-horizon {
@@ -113,18 +119,26 @@ html:has([data-page="home"]) {
   margin-top: 99px;
 }
 
-/* The people stand on the curve, so the outer ones stand lower. */
+/* The people stand on the curve, so the outer ones stand lower. On a wide screen the curve is flatter under them. */
+.crew {
+  --outer-drop: clamp(4px, 34px - 1.4vw, 17px);
+}
+
 .crew-member:nth-of-type(1),
 .crew-member:nth-of-type(5) {
-  --drop: 23px;
+  --drop: var(--outer-drop);
 }
 
 .crew-member:nth-of-type(2),
 .crew-member:nth-of-type(4) {
-  --drop: 6px;
+  --drop: calc(var(--outer-drop) / 4);
 }
 
 @media (max-width: 1000px) {
+  .crew {
+    padding-inline: 0;
+  }
+
   .crew-horizon {
     object-fit: cover;
   }

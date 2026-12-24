@@ -49,9 +49,11 @@ export function UseCases() {
                 loading="lazy"
                 className="mx-auto block h-auto max-w-full"
               />
-              <div className="grid grow content-between gap-6 px-6 sm:px-8 lg:grow-0">
-                <div className="grid content-start gap-3 lg:min-h-30">
-                  <h3 className="text-2xl/8 font-medium tracking-tight">{useCase.title}</h3>
+              <div className="grid grow content-between gap-6 px-6 sm:px-8 lg:grow-0 lg:px-6">
+                <div className="grid content-start gap-3 lg:min-h-31">
+                  <h3 className="text-2xl/8 font-medium tracking-tight lg:text-xl/8">
+                    {useCase.title}
+                  </h3>
                   <p className="text-base/relaxed text-muted-foreground">{useCase.body}</p>
                 </div>
                 <div>

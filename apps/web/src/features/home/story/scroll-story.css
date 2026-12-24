@@ -80,7 +80,7 @@
 
 .story-thing {
   top: 50%;
-  left: max(80px, calc(50% - 640px));
+  left: var(--home-margin);
   width: 270px;
   margin-top: -66px;
 }
@@ -134,7 +134,7 @@
 .story-stops {
   position: absolute;
   top: 50%;
-  right: 28px;
+  right: max(28px, calc(var(--home-margin) - 88px));
   display: flex;
   flex-direction: column;
   translate: 0 -50%;
@@ -184,7 +184,7 @@
 .story-copy {
   position: absolute;
   top: clamp(96px, 23%, 190px);
-  left: max(80px, calc(50% - 640px));
+  left: var(--home-margin);
   z-index: 2;
   max-width: 640px;
   will-change: transform, opacity;
@@ -229,7 +229,6 @@
 
 @media (max-width: 1000px) {
   .story-thing {
-    left: 28px;
     width: 200px;
   }
 
@@ -258,7 +257,6 @@
 
   .story-copy {
     top: 112px;
-    left: 28px;
     max-width: 480px;
   }
 
@@ -312,7 +310,7 @@
   .story-stage {
     display: grid;
     gap: 64px;
-    padding: 112px max(20px, calc(50% - 640px)) 0;
+    padding: 112px var(--home-margin) 0;
   }
 
   .story-anchor {

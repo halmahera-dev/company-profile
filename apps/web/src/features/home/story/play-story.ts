@@ -88,6 +88,20 @@ function solidity(stop: number, current: number) {
   return distance < 0 ? smooth((distance + 0.24) / 0.24) : 1 - smooth(distance / 0.2);
 }
 
+/* The empty edge beside the content on a desktop stage. Keep it the same as --home-margin in home.css. */
+function desktopMargin(widthPx: number) {
+  return Math.max(80, widthPx / 2 - 544);
+}
+
+/* Where a picture can sit: to the right of the text, up to the edge of the content. */
+function pictureSpace(widthPx: number) {
+  if (widthPx <= 1000) return { left: widthPx * 0.385, right: widthPx * 0.955 };
+  const margin = desktopMargin(widthPx);
+  const textWidth = 270;
+  const gap = 40;
+  return { left: margin + textWidth + gap, right: widthPx - margin };
+}
+
 /* Plays the scroll story inside a track. Returns a function that stops it. */
 export function playStory(track: HTMLElement) {
   restartRandom();
@@ -184,7 +198,9 @@ export function playStory(track: HTMLElement) {
     const zoom = fit * (1 + (isPersonOrGalaxy ? moment.drift * 0.12 : 0));
     const halfWidth = widthPx / zoom / 2;
     // The galaxy moves aside for its text on wide stages.
-    const aside = isWide ? (widthPx * 0.19 * smooth(moment.current - BUSINESS)) / zoom : 0;
+    const asidePx =
+      widthPx > 1000 ? (widthPx - 2 * desktopMargin(widthPx)) * 0.215 : widthPx * 0.19;
+    const aside = isWide ? (asidePx * smooth(moment.current - BUSINESS)) / zoom : 0;
     return {
       widthPx,
       heightPx,
@@ -221,11 +237,12 @@ export function playStory(track: HTMLElement) {
     const { widthPx, heightPx, isWide } = view;
     const alpha = solidity(DESIGN, moment.current) * moment.dim;
     const drift = isStill ? 0 : clamp(moment.stopTime - DESIGN, -0.6, 0.6);
+    const space = pictureSpace(widthPx);
     const width = isWide
-      ? Math.min(widthPx * (widthPx < 1000 ? 0.57 : 0.58), heightPx * 1.12)
+      ? Math.min(space.right - space.left, widthPx * 0.58, heightPx * 1.12)
       : widthPx * 0.88;
     const height = width * WINDOW_ASPECT;
-    const left = isWide ? widthPx * (widthPx < 1000 ? 0.955 : 0.93) - width : widthPx * 0.05;
+    const left = isWide ? space.right - width : widthPx * 0.05;
     const top = (isWide ? (heightPx - height) / 2 : heightPx * 0.17) - drift * 30;
     const tiltX = (5 - drift * 8).toFixed(2);
     const tiltY = (-11 + drift * 14).toFixed(2);
@@ -259,13 +276,15 @@ export function playStory(track: HTMLElement) {
     if (!machine) return;
     const { widthPx, heightPx, isWide } = view;
     const { aspect } = machine;
-    const height = isWide
-      ? Math.min(heightPx * 0.94, widthPx * 0.62 * aspect)
-      : Math.min(heightPx * 0.66, widthPx * aspect);
+    const isDesktop = widthPx > 1000;
+    const space = pictureSpace(widthPx);
+    let height = Math.min(heightPx * 0.66, widthPx * aspect);
+    if (isWide) height = Math.min(heightPx * 0.94, widthPx * 0.62 * aspect);
+    if (isDesktop) height = Math.min(heightPx * 0.88, (space.right - space.left) * aspect);
     const width = height / aspect;
-    const left = isWide
-      ? Math.min(widthPx * 0.63 - width * 0.38, widthPx - width - (widthPx > 1100 ? 30 : 4))
-      : widthPx * 0.5 - width * 0.4;
+    let left = widthPx * 0.5 - width * 0.4;
+    if (isWide) left = Math.min(widthPx * 0.63 - width * 0.38, widthPx - width - 4);
+    if (isDesktop) left = space.right - width;
     const top = isWide ? (heightPx - height) / 2 : heightPx * 0.06;
     const alpha = solidity(SOFTWARE, moment.current) * moment.dim;
     const css = `translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;

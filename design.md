@@ -155,7 +155,7 @@ Depth is a surface step plus a hairline. Flat panels do not cast a drop shadow.
 
 ## 6. Layout
 
-- Page content: `mx-auto max-w-6xl px-4 sm:px-8`. Text blocks: `max-w-2xl` or `max-w-4xl`.
+- Page content: `mx-auto max-w-6xl px-4 sm:px-8`. That is 1088px of content on a desktop. The home page uses the same width through `--home-margin`. Text blocks: `max-w-2xl` or `max-w-4xl`.
 - Sections: `py-16`, with `scroll-mt-24` under the sticky header.
 - Navigation floats: a pill bar, `sticky top-0`, `px-4 pt-4`, `rounded-full glass`.
 - The page header is the only glass surface.
