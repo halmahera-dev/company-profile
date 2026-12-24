@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   applicationName: "Halmahera",
   title: {
-    default: "Halmahera · AI prototypes in two weeks",
+    default: "Halmahera · Software that feels good to use",
     template: "%s · Halmahera",
   },
   description: siteDescription,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ProfileContent } from "@/features/profile/components/profile-content";
+import { HomeContent } from "@/features/home/home-content";
 import { contactEmail } from "@/features/profile/components/site-header";
 import { awards, members } from "@/features/profile/team";
 import { siteDescription, siteUrl } from "@/lib/seo";
@@ -34,7 +34,7 @@ export default function Home() {
           __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
         }}
       />
-      <ProfileContent />
+      <HomeContent />
     </>
   );
 }

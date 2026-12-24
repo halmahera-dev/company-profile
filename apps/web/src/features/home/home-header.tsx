@@ -1,0 +1,62 @@
+"use client";
+
+import { Button } from "@halmahera/ui/components/button";
+import { useEffect, useState } from "react";
+
+import { pageLinks } from "@/features/home/links";
+import { Mark } from "@/features/mark/mark";
+
+/* The header leaves when the reader scrolls down, so it never covers the story, and returns on the way up. */
+function useHiddenOnScrollDown() {
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(function watchScrollDirection() {
+    let lastY = window.scrollY;
+
+    function updateHeader() {
+      const distance = window.scrollY - lastY;
+      if (window.scrollY < 80) setIsHidden(false);
+      else if (Math.abs(distance) > 4) setIsHidden(distance > 0);
+      else return;
+      lastY = window.scrollY;
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return function stopWatching() {
+      window.removeEventListener("scroll", updateHeader);
+    };
+  }, []);
+
+  return isHidden;
+}
+
+export function HomeHeader() {
+  const isHidden = useHiddenOnScrollDown();
+
+  return (
+    <header data-hidden={isHidden} className="home-header">
+      <a href="#top" className="flex items-center gap-2 px-3 text-sm font-semibold">
+        <Mark className="size-5" />
+        Halmahera
+      </a>
+      <nav aria-label="Main" className="hidden lg:flex">
+        {pageLinks.map(function renderLink(link) {
+          return (
+            <Button
+              key={link.href}
+              variant="ghost"
+              size="sm"
+              nativeButton={false}
+              render={<a href={link.href} />}
+            >
+              {link.label}
+            </Button>
+          );
+        })}
+      </nav>
+      <Button variant="secondary" size="sm" nativeButton={false} render={<a href="#contact" />}>
+        Book a call
+      </Button>
+    </header>
+  );
+}

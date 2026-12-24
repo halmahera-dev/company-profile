@@ -1,0 +1,193 @@
+/* The home page is always dark. This also colours the overscroll area and the scrollbar. */
+html:has([data-page="home"]) {
+  color-scheme: dark;
+  background-color: #08090a;
+}
+
+[data-page="home"] {
+  font-feature-settings: "cv05", "cv10", "ss07", "ss08";
+}
+
+.home-display {
+  font-size: 64px;
+  font-weight: 510;
+  line-height: 64px;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home-headline {
+  font-size: 48px;
+  font-weight: 510;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.home-column {
+  padding-inline: max(80px, calc(50% - 640px));
+}
+
+@media (max-width: 1000px) {
+  .home-display {
+    font-size: 48px;
+    line-height: 50px;
+  }
+
+  .home-headline {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .home-column {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-display {
+    font-size: 38px;
+    line-height: 41px;
+  }
+
+  .home-column {
+    padding-inline: 20px;
+  }
+}
+
+.home-header {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  translate: -50% 0;
+  transition:
+    translate 260ms var(--ease-in-out),
+    opacity 200ms var(--ease-out);
+}
+
+.home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+    translate: -50% 0;
+  }
+}
+
+.freight-frame {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 24px 80px rgb(0 0 0 / 0.6);
+}
+
+/* On phones the whole window would be too small to read, so it shows its main part under the open panel. */
+@media (max-width: 639px) {
+  .freight-window {
+    width: 760px;
+    max-width: none;
+    margin-left: -136px;
+    margin-bottom: -60px;
+  }
+
+  .freight-panel {
+    position: absolute;
+    inset: auto 10px 10px;
+    width: calc(100% - 20px);
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12),
+      0 24px 64px rgb(0 0 0 / 0.65);
+  }
+}
+
+.crew {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-top: 101px;
+}
+
+.crew-horizon {
+  position: absolute;
+  top: 296px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+.crew-member {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.crew-member img {
+  width: 96px;
+  height: 200px;
+  translate: 0 var(--drop);
+}
+
+.crew-member p {
+  margin-top: 99px;
+}
+
+/* The people stand on the curve, so the outer ones stand lower. */
+.crew-member:nth-of-type(1),
+.crew-member:nth-of-type(5) {
+  --drop: 23px;
+}
+
+.crew-member:nth-of-type(2),
+.crew-member:nth-of-type(4) {
+  --drop: 6px;
+}
+
+@media (max-width: 1000px) {
+  .crew-horizon {
+    object-fit: cover;
+  }
+
+  .crew-member:nth-of-type(1),
+  .crew-member:nth-of-type(5) {
+    --drop: 4px;
+  }
+
+  .crew-member:nth-of-type(2),
+  .crew-member:nth-of-type(4) {
+    --drop: 1px;
+  }
+}
+
+@media (max-width: 639px) {
+  .crew {
+    padding-top: 64px;
+    padding-inline: 8px;
+  }
+
+  .crew-horizon {
+    top: 180px;
+  }
+
+  .crew-member img {
+    width: 58px;
+    height: 121px;
+  }
+
+  .crew-member p {
+    margin-top: 48px;
+  }
+}
