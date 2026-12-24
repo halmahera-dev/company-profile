@@ -76,11 +76,17 @@ function makeSmallCrowd() {
   ]);
 }
 
-function paintHorizon({ widthPx: width, heightPx: height, pixelRatio }: View): Horizon {
+/* The planet leaves open sky under the text, but always stays on the screen. */
+function horizonTop(widthPx: number, heightPx: number, textBottom: number) {
+  const usual = heightPx * (widthPx < 1000 ? 0.72 : 0.733);
+  return Math.min(Math.max(usual, textBottom + 130), heightPx * 0.85);
+}
+
+function paintHorizon(view: View, textBottom: number): Horizon {
+  const { widthPx: width, heightPx: height, pixelRatio } = view;
   const radius = Math.max(1500, width * 2.4);
   const centerX = width * (width < 640 ? 0.6 : 0.64);
-  const topShare = width < 640 ? 0.72 : width < 1000 ? 0.68 : 0.63;
-  const top = height * topShare;
+  const top = horizonTop(width, height, textBottom);
   const centerY = top + radius;
   const picture = document.createElement("canvas");
   picture.width = Math.round(width * pixelRatio);
@@ -235,8 +241,8 @@ export function createOpening() {
     return centerY - Math.sqrt(radius ** 2 - (x - centerX) ** 2) + 1;
   }
 
-  function resize(view: View) {
-    horizon = paintHorizon(view);
+  function resize(view: View, textBottom: number) {
+    horizon = paintHorizon(view, textBottom);
   }
 
   /* Where the chosen person stands on the horizon, in pixels. */

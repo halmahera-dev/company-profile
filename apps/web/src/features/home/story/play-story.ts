@@ -397,7 +397,7 @@ export function playStory(track: HTMLElement) {
     const { stopTime, fromStop, change, current, drift, dim } = moment;
     if (!canvas.clientWidth) return;
     const view = readView(moment);
-    const { widthPx, zoom, pixelRatio, offsetX } = view;
+    const { widthPx, heightPx, zoom, pixelRatio, offsetX } = view;
     const scale = zoom * pixelRatio;
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.clearRect(0, 0, canvas.width, canvas.height);
@@ -434,10 +434,18 @@ export function playStory(track: HTMLElement) {
       solidity(BUSINESS, current) * 0.8,
     );
     context.fillStyle = rgb(INK);
+    const textRight = copy.offsetLeft + copy.offsetWidth;
+    const textBottom = copy.offsetTop + copy.offsetHeight;
+    // The opening keeps the sky dark at the top and behind its text.
+    function openingLight(x: number, y: number) {
+      const besideText = Math.max(x - textRight, y - textBottom);
+      return smooth((y / heightPx - 0.36) / 0.3) * smooth(besideText / 60);
+    }
     for (const star of farStars) {
       const x = star.across * view.halfWidth * 1.1 + view.halfWidth - offsetX;
       const y = ((star.down + (1 + climbed) * star.depth) % 1) * view.height;
-      drawDot(x, y, 1 + star.depth * 1.8, star.alpha * (1 - 0.75 * busiest));
+      const light = arrival < 1 ? mix(openingLight((x + offsetX) * zoom, y * zoom), 1, arrival) : 1;
+      drawDot(x, y, 1 + star.depth * 1.8, star.alpha * light * (1 - 0.75 * busiest));
     }
 
     /* The hill falls away as the story climbs. */
@@ -609,7 +617,7 @@ export function playStory(track: HTMLElement) {
     canvas.height = Math.round(canvas.clientHeight * pixelRatio);
     const view = readView(readMoment(reducedMotion.matches));
     slopePicture = paintSlope(view);
-    opening.resize(view);
+    opening.resize(view, copy.offsetTop + copy.offsetHeight);
     pairedDots = new Map();
     render();
   }
@@ -674,6 +682,7 @@ export function playStory(track: HTMLElement) {
   visibility.observe(track);
   const sizes = new ResizeObserver(resize);
   sizes.observe(stage);
+  sizes.observe(copy);
 
   Promise.all([loadWindow(), loadEngine()]).catch(function reportMissingPicture(error) {
     if (!signal.aborted) console.error("A picture of the scroll story did not load", error);

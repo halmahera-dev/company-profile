@@ -183,7 +183,7 @@
 
 .story-copy {
   position: absolute;
-  top: clamp(96px, 23%, 190px);
+  top: clamp(96px, 19%, 190px);
   left: var(--home-margin);
   z-index: 2;
   max-width: 640px;
