@@ -4,10 +4,6 @@ html:has([data-page="home"]) {
   background-color: #08090a;
 }
 
-[data-page="home"] {
-  font-feature-settings: "cv05", "cv10", "ss07", "ss08";
-}
-
 .home-display {
   font-size: 64px;
   font-weight: 510;

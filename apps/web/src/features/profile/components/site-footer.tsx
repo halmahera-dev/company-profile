@@ -25,7 +25,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer" className="grid content-start gap-2">
-          <p className="type-caption text-muted-foreground">Pages</p>
+          <p className="type-ui text-muted-foreground">Pages</p>
           {links.map(function renderLink(link) {
             return (
               <Link
@@ -40,7 +40,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="grid content-start gap-2">
-          <p className="type-caption text-muted-foreground">Email</p>
+          <p className="type-ui text-muted-foreground">Email</p>
           <a
             href={`mailto:${contactEmail}`}
             className="w-fit text-sm text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"
@@ -48,7 +48,7 @@ export function SiteFooter() {
             {contactEmail}
           </a>
           <p className="text-sm text-muted-foreground">Indonesia</p>
-          <p className="mt-4 type-caption text-muted-foreground">Social</p>
+          <p className="mt-4 type-ui text-muted-foreground">Social</p>
           <a
             href="https://github.com/halmahera-dev"
             className="w-fit text-sm text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground"

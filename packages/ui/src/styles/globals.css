@@ -24,9 +24,9 @@
 :root {
   color-scheme: light;
   --background: #f2f1ed;
-  --edge-light: rgb(255 255 255 / 0.9);
   --edge-shade: rgb(38 37 30 / 0.06);
   --card: #f7f7f4;
+  --surface-raised: #e9e8e3;
   --foreground: #26251e;
   --muted-foreground: #6b675d;
   --brand: oklch(64.5% 0.246 16.439);
@@ -38,8 +38,33 @@
   --chart-3: #d4a72c;
   --chart-4: #3d9a6c;
   --chart-5: #3fa7a7;
-  --shadow-ambient: rgb(38 37 30 / 0.1);
-  --shadow-outline: rgb(38 37 30 / 0.05);
+  --body: #45443d;
+  --success: oklch(46% 0.125 255.9);
+  --success-text: #21579c;
+  --success-subtle: #dce3ea;
+  --success-edge: #b5c6db;
+  --warning: #844b00;
+  --warning-text: #844b00;
+  --warning-subtle: #eae1d8;
+  --warning-edge: #d5c1af;
+  --destructive-text: #c9372c;
+  --destructive-subtle: #f5e1db;
+  --destructive-edge: #f0c1b7;
+  --info-subtle: #e5e5e1;
+  --info-edge: #cbcac4;
+  --brand-subtle: #fce8e5;
+  --brand-edge: #ffc7c7;
+  --field: var(--card);
+  --popover: var(--card);
+  --glass: rgb(255 255 255 / 0.84);
+  --button-shadow:
+    inset 0 0 0 1px #ffffff12, inset 0 1px 0 #ffffff24, 0 0 0 1px #1515152e, 0 2px 4px #1515152e;
+  --button-brand-shadow:
+    inset 0 0 0 1px #ffffff1a, inset 0 1px 0 #ffffff38, 0 0 0 1px #003c2824, 0 2px 4px #15151524;
+  --button-secondary: #ffffff;
+  --button-secondary-hover: var(--background);
+  --button-secondary-shadow: 0 0 0 1px #1515151a, 0 1px 4px -1px #15151524;
+  --toast-shadow: 0 8px 24px #1515151a, 0 0 0 1px var(--border);
   --hair-alpha: 8%;
   --radius: 0.5rem;
 }
@@ -47,9 +72,9 @@
 .dark {
   color-scheme: dark;
   --background: #08090a;
-  --edge-light: rgb(255 255 255 / 0.07);
   --edge-shade: rgb(0 0 0 / 0.4);
   --card: #0f1011;
+  --surface-raised: #1f2021;
   --foreground: #f7f8f8;
   --muted-foreground: #8a8f98;
   --brand: oklch(64.5% 0.246 16.439);
@@ -61,17 +86,42 @@
   --chart-3: #f2c94c;
   --chart-4: #4cb782;
   --chart-5: #83dcdc;
-  --shadow-ambient: color-mix(in srgb, var(--background) 60%, transparent);
-  --shadow-outline: color-mix(in srgb, var(--background) 40%, transparent);
+  --body: #d3d4d5;
+  --success: oklch(74.3% 0.134 255.9);
+  --success-text: #71aeff;
+  --success-subtle: #1a2028;
+  --success-edge: #2a3a4f;
+  --warning: #eb9e49;
+  --warning-text: #eb9e49;
+  --warning-subtle: #251f19;
+  --warning-edge: #483624;
+  --destructive-text: #eb5757;
+  --destructive-subtle: #261919;
+  --destructive-edge: #4a2625;
+  --info-subtle: #1b1d1f;
+  --info-edge: #303235;
+  --brand-subtle: #281719;
+  --brand-edge: #502025;
+  --field: var(--background);
+  --popover: var(--surface-raised);
+  --glass: rgb(31 31 31 / 0.84);
+  --button-shadow:
+    inset 0 0 0 1px #00000014, inset 0 1px 0 #ffffff, inset 0 -1px 0 #0000001f, 0 0 0 1px #00000099,
+    0 4px 4px #00000040;
+  --button-brand-shadow:
+    inset 0 0 0 1px #ffffff1a, inset 0 1px 0 #ffffff2e, 0 0 0 1px #00000099, 0 4px 4px #00000040;
+  --button-secondary: #ffffff0f;
+  --button-secondary-hover: #ffffff1a;
+  --button-secondary-shadow:
+    inset 0 0 0 1px #ffffff0a, inset 0 1px 0 #ffffff0f, 0 0 0 1px #00000099, 0 4px 4px #0000001a;
+  --toast-shadow: 0 8px 24px #00000066, 0 0 0 1px var(--border);
 }
 
 /* Tints mix from the literals above. Declared on .dark too so a dark band recomputes them. */
 :root,
 .dark {
-  --surface-raised: color-mix(in srgb, var(--card) 93%, var(--foreground));
   --faint-foreground: color-mix(in srgb, var(--muted-foreground) 62%, var(--background));
   --card-foreground: var(--foreground);
-  --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: color-mix(in srgb, var(--foreground) 92%, var(--background));
   --primary-foreground: var(--background);
@@ -84,6 +134,11 @@
   --input: color-mix(in srgb, var(--foreground) 12%, transparent);
   --rule: color-mix(in srgb, var(--foreground) 11%, var(--background));
   --ring: var(--brand);
+  --brand-far: oklch(58.5% 0.233 277);
+  --info: var(--muted-foreground);
+  --overlay-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent),
+    0 3px 8px oklch(0 0 0 / 0.12), 0 2px 5px oklch(0 0 0 / 0.12), 0 1px 1px oklch(0 0 0 / 0.12);
   --sidebar: var(--card);
   --sidebar-foreground: var(--muted-foreground);
   --sidebar-primary: var(--brand);
@@ -97,6 +152,8 @@
 @theme inline {
   --font-sans: "Inter Variable", "SF Pro Display", system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  --font-sans--font-feature-settings: "cv05", "cv10", "ss07", "ss08";
+  --font-mono--font-feature-settings: "ss01", "ss08";
   --font-mono: "Geist Mono Variable", "Berkeley Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -133,26 +190,51 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-text: var(--brand-text);
+  --color-body: var(--body);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-edge: var(--success-edge);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-edge: var(--warning-edge);
+  --color-destructive-text: var(--destructive-text);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-edge: var(--destructive-edge);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-edge: var(--info-edge);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-edge: var(--brand-edge);
+  --color-brand-far: var(--brand-far);
+  --color-field: var(--field);
+  --color-button-secondary: var(--button-secondary);
+  --color-button-secondary-hover: var(--button-secondary-hover);
   --color-surface-raised: var(--surface-raised);
   --color-faint-foreground: var(--faint-foreground);
-  /* Flat cards get a hairline, never a drop shadow. The lit top comes from surface-lit. */
-  --shadow-card: 0 0 0 1px var(--border);
-  --shadow-card-lg: var(--shadow-lg);
+  /* Flat panels get a hairline rim inside the edge. Only floating layers cast a shadow. */
+  --shadow-card: inset 0 0 0 1px var(--border);
   --shadow-inset: inset 0 0 0 1px var(--border), inset 0 1px 2px var(--edge-shade);
-  --radius-sm: 4px; /* inline code, model tags */
-  --radius-md: 6px; /* menu items, sidebar rows */
-  --radius-lg: 6px; /* tooltips, kbd */
-  --radius-xl: 8px; /* small cards, bubbles */
-  --radius-2xl: 8px; /* fields, menu items, alerts */
-  --radius-3xl: 12px; /* popovers, menus */
+  --shadow-button: var(--button-shadow);
+  --shadow-button-brand: var(--button-brand-shadow);
+  --shadow-button-secondary: var(--button-secondary-shadow);
+  --shadow-toast: var(--toast-shadow);
+  --radius-sm: 4px; /* inline code, tags, checkboxes, keys */
+  --radius-md: 8px; /* rows */
+  --radius-lg: 8px; /* tooltips */
+  --radius-xl: 8px; /* small cards */
+  --radius-2xl: 8px; /* fields, menu rows, alerts */
+  --radius-3xl: 12px; /* menus, popovers, toasts */
   --radius-4xl: 12px; /* cards, dialogs, panels */
 }
 
 @theme {
+  --text-xs--letter-spacing: -0.01em;
   --font-weight-medium: 510;
   --font-weight-semibold: 590;
   /* Color fades and enter/exit. */
-  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Elements that move or resize on screen. */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --default-transition-duration: 160ms;
@@ -161,26 +243,18 @@
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 2px 32px var(--shadow-ambient), 0 0 0 1px var(--shadow-outline);
+  --shadow-md: var(--overlay-shadow);
   --shadow-lg: var(--shadow-md);
   --shadow-xl: var(--shadow-md);
   --shadow-2xl: var(--shadow-md);
 }
 
-/* Soft top-lit wash on flat panels. Pair with bg-card and shadow-card. */
-@utility surface-lit {
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--edge-light) 40%, transparent),
-    transparent 50%
-  );
-}
-
 /* The sticky header material. */
 @utility glass {
-  background-color: color-mix(in srgb, var(--background) 82%, transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background-color: var(--glass);
+  box-shadow: var(--button-secondary-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(105%);
+  backdrop-filter: blur(16px) saturate(105%);
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     background-color: var(--background);
@@ -191,6 +265,42 @@
   @media (prefers-contrast: more) {
     outline: 1px solid var(--foreground);
   }
+}
+
+/* Every text field and select trigger. The line sits outside the box, so states never change its size. */
+@utility field-control {
+  --field-focus-shadow:
+    0 0 0 1px var(--brand), 0 0 0 4px color-mix(in srgb, var(--brand) 40%, transparent);
+  background-color: var(--field);
+  box-shadow: 0 0 0 1px var(--input);
+  outline: none;
+  transition: box-shadow 160ms var(--ease-out);
+
+  @variant hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent);
+  }
+
+  @variant focus-visible {
+    box-shadow: var(--field-focus-shadow);
+  }
+
+  &:has(:is(input, textarea):focus-visible),
+  &[data-popup-open] {
+    box-shadow: var(--field-focus-shadow);
+  }
+
+  &[aria-invalid="true"],
+  &:has([aria-invalid="true"]) {
+    box-shadow:
+      0 0 0 1px var(--destructive),
+      0 0 0 4px color-mix(in srgb, var(--destructive) 20%, transparent);
+  }
+}
+
+/* An input inside a group. The group draws the field. */
+@utility field-plain {
+  background-color: transparent;
+  outline: none;
 }
 
 /* Press feedback on pointer-down. Popup triggers stay still so the popup does not jump. */
@@ -247,7 +357,7 @@
 
 @utility type-headline {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 3.4vw + 1rem, 3.5rem);
+  font-size: clamp(2rem, 3.4vw + 1rem, 3rem);
   font-weight: 510;
   line-height: 1;
   letter-spacing: -0.022em;
@@ -258,33 +368,44 @@
   font-size: 1.25rem;
   font-weight: 590;
   line-height: 1.3;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.014em;
 }
 
 @utility type-lead {
   font-size: clamp(1.125rem, 1vw + 0.875rem, 1.5rem);
   font-weight: 400;
   line-height: 1.33;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.012em;
 }
 
-@utility type-caption {
+/* Buttons, fields, menu rows, meta and help text. */
+@utility type-ui {
   font-size: 0.8125rem;
-  line-height: 1.5;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* Text inside cards and dialogs. */
+@utility type-body {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.011em;
 }
 
 /* Captions for figures, IDs, branch names and dates. */
 @utility type-label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  line-height: 1.4;
+  font-feature-settings: "ss01", "ss08";
+  line-height: 1rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 @keyframes rise-in {
   from {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 8px;
   }
 }
 
@@ -303,16 +424,16 @@
 /* The hero settles in one soft rise, then nothing else moves. */
 @utility rise-in {
   @media (prefers-reduced-motion: no-preference) {
-    animation: rise-in 640ms var(--ease-out) both;
+    animation: rise-in 630ms var(--ease-out) both;
 
     &:nth-child(2) {
-      animation-delay: 80ms;
+      animation-delay: 60ms;
     }
     &:nth-child(3) {
-      animation-delay: 160ms;
+      animation-delay: 120ms;
     }
     &:nth-child(4) {
-      animation-delay: 240ms;
+      animation-delay: 180ms;
     }
   }
 
@@ -334,7 +455,7 @@
   display: inline-block;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: blur-in 700ms var(--ease-out) both;
+    animation: blur-in 630ms var(--ease-out) both;
     animation-delay: calc(var(--word-index, 0) * 60ms);
   }
 
@@ -351,7 +472,7 @@
 
   &[data-reveal="shown"] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: blur-in 700ms var(--ease-out) both;
+      animation: blur-in 630ms var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -368,13 +489,38 @@
 
   &[data-reveal="shown"] {
     @media (prefers-reduced-motion: no-preference) {
-      animation: rise-in 640ms var(--ease-out) var(--reveal-delay, 0ms) both;
+      animation: rise-in 630ms var(--ease-out) var(--reveal-delay, 0ms) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
       animation: fade-in 300ms var(--ease-out) var(--reveal-delay, 0ms) both;
     }
   }
+}
+
+@keyframes loader-step {
+  0% {
+    opacity: 1;
+  }
+  12.5% {
+    opacity: 0.8;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  37.5% {
+    opacity: 0.4;
+  }
+  50%,
+  100% {
+    opacity: 0.22;
+  }
+}
+
+/* One square of the loader. The light moves to the next square every 120ms. */
+@utility loader-square {
+  animation: loader-step 960ms steps(1, end) infinite;
+  animation-delay: calc(var(--square) * 120ms - 960ms);
 }
 
 /* A new screen fades in when it replaces the last one. */
@@ -660,6 +806,16 @@
   }
   html {
     @apply font-sans;
+  }
+
+  /* Reduced motion keeps the fade of menus and dialogs and drops the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot$="-content"] {
+      --tw-enter-scale: 1 !important;
+      --tw-exit-scale: 1 !important;
+      --tw-enter-translate-x: 0 !important;
+      --tw-enter-translate-y: 0 !important;
+    }
   }
 
   ::view-transition-old(root),
