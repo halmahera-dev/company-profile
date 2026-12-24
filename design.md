@@ -1,5 +1,7 @@
 # DESIGN.md
 
+The Paper file "Halmahera Design System" is the source. Change the design there, then bring the code and this file up to date.
+
 Live showcase: `/design-system` in `apps/web`. Design tokens live in `packages/ui/src/styles/globals.css`. When they change, update this file in the same change.
 
 This file maps the Halmahera design language to CSS tokens. The values match `packages/ui/src/styles/globals.css`. Dark is the source scheme. Light is warm cream paper `#f2f1ed` on every page. The app defaults to dark.
@@ -9,7 +11,7 @@ This file maps the Halmahera design language to CSS tokens. The values match `pa
 - **Quiet by default.** Near-black surfaces in dark, warm cream paper in light, and an 8% hairline. Color is data, not decoration.
 - **One rose accent.** Rose marks state, focus, and small highlights. The main action is an ink pill.
 - **Pills for controls, 12px for panels.** Buttons, badges, and nav links are pills. Cards, dialogs, and panels are 12px.
-- **Flat panels.** A panel sits one step above the page and gets a hairline and a soft top-lit gradient. Only floating layers cast a shadow.
+- **Flat panels.** A panel sits one step above the page and gets a hairline rim inside its edge. No gradient. Only floating layers cast a shadow.
 - **Still motion.** Hover changes color only (160ms). Nothing lifts, grows, or bounces. Nothing animates on scroll, except section headings (each blurs in once when it enters view) and selected content blocks (each rises in once, no blur).
 - **Plain type.** Inter at 510 for headings and UI. Geist Mono for IDs and dates. Headings are never bold and never uppercase.
 
@@ -17,22 +19,26 @@ This file maps the Halmahera design language to CSS tokens. The values match `pa
 
 ### Source colors
 
-| Token                | Light                       | Dark                        | Use                        |
-| -------------------- | --------------------------- | --------------------------- | -------------------------- |
-| `--background`       | `#f2f1ed`                   | `#08090a`                   | Page                       |
-| `--card`             | `#f7f7f4`                   | `#0f1011`                   | Panel, popover, muted fill |
-| `--foreground`       | `#26251e`                   | `#f7f8f8`                   | Ink                        |
-| `--muted-foreground` | `#6b675d`                   | `#8a8f98`                   | Meta and help text         |
-| `--brand`            | `oklch(64.5% 0.246 16.439)` | same                        | Rose accent                |
-| `--brand-foreground` | `#ffffff`                   | same                        | Text on a rose fill        |
-| `--brand-text`       | `oklch(51.4% 0.222 16.935)` | `oklch(71.2% 0.194 13.428)` | Small rose text            |
-| `--destructive`      | `#c9372c`                   | `#eb5757`                   | Errors and urgency         |
-| `--chart-1`          | `--brand`                   | same                        | Series 1                   |
-| `--chart-2`          | `#5e6ad2`                   | same                        | Series 2                   |
-| `--chart-3`          | `#d4a72c`                   | `#f2c94c`                   | Series 3                   |
-| `--chart-4`          | `#3d9a6c`                   | `#4cb782`                   | Series 4                   |
-| `--chart-5`          | `#3fa7a7`                   | `#83dcdc`                   | Series 5                   |
-| `--hair-alpha`       | `8%`                        | same                        | Hairline strength          |
+| Token                | Light                       | Dark                        | Use                       |
+| -------------------- | --------------------------- | --------------------------- | ------------------------- |
+| `--background`       | `#f2f1ed`                   | `#08090a`                   | Page                      |
+| `--card`             | `#f7f7f4`                   | `#0f1011`                   | Panel, dialog, muted fill |
+| `--surface-raised`   | `#e9e8e3`                   | `#1f2021`                   | Raised panel, dark menus  |
+| `--foreground`       | `#26251e`                   | `#f7f8f8`                   | Ink                       |
+| `--body`             | `#45443d`                   | `#d3d4d5`                   | Text on status panels     |
+| `--muted-foreground` | `#6b675d`                   | `#8a8f98`                   | Meta and help text        |
+| `--brand`            | `oklch(64.5% 0.246 16.439)` | same                        | Rose accent               |
+| `--brand-foreground` | `#ffffff`                   | same                        | Text on a rose fill       |
+| `--brand-text`       | `oklch(51.4% 0.222 16.935)` | `oklch(71.2% 0.194 13.428)` | Small rose text           |
+| `--destructive`      | `#c9372c`                   | `#eb5757`                   | Errors and urgency        |
+| `--success`          | `oklch(46% 0.125 255.9)`    | `oklch(74.3% 0.134 255.9)`  | Done. Blue, not green     |
+| `--warning`          | `#844b00`                   | `#eb9e49`                   | Needs attention soon      |
+| `--chart-1`          | `--brand`                   | same                        | Series 1                  |
+| `--chart-2`          | `#5e6ad2`                   | same                        | Series 2                  |
+| `--chart-3`          | `#d4a72c`                   | `#f2c94c`                   | Series 3                  |
+| `--chart-4`          | `#3d9a6c`                   | `#4cb782`                   | Series 4                  |
+| `--chart-5`          | `#3fa7a7`                   | `#83dcdc`                   | Series 5                  |
+| `--hair-alpha`       | `8%`                        | same                        | Hairline strength         |
 
 ### Derived roles
 
@@ -40,7 +46,7 @@ These mix from the source colors. They live on `:root` and `.dark` so a dark ban
 
 | Role                          | Value                                                  |
 | ----------------------------- | ------------------------------------------------------ |
-| `--surface-raised`            | `color-mix(card 93%, foreground)`                      |
+| `--info`                      | `--muted-foreground`                                   |
 | `--faint-foreground`          | `color-mix(muted-foreground 62%, background)`          |
 | `--primary`                   | `color-mix(foreground 92%, background)`                |
 | `--primary-foreground`        | `--background`                                         |
@@ -51,7 +57,10 @@ These mix from the source colors. They live on `:root` and `.dark` so a dark ban
 | `--input`                     | `color-mix(foreground 12%, transparent)`               |
 | `--rule`                      | `color-mix(foreground 11%, background)`                |
 | `--ring`, `--sidebar-primary` | `--brand`                                              |
-| `--popover`                   | `--card`                                               |
+| `--popover`                   | `--card` in light, `--surface-raised` in dark          |
+| `--field`                     | `--card` in light, `--background` in dark              |
+
+Each status (`success`, `warning`, `destructive`, `info`, and `brand`) also has a `-subtle` fill and an `-edge` line. `success`, `warning`, `destructive`, and `brand` have a `-text` color for small text.
 
 Tailwind classes: `bg-brand`, `text-brand-text`, `bg-surface-raised`, `text-faint-foreground`.
 
@@ -71,20 +80,21 @@ Tailwind classes: `bg-brand`, `text-brand-text`, `bg-surface-raised`, `text-fain
 - **Data:** Geist Mono (`font-mono`). Fallback: Berkeley Mono, SF Mono, Menlo. Use it for IDs, dates, and figure captions.
 - **Weights:** `--font-weight-medium` is 510. `--font-weight-semibold` is 590. Do not use 700.
 
-The type scale is a set of `type-*` utilities in `packages/ui/src/styles/globals.css`. Use them for headings and lead text. Body copy is the `body` rule.
+The type scale is a set of `type-*` utilities in `packages/ui/src/styles/globals.css`. Body copy is the `body` rule. Inter uses `cv05`, `cv10`, `ss07`, and `ss08`. Geist Mono uses `ss01` and `ss08`.
 
-| Token             | Spec                                            | Use                                               |
-| ----------------- | ----------------------------------------------- | ------------------------------------------------- |
-| `type-display-xl` | clamp 48–72px / 1 / 510 / -0.022em, Inter       | Large page hero                                   |
-| `type-display`    | clamp 40–64px / 1 / 510 / -0.022em, Inter       | Page hero. Second line in `text-muted-foreground` |
-| `type-headline`   | clamp 36–56px / 1 / 510 / -0.022em, Inter       | Section heads                                     |
-| `type-title`      | 20px / 1.3 / 590 / -0.012em, Inter              | Card and block titles                             |
-| `type-lead`       | clamp 18–24px / 1.33 / 400 / -0.011em, Inter    | Intro paragraphs                                  |
-| body              | 15px / 1.6 / 400 / -0.011em, Inter              | Body copy                                         |
-| `type-caption`    | 13px / 1.5, Inter, with `text-muted-foreground` | UI, meta, and help text                           |
-| `type-label-mono` | 11px / 1.4, Geist Mono, uppercase               | IDs, dates, figure captions                       |
+| Token             | Spec                                         | Use                                               |
+| ----------------- | -------------------------------------------- | ------------------------------------------------- |
+| `type-display-xl` | clamp 48–72px / 1 / 510 / -0.022em, Inter    | Large page hero                                   |
+| `type-display`    | clamp 40–64px / 1 / 510 / -0.022em, Inter    | Page hero. Second line in `text-muted-foreground` |
+| `type-headline`   | clamp 32–48px / 1 / 510 / -0.022em, Inter    | Section heads                                     |
+| `type-title`      | 20px / 1.3 / 590 / -0.014em, Inter           | Card and block titles                             |
+| `type-lead`       | clamp 18–24px / 1.33 / 400 / -0.012em, Inter | Intro paragraphs                                  |
+| body              | 15px / 1.6 / 400 / -0.011em, Inter           | Body copy                                         |
+| `type-body`       | 15px / 24px / -0.011em, Inter                | Text in cards and dialogs                         |
+| `type-ui`         | 13px / 20px / -0.01em, Inter                 | Buttons, fields, menu rows, meta, and help text   |
+| `type-label-mono` | 11px / 16px / 0.04em, Geist Mono, uppercase  | IDs, dates, figure captions                       |
 
-Buttons use `text-[13px]` at the default size and `font-medium` (510). `CardTitle` uses `type-title`.
+Buttons use `type-ui` at the default size and `font-medium` (510). `CardTitle` uses `type-title`.
 
 Rules:
 
@@ -99,12 +109,12 @@ Rules:
 
 | Token          | Value | Use                                           |
 | -------------- | ----- | --------------------------------------------- |
-| `rounded-sm`   | 4px   | Inline code, tags                             |
-| `rounded-md`   | 6px   | Menu items, sidebar rows                      |
-| `rounded-lg`   | 6px   | Tooltips, kbd                                 |
+| `rounded-sm`   | 4px   | Inline code, tags, checkboxes, keys           |
+| `rounded-md`   | 8px   | Rows                                          |
+| `rounded-lg`   | 8px   | Tooltips                                      |
 | `rounded-xl`   | 8px   | Small cards, bubbles                          |
-| `rounded-2xl`  | 8px   | Fields, alerts, small cards                   |
-| `rounded-3xl`  | 12px  | Popovers, menus                               |
+| `rounded-2xl`  | 8px   | Fields, menu rows, alerts                     |
+| `rounded-3xl`  | 12px  | Menus, popovers, toasts                       |
 | `rounded-4xl`  | 12px  | Cards, dialogs, panels                        |
 | `rounded-full` | pill  | Buttons, badges, nav links, switches, avatars |
 
@@ -116,16 +126,15 @@ Depth is a surface step plus a hairline. Flat panels do not cast a drop shadow.
 
 ```css
 @theme inline {
-  --shadow-card: 0 0 0 1px var(--border);
-  --shadow-inset: inset 0 0 0 1px var(--border);
-  --shadow-card-lg: var(--shadow-lg);
+  --shadow-card: inset 0 0 0 1px var(--border);
+  --shadow-inset: inset 0 0 0 1px var(--border), inset 0 1px 2px var(--edge-shade);
 }
 
 @theme {
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 2px 32px var(--shadow-ambient), 0 0 0 1px var(--shadow-outline);
+  --shadow-md: var(--overlay-shadow);
   --shadow-lg: var(--shadow-md);
   --shadow-xl: var(--shadow-md);
 }
@@ -139,80 +148,82 @@ Depth is a surface step plus a hairline. Flat panels do not cast a drop shadow.
 | `glass`        | Sticky header only                                 |
 | `shadow-lg`    | Floating windows and menus                         |
 
-- **Glass:** `packages/ui/src/styles/globals.css`. Background at 82%, `blur(20px)`. It turns solid for `prefers-reduced-transparency` and `prefers-contrast: more`. High contrast adds a 1px foreground outline. The sticky header adds `border`. Buttons never get glass.
+- **Glass:** `packages/ui/src/styles/globals.css`. Background at 84% (`--glass`), `blur(16px) saturate(105%)`, and the secondary button shadow. It turns solid for `prefers-reduced-transparency` and `prefers-contrast: more`. High contrast adds a 1px foreground outline. Buttons never get glass.
 - **Blur exception:** the home hero headline uses `blur-in` once on load. Section headings use `blur-in-view` once when they enter view. No other blur.
-- **Floating layers** (popovers, menus, dialogs): `shadow-lg`. Popovers and menus scale from their trigger (`origin-(--transform-origin)`). Modals stay centered.
+- **Floating layers** (popovers, menus, dialogs): `shadow-lg`, which has a 12% ink rim. They open in 150ms and close in 100ms. Popovers and menus scale from their trigger (`origin-(--transform-origin)`). Modals stay centered.
 - **Bands:** a section can sit on `bg-surface-raised/40`. A sunken group uses `rounded-4xl bg-surface-raised shadow-inset`.
 
 ## 6. Layout
 
 - Page content: `mx-auto max-w-6xl px-4 sm:px-8`. Text blocks: `max-w-2xl` or `max-w-4xl`.
 - Sections: `py-16`, with `scroll-mt-24` under the sticky header.
-- Navigation floats: a pill bar, `sticky top-0`, `px-4 pt-4`, `rounded-full border glass`.
+- Navigation floats: a pill bar, `sticky top-0`, `px-4 pt-4`, `rounded-full glass`.
 - The page header is the only glass surface.
 
 ## 7. Components
 
 Components are shadcn/ui on Base UI (style `base-luma`, set in `packages/ui/components.json`). Each one is a file in `packages/ui/src/components/<name>.tsx`. Add more with `bunx shadcn add <name>`, or copy from the `paddy` project, then restyle. ui-sdk stays only for custom primitives that shadcn and Base UI do not have, which today is `hold-button`.
 
-The look lives in the component files, not in global tokens. Soft skeuomorphism is a faint gradient plus a hairline. It is never a heavy bevel or a stack of inner shadows.
+The look lives in the component files, not in global tokens. Fills are flat. Solid buttons have a thin lit rim and a small shadow from the `--button-*` tokens.
 
 ### Button
 
 Pill buttons have text only. Do not put arrows or icons inside them. Quiet text links (`variant="link"`) use plain words only, for example "Learn more". Do not use `→`, `•`, or `·` in UI copy. Icon-only buttons (`size="icon*"`) and the loading `Spinner` are allowed.
 
-| Variant       | Use                                       | Look                                                                 |
-| ------------- | ----------------------------------------- | -------------------------------------------------------------------- |
-| `default`     | Main action ("Save plan", "Choose plan")  | Ink fill with a soft sheen. One per group. Hover fades to foreground |
-| `brand`       | Confirm a field action ("Start planting") | Rose fill with a soft sheen. Hover fades 10%                         |
-| `secondary`   | Second action ("Save draft")              | Raised fill with a sheen and an inset 1px hairline                   |
-| `outline`     | Quiet action over a surface               | Transparent, hairline, accent wash on hover                          |
-| `ghost`       | Nav links, toolbar actions                | Muted text, accent wash on hover                                     |
-| `destructive` | Delete                                    | Red fill with a soft sheen. Hover fades 10%                          |
-| `link`        | Inline links                              | Muted text. Color changes on hover                                   |
+| Variant       | Use                                       | Look                                                                     |
+| ------------- | ----------------------------------------- | ------------------------------------------------------------------------ |
+| `default`     | Main action ("Save plan", "Choose plan")  | Ink fill, `shadow-button`. One per group. Hover fades to foreground      |
+| `brand`       | Confirm a field action ("Start planting") | Rose fill, `shadow-button-brand`. Hover mixes in 10% page color          |
+| `secondary`   | Second action ("Save draft")              | White fill in light, faint white wash in dark, `shadow-button-secondary` |
+| `outline`     | Quiet action over a surface               | Transparent, hairline, accent wash on hover                              |
+| `ghost`       | Nav links, toolbar actions                | Muted text, accent wash on hover                                         |
+| `destructive` | Delete                                    | Red text on a 15% red tint. 25% on hover                                 |
+| `link`        | Inline links                              | Muted text. Ink with an underline on hover                               |
 
-The sheen is `linear-gradient(180deg, rgb(255 255 255 / 0.14), transparent)` laid over a solid background color. Hover fades the color, because a gradient cannot transition. There is no inner shadow, no drop shadow and no bevel. The `secondary` hairline is an inset `box-shadow`, not a `border`. A real border would let the gradient paint underneath it and show a seam. The recipe lives in `buttonVariants` (a `cva` call) in `packages/ui/src/components/button.tsx`.
+The recipe lives in `buttonVariants` (a `cva` call) in `packages/ui/src/components/button.tsx`.
 
-Focus is `ring-3 ring-ring/40`. Press uses the `pressable` utility: scale 0.97 on pointer-down, except when the button opens a popup. The button transition is 150ms on `color`, `background-color`, `border-color`, `box-shadow` and `scale` with `cubic-bezier(0.23, 1, 0.32, 1)`. This is the one place a curve is written in a component, because it is stronger than the global `ease-out`. Under reduced motion the scale is off and colors still fade. Disabled is `opacity-50`.
+Focus is `ring-3 ring-ring/40`. Press uses the `pressable` utility: scale 0.97 on pointer-down, except when the button opens a popup. Under reduced motion the scale is off and colors still fade. Disabled is `opacity-50`. A disabled button with a `Spinner` is `opacity-70`.
 
 Live showcase: `/buttons` in the app. Every variant, size and state is on that page.
 
-Sizes: `xs` 24px, `sm` 28px, `default` 32px, `lg` 44px, plus matching `icon` sizes. Default and `sm` use 13px type.
+Sizes: `xs` 24px, `sm` 28px, `default` 38px, `lg` 48px, plus matching `icon` sizes. Default and `sm` use 13px type.
 
 ### Badge
 
-`h-5 rounded-full text-xs font-medium`, defined in `packages/ui/src/components/badge.tsx` (a `cva` call). Variants: `default`, `brand` (rose tint with a faint inset ring, for good status), `secondary` (inset hairline), `destructive` (red tint, for urgency), `outline`, `ghost`, `link`.
+`h-5 rounded-full text-xs font-medium`, defined in `packages/ui/src/components/badge.tsx` (a `cva` call). Variants: `default`, `brand`, `secondary`, `outline`, `success`, `warning`, `destructive`, `info`, `ghost`, `link`. Status variants use the `-subtle` fill, the `-text` color, and the `-edge` line.
+
+`BadgeMarker` is a 6px square status mark. Always put a word beside it. Square marks are for reading. Round shapes are for pressing.
 
 ### Fields
 
-Quiet fields with a hairline. Focus shows a rose ring (`ring-3 ring-ring/40`). Invalid uses `border-destructive` and `ring-destructive/20`.
+Quiet fields, 36px high, with a 1px line outside the box. Every field uses the `field-control` utility, which draws the hover, focus, and invalid lines. Focus is a rose line and a 4px rose ring at 40%. Invalid is a red line and a 4px red ring at 20%, also while focused. Text is 16px on phones, so iOS does not zoom, and 13px from 768px up.
 
 A field is a label, the control, and either help text (`FieldDescription`) or an error (`FieldError`). Disabled fields use `data-disabled`.
 
-| Control                 | Notes                                                                                                                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input                   | Placeholder "Field name". States: default, hover, focus, disabled, invalid                                                                                                                        |
-| Textarea                | Grows with content. `rounded-2xl`                                                                                                                                                                 |
-| Select                  | Custom list and `NativeSelect`                                                                                                                                                                    |
-| Input group             | Icon on the start, meta text on the end                                                                                                                                                           |
-| Slider                  | Recessed track with a soft inner shadow, ink fill, ink thumb with a sheen and a small drop shadow. Values are arrays, for example `value={[offset]}`. See `packages/ui/src/components/slider.tsx` |
-| Checkbox, radio, switch | Horizontal field: control, label, optional description                                                                                                                                            |
+| Control                 | Notes                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input                   | Placeholder "Field name". States: default, hover, focus, disabled, invalid                                                                  |
+| Textarea                | Grows with content. `rounded-2xl`                                                                                                           |
+| Select                  | Custom list and `NativeSelect`                                                                                                              |
+| Input group             | Icon on the start, meta text on the end                                                                                                     |
+| Slider                  | 6px raised track, rose fill, 16px ink thumb. Values are arrays, for example `value={[offset]}`. See `packages/ui/src/components/slider.tsx` |
+| Checkbox, radio, switch | Horizontal field: control, label, optional description. A switch that is on is rose                                                         |
 
 ### Card
 
-`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` from `packages/ui/src/components/card.tsx`. The card is `bg-card surface-lit rounded-4xl shadow-card` with a faint top-lit gradient (`--edge-light` at 40%, fading out by half height). `shadow-card` is the hairline only. Spacing follows `--card-spacing`. `size="sm"` is the compact card. No drop shadow. Use `surface-lit` on any flat panel that should match the card wash.
+`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` from `packages/ui/src/components/card.tsx`. The card is `bg-card rounded-4xl shadow-card`. `shadow-card` is the hairline rim only. Spacing follows `--card-spacing`. `size="sm"` is the compact card. No drop shadow.
 
 ### Data
 
-- **Table:** wrap in `rounded-4xl bg-card p-2 shadow-card`. IDs use `font-mono text-xs`. Status uses a badge.
-- **Tabs:** pill list. The active trigger has the strongest contrast.
+- **Table:** wrap in `rounded-4xl bg-card p-2 shadow-card`. Headers are 36px in `type-label-mono`. Rows are 40px. IDs use `font-mono text-xs`. Status uses a badge.
+- **Tabs:** pill list. The active trigger is an ink pill.
 - **Accordion:** `rounded-4xl bg-card px-6 shadow-card`.
 - **Progress, skeleton, avatar group, item:** sit inside a card. Skeletons keep the layout still.
 - **Empty:** icon, title, one sentence, one primary button.
 
 ### Feedback
 
-Short, friendly messages. Red only when something is wrong. Alerts have a default and a `destructive` variant. Toasts use `toast.success` and `toast.error`. A pending task shows `Spinner` next to muted text.
+Short, friendly messages. Red only when something is wrong. Alerts have `default`, `success`, `warning`, and `destructive` variants. Toasts use `toast.success` and `toast.error`. A pending task shows `Spinner`, a 3 by 3 square loader, next to muted text. Sizes that are a multiple of 11px stay sharp.
 
 ### Sidebar
 
@@ -222,7 +233,7 @@ shadcn `Sidebar` in `packages/ui/src/components/sidebar.tsx`. Wrap the app in `S
 - **`sidebar`**: a flat sidebar with a hairline divider and an unframed main area.
 - Desktop collapses to a 3rem icon rail with Cmd/Ctrl+B or the trigger. It is not resizable. Collapsed items show a tooltip.
 - Below 768px the sidebar becomes a left sheet.
-- Active item: neutral `secondary` fill with the soft sheen and an inset hairline, like the secondary button. Inactive items: flat, with an accent wash on hover. Rows scale to 0.97 on press.
+- Active item: quiet `--sidebar-accent` fill. Inactive items: flat, with an accent wash on hover. Rows scale to 0.97 on press.
 - The page header is `PageHeader` (`min-h-14 shrink-0`, sticky, glass). Keep `shrink-0`, or the flex column squashes it.
 
 ### Overlays
@@ -243,16 +254,16 @@ Floating layers. Each one opens from a secondary button.
 
 Motion values live in `packages/ui/src/styles/globals.css`. Do not write new cubic-bezier values in components.
 
-| Token          | Value                              | Use                                                                      |
-| -------------- | ---------------------------------- | ------------------------------------------------------------------------ |
-| duration       | 160ms                              | Every color fade (the default)                                           |
-| `ease-out`     | `cubic-bezier(.25, .46, .45, .94)` | Color fades and enter/exit                                               |
-| `ease-in-out`  | `cubic-bezier(.77, 0, .175, 1)`    | Elements that move or resize on screen                                   |
-| `pressable`    | scale 0.97, 160ms                  | Press feedback on pointer-down                                           |
-| `rise-in`      | 640ms, 12px                        | Hero only, once, 80ms stagger                                            |
-| `blur-in`      | 700ms, 8px blur                    | Hero headline only, once, 60ms per word                                  |
-| `blur-in-view` | 700ms, 8px blur                    | Section headings, once, when they enter view                             |
-| `rise-in-view` | 640ms, 12px rise, no blur          | Content blocks, once, when they enter view; the 12px rise uses `rise-in` |
+| Token          | Value                           | Use                                                                     |
+| -------------- | ------------------------------- | ----------------------------------------------------------------------- |
+| duration       | 160ms                           | Every color fade (the default)                                          |
+| `ease-out`     | `cubic-bezier(.23, 1, .32, 1)`  | Color fades and enter/exit                                              |
+| `ease-in-out`  | `cubic-bezier(.77, 0, .175, 1)` | Elements that move or resize on screen                                  |
+| `pressable`    | scale 0.97, 160ms               | Press feedback on pointer-down                                          |
+| `rise-in`      | 630ms, 8px                      | Hero only, once, 60ms stagger                                           |
+| `blur-in`      | 630ms, 8px blur                 | Hero headline only, once, 60ms per word                                 |
+| `blur-in-view` | 630ms, 8px blur                 | Section headings, once, when they enter view                            |
+| `rise-in-view` | 630ms, 8px rise, no blur        | Content blocks, once, when they enter view; the 8px rise uses `rise-in` |
 
 Rules:
 
@@ -266,7 +277,7 @@ Rules:
 
 Build these from tokens and components only.
 
-- **Floating navbar.** `rounded-full border glass`. Ghost links. One ink CTA on the end.
+- **Floating navbar.** `rounded-full glass`. Ghost links. One ink CTA on the end.
 - **Pricing card.** `Card`, a `type-headline` price, a destructive badge for a short offer, a feature list with rose check icons, a full-width primary button, and a full-width secondary button.
 - **Testimonials.** A two-tone `type-headline` (ink line, then `text-muted-foreground`). One `bg-card` card and one `bg-primary` card. Five rose stars, the quote, then an avatar and a name.
 - **Sunken panel with media cards.** `rounded-4xl bg-surface-raised shadow-inset`, then the media card pattern from section 4. Horizontal scroll on small screens.
