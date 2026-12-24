@@ -195,7 +195,8 @@ export function playLetters(
       const sinceTurn = turns - turn;
       const flicker = chanceAt(turn, letter.pace * 99);
       const fade = Math.min(1, sinceTurn * 5, (1 - sinceTurn) * 5 + 0.35);
-      context.globalAlpha = presence * (0.7 + 0.3 * flicker) * fade * (0.85 + 0.15 * letter.light);
+      context.globalAlpha =
+        presence * (0.52 + 0.22 * flicker) * fade * (0.85 + 0.15 * letter.light);
       context.fillStyle = letter.color;
       const step = Math.floor(letter.light * 15 + (flicker - 0.5) * 2.4);
       context.fillText(LETTERS[Math.min(14, Math.max(0, step))], letter.x, letter.y);
