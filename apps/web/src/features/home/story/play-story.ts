@@ -18,7 +18,7 @@ import {
   SCENE_HEIGHT,
   SCENE_WIDTH,
 } from "./dots";
-import { clamp, mix, random, smooth } from "./math";
+import { clamp, mix, random, restartRandom, smooth } from "./math";
 import { createOpening } from "./opening";
 import {
   climberSpot,
@@ -90,6 +90,8 @@ function solidity(stop: number, current: number) {
 
 /* Plays the scroll story inside a track. Returns a function that stops it. */
 export function playStory(track: HTMLElement) {
+  restartRandom();
+
   function find<Type extends Element = HTMLElement>(name: string) {
     return track.querySelector<Type>(`[data-story="${name}"]`)!;
   }
@@ -604,6 +606,7 @@ export function playStory(track: HTMLElement) {
   async function loadEngine() {
     const response = await fetch("/home/software-engine.json", { signal: cleanup.signal });
     const { svg: markup, data }: { svg: string; data: EngineData } = await response.json();
+    if (cleanup.signal.aborted) return;
     layerElements.engine.innerHTML = markup;
     const svg = layerElements.engine.querySelector("svg")!;
     const pose = createEnginePoser(svg, data);

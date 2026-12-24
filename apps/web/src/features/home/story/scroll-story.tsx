@@ -67,13 +67,13 @@ export function ScrollStory() {
 
         {metrics.map(function renderMetric(metric) {
           return (
-            <div key={metric.label} data-story="tag" className="story-tag">
+            <div key={metric.label} data-story="tag" aria-hidden="true" className="story-tag">
               <b>{metric.value}</b>
               {metric.label}
             </div>
           );
         })}
-        <div data-story="star-tag" className="story-tag story-star-tag">
+        <div data-story="star-tag" aria-hidden="true" className="story-tag story-star-tag">
           <span className="text-brand-text">North star metric</span>
           <b>1,284</b>
           repeat orders a week

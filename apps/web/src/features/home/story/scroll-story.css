@@ -300,3 +300,37 @@
     font-size: 24px;
   }
 }
+
+/* Without JavaScript nothing can play, so the texts simply follow each other. */
+@media (scripting: none) {
+  .story-track,
+  .story-stage {
+    position: relative;
+    height: auto;
+  }
+
+  .story-stage {
+    display: grid;
+    gap: 64px;
+    padding: 112px max(20px, calc(50% - 640px)) 0;
+  }
+
+  .story-anchor {
+    top: 0;
+  }
+
+  .story-copy,
+  .story-beat {
+    position: static;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    opacity: 1;
+  }
+
+  .story-canvas,
+  .story-layer,
+  .story-tag {
+    display: none;
+  }
+}
