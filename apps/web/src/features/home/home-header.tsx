@@ -6,16 +6,20 @@ import { useEffect, useState } from "react";
 import { pageLinks } from "@/features/home/links";
 import { Mark } from "@/features/mark/mark";
 
-/* The header leaves when the reader scrolls down, so it never covers the story, and returns on the way up. */
-function useHiddenOnScrollDown() {
+/* The header leaves only while the reader scrolls down through the story, so it does not cover it. */
+function useHiddenInStory() {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(function watchScrollDirection() {
+    const story = document.querySelector(".story-track");
+    if (!story) return;
+    const headerBottom = 64;
     let lastY = window.scrollY;
 
     function updateHeader() {
       const distance = window.scrollY - lastY;
-      if (window.scrollY < 80) setIsHidden(false);
+      const isInStory = story!.getBoundingClientRect().bottom > headerBottom;
+      if (window.scrollY < 80 || !isInStory) setIsHidden(false);
       else if (Math.abs(distance) > 4) setIsHidden(distance > 0);
       else return;
       lastY = window.scrollY;
@@ -31,7 +35,7 @@ function useHiddenOnScrollDown() {
 }
 
 export function HomeHeader({ currentPage }: { currentPage?: string }) {
-  const isHidden = useHiddenOnScrollDown();
+  const isHidden = useHiddenInStory();
 
   return (
     <header data-hidden={isHidden} className="home-header">

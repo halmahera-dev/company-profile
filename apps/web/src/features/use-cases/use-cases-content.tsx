@@ -8,7 +8,6 @@ import { Chapter } from "./chapter";
 import { FarmsExample } from "./farms-example";
 import { GovernmentChapter } from "./government-chapter";
 import { ClaimsExample, ContainerExample, VisitExample } from "./industry-examples";
-import { IndustryNav } from "./industry-nav";
 import { useCases } from "./use-cases";
 import "./use-cases.css";
 
@@ -22,7 +21,17 @@ export function UseCasesContent() {
           build. They are not our clients’ screens.
         </p>
       </div>
-      <IndustryNav />
+      <nav aria-label="Industries" className="home-column">
+        <div className="-ml-3.5 flex flex-wrap gap-1">
+          {Object.values(useCases).map(function renderLink({ id, industry }) {
+            return (
+              <Button key={id} variant="ghost" nativeButton={false} render={<a href={`#${id}`} />}>
+                {industry}
+              </Button>
+            );
+          })}
+        </div>
+      </nav>
 
       <GovernmentChapter />
       <Chapter

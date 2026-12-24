@@ -49,6 +49,19 @@ function whenLoaded(image: HTMLImageElement, signal: AbortSignal) {
   });
 }
 
+/* A bright version of the colour around a letter, so it blends with its subject and still stands out. */
+function tintedColor(color: number[], brightness: number) {
+  const grey = color[0] * 0.3 + color[1] * 0.59 + color[2] * 0.11;
+  const hue = color.map((channel) => channel - grey);
+  const strongest = Math.max(1, ...hue.map(Math.abs));
+  const strength = Math.min(5, 90 / strongest);
+  const lifted = Math.min(235, Math.max(185, brightness + 135));
+  const channels = hue.map((channel) =>
+    Math.round(clamp((lifted + channel * strength) / 255) * 255),
+  );
+  return `rgb(${channels})`;
+}
+
 /* Reads the photo once for each size: which cells get a letter, how bright it is and in which colour. */
 function placeLetters(
   photo: Photo,
@@ -73,14 +86,14 @@ function placeLetters(
 
   const allowed = readPixels(mask);
   const pixels = readPixels(image);
-  const spots: { column: number; row: number; at: number; brightness: number }[] = [];
+  const spots: { column: number; row: number; brightness: number }[] = [];
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       const at = (row * columns + column) * 4;
       if (allowed[at] <= 128) continue;
       if (photo.lettersEnd && column / columns >= photo.lettersEnd) continue;
       const brightness = pixels[at] * 0.3 + pixels[at + 1] * 0.59 + pixels[at + 2] * 0.11;
-      spots.push({ column, row, at, brightness });
+      spots.push({ column, row, brightness });
     }
   }
   const sorted = spots.map((spot) => spot.brightness).sort((a, b) => a - b);
@@ -93,8 +106,22 @@ function placeLetters(
     return Math.hypot((across - point.x) * ratio, down - point.y);
   }
 
+  /* One cell alone can be almost black, so its neighbours on the same subject count too. */
+  function colorAround(column: number, row: number) {
+    const sum = [0, 0, 0];
+    for (let y = Math.max(0, row - 2); y <= Math.min(rows - 1, row + 2); y++) {
+      for (let x = Math.max(0, column - 2); x <= Math.min(columns - 1, column + 2); x++) {
+        const at = (y * columns + x) * 4;
+        if (allowed[at] <= 128) continue;
+        for (let channel = 0; channel < 3; channel++) sum[channel] += pixels[at + channel];
+      }
+    }
+    const total = Math.max(1, sum[0] + sum[1] + sum[2]);
+    return sum.map((channel) => (channel / total) * 255);
+  }
+
   const letters: Letter[] = [];
-  for (const { column, row, at, brightness } of spots) {
+  for (const { column, row, brightness } of spots) {
     const x = left + column * cell.width;
     const y = top + row * cell.height;
     if (x < -cell.width || x > frame.width || y < -cell.height || y > frame.height) continue;
@@ -111,17 +138,12 @@ function placeLetters(
         Math.cos(row * 0.47 - column * 0.13);
     if (light < 0.1 || chance > (0.62 + 0.6 * light) * (0.5 + 0.65 * cluster)) continue;
 
-    const whiteness = 0.56 + 0.24 * light;
-    const channels = [0, 1, 2].map(function lighten(channel) {
-      const lifted = Math.min(255, pixels[at + channel] * 1.25 + 18);
-      return Math.floor(lifted * (1 - whiteness) + 255 * whiteness);
-    });
     const edgeNoise = (chanceAt(column, row) - 0.5) * 0.16 * (photo.lettersReach.full / 0.62);
     letters.push({
       x: x + cell.width / 2,
       y: y + cell.height / 2,
       light,
-      color: `rgb(${channels})`,
+      color: tintedColor(colorAround(column, row), brightness * photo.brightness),
       distance: distanceTo(photo.lettersStart, column, row) + edgeNoise,
       chance,
       pace: chanceAt(column * 7, row * 3),
@@ -173,8 +195,7 @@ export function playLetters(
       const sinceTurn = turns - turn;
       const flicker = chanceAt(turn, letter.pace * 99);
       const fade = Math.min(1, sinceTurn * 5, (1 - sinceTurn) * 5 + 0.35);
-      context.globalAlpha =
-        presence * (0.35 + 0.65 * flicker) * fade * (0.72 + 0.28 * letter.light);
+      context.globalAlpha = presence * (0.7 + 0.3 * flicker) * fade * (0.85 + 0.15 * letter.light);
       context.fillStyle = letter.color;
       const step = Math.floor(letter.light * 15 + (flicker - 0.5) * 2.4);
       context.fillText(LETTERS[Math.min(14, Math.max(0, step))], letter.x, letter.y);
