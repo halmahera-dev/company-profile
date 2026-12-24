@@ -14,6 +14,10 @@ const colorPairs = [
   { name: "Raised panel", background: "surface-raised", foreground: "foreground" },
   { name: "Brand text on page", background: "background", foreground: "brand-text" },
   { name: "Destructive on page", background: "background", foreground: "destructive" },
+  { name: "Success panel", background: "success-subtle", foreground: "success-text" },
+  { name: "Warning panel", background: "warning-subtle", foreground: "warning-text" },
+  { name: "Destructive panel", background: "destructive-subtle", foreground: "destructive-text" },
+  { name: "Body text on panel", background: "card", foreground: "body" },
   { name: "Faint text on page", background: "background", foreground: "faint-foreground" },
 ];
 
@@ -37,6 +41,19 @@ const paletteGroups = [
       { name: "Rose", token: "brand" },
       { name: "Rose text", token: "brand-text" },
       { name: "Destructive", token: "destructive" },
+    ],
+  },
+  {
+    name: "Status",
+    swatches: [
+      { name: "Success", token: "success" },
+      { name: "Success panel", token: "success-subtle" },
+      { name: "Warning", token: "warning" },
+      { name: "Warning panel", token: "warning-subtle" },
+      { name: "Destructive panel", token: "destructive-subtle" },
+      { name: "Info", token: "info" },
+      { name: "Info panel", token: "info-subtle" },
+      { name: "Rose panel", token: "brand-subtle" },
     ],
   },
   {
@@ -72,35 +89,35 @@ const typeTokens = [
   },
   {
     token: "type-title",
-    spec: "20px / 1.3 / 590 · Inter",
+    spec: "20px / 26px / 590 / -0.014em · Inter",
     use: "Card and block titles",
     className: "type-title",
     sample: "Sawah Barat · 2.4 ha",
   },
   {
     token: "type-lead",
-    spec: "18–24px / 1.33 / 400 · Inter",
+    spec: "18–24px / 1.33 / 400 / -0.012em · Inter",
     use: "Intro paragraphs",
     className: "type-lead",
     sample: "Rain is coming on Thursday, so plant the seedlings before then.",
   },
   {
-    token: "body",
-    spec: "15px / 1.6 / 400 / -0.011em · Inter",
-    use: "Body copy",
-    className: "",
+    token: "type-body",
+    spec: "15px / 24px / 400 / -0.011em · Inter",
+    use: "Body copy, card and dialog text",
+    className: "type-body",
     sample: "The field has 82% soil moisture and no pest reports.",
   },
   {
-    token: "type-caption",
-    spec: "13px / 1.5 · Inter, muted",
-    use: "UI, meta and help text",
-    className: "type-caption text-muted-foreground",
+    token: "type-ui",
+    spec: "13px / 20px / -0.01em · Inter",
+    use: "Buttons, fields, menus, help text",
+    className: "type-ui text-muted-foreground",
     sample: "Updated 12 minutes ago",
   },
   {
     token: "type-label-mono",
-    spec: "11px uppercase · Geist Mono",
+    spec: "11px / 16px / 0.04em uppercase · Geist Mono",
     use: "IDs, dates, figure captions",
     className: "type-label-mono text-muted-foreground",
     sample: "SW-0142 · Oct 20",
@@ -108,12 +125,17 @@ const typeTokens = [
 ];
 
 const radiusSteps = [
-  { token: "rounded-sm", value: "4px", use: "Inline code, tags", className: "rounded-sm" },
-  { token: "rounded-md", value: "6px", use: "Menu items, sidebar rows", className: "rounded-md" },
+  {
+    token: "rounded-sm",
+    value: "4px",
+    use: "Inline code, tags, checkboxes",
+    className: "rounded-sm",
+  },
+  { token: "rounded-md", value: "8px", use: "Rows", className: "rounded-md" },
   {
     token: "rounded-2xl",
     value: "8px",
-    use: "Fields, alerts, small cards",
+    use: "Fields, menu rows, alerts",
     className: "rounded-2xl",
   },
   { token: "rounded-3xl", value: "12px", use: "Popovers, menus", className: "rounded-3xl" },
@@ -128,19 +150,20 @@ const radiusSteps = [
 
 const elevationSteps = [
   { token: "bg-card", use: "Panel, one step up", className: "bg-card" },
-  { token: "shadow-card", use: "Flat panels (hairline)", className: "bg-card shadow-card" },
+  { token: "shadow-card", use: "Flat panels (hairline rim)", className: "bg-card shadow-card" },
   { token: "shadow-inset", use: "Raised inner panel", className: "bg-surface-raised shadow-inset" },
-  { token: "glass", use: "Sticky header only", className: "glass border" },
+  { token: "glass", use: "Sticky header only", className: "glass" },
   { token: "shadow-lg", use: "Floating windows, menus", className: "bg-card shadow-lg" },
 ];
 
 const motionTokens = [
   { token: "duration", value: "160ms", use: "Every color fade (default)" },
-  { token: "ease-out", value: "cubic-bezier(.25, .46, .45, .94)", use: "All motion" },
+  { token: "ease-out", value: "cubic-bezier(.23, 1, .32, 1)", use: "All motion" },
   { token: "ease-in-out", value: "cubic-bezier(.77, 0, .175, 1)", use: "Move or resize on screen" },
   { token: "pressable", value: "scale 0.97 · 160ms", use: "Press feedback on pointer-down" },
-  { token: "rise-in", value: "640ms · 12px", use: "Hero only, once, 80ms stagger" },
-  { token: "blur-in", value: "700ms · 8px blur", use: "Hero headline only, once, 60ms per word" },
+  { token: "rise-in", value: "630ms · 8px", use: "Hero only, once, 60ms stagger" },
+  { token: "menus", value: "150ms in, 100ms out", use: "Menus and dialogs" },
+  { token: "blur-in", value: "630ms · 8px blur", use: "Hero headline only, once, 60ms per word" },
 ];
 
 export function FoundationsSection() {

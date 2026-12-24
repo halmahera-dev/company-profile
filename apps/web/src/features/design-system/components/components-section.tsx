@@ -357,6 +357,16 @@ export function ComponentsSection() {
               <AlertTitle>Rain on Thursday</AlertTitle>
               <AlertDescription>Plant the seedlings before Wednesday evening.</AlertDescription>
             </Alert>
+            <Alert variant="success">
+              <HugeiconsIcon icon={Notification01Icon} />
+              <AlertTitle>Plan saved</AlertTitle>
+              <AlertDescription>Your team can see it now.</AlertDescription>
+            </Alert>
+            <Alert variant="warning">
+              <HugeiconsIcon icon={Notification01Icon} />
+              <AlertTitle>Water is low in Sawah Barat</AlertTitle>
+              <AlertDescription>Open the north gate before Friday.</AlertDescription>
+            </Alert>
             <Alert variant="destructive">
               <HugeiconsIcon icon={Notification01Icon} />
               <AlertTitle>Pest report in Sawah Timur</AlertTitle>
