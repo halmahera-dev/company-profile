@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { ThemeSwitch } from "@/components/theme-switch";
 import { pageLinks } from "@/features/home/links";
 import { Mark } from "@/features/mark/mark";
@@ -20,9 +18,6 @@ export function HomeFooter() {
               </a>
             );
           })}
-          <Link href="/team" className={linkStyle}>
-            Team
-          </Link>
           <a href="https://github.com/halmahera-dev" className={linkStyle}>
             GitHub
           </a>

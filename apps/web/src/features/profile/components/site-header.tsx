@@ -8,7 +8,6 @@ export const contactEmail = "support@halmahera.site";
 
 const navLinks = [
   { href: "/#work", label: "Work" },
-  { href: "/team", label: "Team" },
   { href: "/#contact", label: "Contact" },
 ] as const;
 

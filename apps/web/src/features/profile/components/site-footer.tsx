@@ -5,7 +5,6 @@ import { contactEmail } from "@/features/profile/components/site-header";
 export function SiteFooter() {
   const links = [
     { href: "/#work", label: "Work" },
-    { href: "/team", label: "Team" },
     { href: "/#contact", label: "Contact" },
     { href: "/mark", label: "Mark" },
     { href: "/design-system", label: "Design System" },
