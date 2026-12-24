@@ -10,7 +10,7 @@ import "./use-cases.css";
 export function UseCases() {
   return (
     <section id="work" className="home-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:gap-12 lg:py-32">
-      <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
         <BlurInHeading className="home-headline">See what we can build for you.</BlurInHeading>
         <div className="-ml-3.5 sm:ml-0">
           <Button variant="link" nativeButton={false} render={<Link href="/use-cases" />}>
