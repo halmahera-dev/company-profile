@@ -1,5 +1,4 @@
 import { Ending } from "@/features/home/ending";
-import { FreightDesign } from "@/features/home/freight-design";
 import { HomeFooter } from "@/features/home/home-footer";
 import { HomeHeader } from "@/features/home/home-header";
 import { ScrollStory } from "@/features/home/story/scroll-story";
@@ -16,7 +15,6 @@ export function HomeContent() {
       <HomeHeader />
       <main>
         <ScrollStory />
-        <FreightDesign />
         <UseCases />
         <Ending />
       </main>

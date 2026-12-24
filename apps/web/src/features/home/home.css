@@ -85,34 +85,6 @@ html:has([data-page="home"]) {
   }
 }
 
-.freight-frame {
-  overflow: hidden;
-  border-radius: 16px;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 24px 80px rgb(0 0 0 / 0.6);
-}
-
-/* On phones the whole window would be too small to read, so it shows its main part under the open panel. */
-@media (max-width: 639px) {
-  .freight-window {
-    width: 760px;
-    max-width: none;
-    margin-left: -136px;
-    margin-bottom: -60px;
-  }
-
-  .freight-panel {
-    position: absolute;
-    inset: auto 10px 10px;
-    width: calc(100% - 20px);
-    border-radius: 10px;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.12),
-      0 24px 64px rgb(0 0 0 / 0.65);
-  }
-}
-
 .crew {
   position: relative;
   display: grid;
