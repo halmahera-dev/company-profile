@@ -10,6 +10,7 @@ export const cn = createCn({
     conflictingClassGroups: {
       "type-scale": ["type-text", "font-size", "font-weight", "font-family", "leading", "tracking"],
       "type-text": ["type-scale", "font-size", "leading", "tracking"],
+      "font-size": ["type-text"],
     },
   },
 });

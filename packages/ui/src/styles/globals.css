@@ -273,7 +273,7 @@
     0 0 0 1px var(--brand), 0 0 0 4px color-mix(in srgb, var(--brand) 40%, transparent);
   background-color: var(--field);
   box-shadow: 0 0 0 1px var(--input);
-  outline: none;
+  outline: 1px solid transparent;
   transition: box-shadow 160ms var(--ease-out);
 
   @variant hover {
@@ -284,7 +284,7 @@
     box-shadow: var(--field-focus-shadow);
   }
 
-  &:has(:is(input, textarea):focus-visible),
+  &:has(:is(input, textarea):focus-visible):not(:has([aria-invalid="true"])),
   &[data-popup-open] {
     box-shadow: var(--field-focus-shadow);
   }
@@ -806,6 +806,17 @@
   }
   html {
     @apply font-sans;
+  }
+
+  /* Forced colors drop box shadows, so controls get a real edge and focus outline. */
+  @media (forced-colors: active) {
+    [data-slot]:is(button, [role="checkbox"], [role="radio"], [role="switch"]) {
+      outline: 1px solid ButtonBorder !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+    }
   }
 
   /* Reduced motion keeps the fade of menus and dialogs and drops the movement. */
