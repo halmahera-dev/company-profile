@@ -2,6 +2,7 @@
 
 import { Button } from "@halmahera/ui/components/button";
 import { cn } from "@halmahera/ui/lib/utils";
+import { useRef } from "react";
 
 type Tone = "plain" | "good" | "late";
 
@@ -38,6 +39,8 @@ export function ExampleScreen({
   secondAction?: Action;
   children: React.ReactNode;
 }) {
+  const actionRef = useRef<HTMLButtonElement>(null);
+
   return (
     <div
       role="group"
@@ -53,6 +56,7 @@ export function ExampleScreen({
       {/* The same button stays through every step, so keyboard focus is not lost. */}
       <div className="mt-auto flex flex-wrap gap-2 px-2.5 pt-4">
         <Button
+          ref={actionRef}
           variant={action.isQuiet ? "secondary" : "default"}
           disabled={action.isWaiting}
           focusableWhenDisabled
@@ -61,7 +65,13 @@ export function ExampleScreen({
           {action.label}
         </Button>
         {secondAction && (
-          <Button variant="ghost" onClick={secondAction.onPress}>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              secondAction.onPress();
+              actionRef.current?.focus();
+            }}
+          >
             {secondAction.label}
           </Button>
         )}

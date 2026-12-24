@@ -41,12 +41,15 @@ export function FarmsExample() {
   const north = (mapArea.north - down * mapArea.degrees).toFixed(2);
   const east = (mapArea.west + across * mapArea.degrees).toFixed(2);
 
+  const farm = `Farm ${String(selected + 1).padStart(2, "0")}`;
+  const place = `${north}° N, ${east}° E`;
+
   return (
     <ExampleScreen
       title="Coffee batch 0412"
       status={isSent ? "Sent to your buyer" : `${farms.length} farms`}
       statusTone={isSent ? "good" : "plain"}
-      announcement={isSent ? "Sent to your buyer." : ""}
+      announcement={isSent ? "Sent to your buyer." : `${farm}, ${place}`}
       action={{
         label: isSent ? "Start again" : "Send the farm locations",
         onPress: () => setIsSent(!isSent),
@@ -68,8 +71,8 @@ export function FarmsExample() {
           );
         })}
       </div>
-      <ExampleRow label={`Farm ${String(selected + 1).padStart(2, "0")}`} isSelected>
-        {north}° N, {east}° E
+      <ExampleRow label={farm} isSelected>
+        {place}
       </ExampleRow>
       {isSent && (
         <ExampleNote className="swap-in">Your buyer can open all 24 locations.</ExampleNote>
