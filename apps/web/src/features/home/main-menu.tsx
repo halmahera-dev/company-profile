@@ -47,8 +47,13 @@ export function MainMenu({ currentPage }: { currentPage?: string }) {
                 {item.label}
               </NavigationMenuTrigger>
               <NavigationMenuContent>
+                {"heading" in item.panel && (
+                  <p className="px-2.5 pt-2 pb-1 text-xs text-muted-foreground">
+                    {item.panel.heading}
+                  </p>
+                )}
                 <ul>
-                  {item.panel.map(function renderLink(link) {
+                  {item.panel.links.map(function renderLink(link) {
                     return (
                       <li key={link.href}>
                         <NavigationMenuLink variant="panel" render={<Link href={link.href} />}>
@@ -61,6 +66,13 @@ export function MainMenu({ currentPage }: { currentPage?: string }) {
                     );
                   })}
                 </ul>
+                {"allLabel" in item.panel && (
+                  <div className="mt-1 border-t pt-1">
+                    <NavigationMenuLink variant="panel" render={<Link href={item.href} />}>
+                      {item.panel.allLabel}
+                    </NavigationMenuLink>
+                  </div>
+                )}
               </NavigationMenuContent>
             </NavigationMenuItem>
           );

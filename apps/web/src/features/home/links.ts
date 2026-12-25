@@ -19,21 +19,18 @@ const serviceLinks = thingLinks.map(function toLink({ id, label, description }) 
   return { href: `/#${id}` as const, label, description };
 });
 
-const useCaseLinks = [
-  ...Object.values(useCases).map(function toLink({ id, industry, summary }) {
-    return { href: `/use-cases/${id}` as const, label: industry, description: summary };
-  }),
-  {
-    href: "/use-cases",
-    label: "All use cases",
-    description: "Five questions, and how we would solve each one.",
-  } as const,
-];
+const useCaseLinks = Object.values(useCases).map(function toLink({ id, industry, summary }) {
+  return { href: `/use-cases/${id}` as const, label: industry, description: summary };
+});
 
 /* The navbar. An item with a panel opens it on wide screens and is a plain link on phones. */
 export const mainLinks = [
-  { href: "/#design", label: "Services", panel: serviceLinks },
-  { href: "/use-cases", label: "Use cases", panel: useCaseLinks },
+  { href: "/#design", label: "Services", panel: { links: serviceLinks } },
+  {
+    href: "/use-cases",
+    label: "Use cases",
+    panel: { heading: "By industry", links: useCaseLinks, allLabel: "All use cases" },
+  },
   { href: "/#about", label: "About" },
 ] as const;
 
