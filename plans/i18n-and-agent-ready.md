@@ -36,7 +36,7 @@ I built this in a throwaway clone. With `next start`, all pages return 200 with 
 - `use-cases/[id]` needs `dynamicParams = false`.
 - An `opengraph-image` file in `[lang]` gets an address that the rewrite breaks. Keep the share pictures in `public/share`.
 
-**Not proven:** the rewrite on the Cloudflare Worker. The OpenNext build does not run on this Windows machine. PR 2 adds a Worker test to CI, and PR 5 must pass it. If the rewrite fails there, use two root layouts, `(en)` and `(id)/id`, with one thin page file for each language. The content files do not change in that case.
+**Tested with the OpenNext router:** its own routing code, run on this build, sends each address to the right page. It found one bug: `/` gave a 404 until it got its own rewrite. The full Worker still runs only in CI, and CI must pass before the deploy. If the rewrite fails there, use two root layouts, `(en)` and `(id)/id`, with one thin page file for each language. The content files do not change in that case.
 
 Rejected: `next-intl`, because typed objects cover two languages and four kinds of page with no dependency. Rejected: a redirect based on the browser language, because it makes static pages dynamic and can hide a language from search engines.
 

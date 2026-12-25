@@ -16,6 +16,7 @@ const declarations = new Set([
 /** A constant inside a function gets a clear name in place of a comment. */
 function isDocumentable(node) {
   if (node.type === "VariableDeclaration") return node.parent.type === "Program";
+  if (node.type === "Property") return node.method;
   return declarations.has(node.type);
 }
 
@@ -44,7 +45,7 @@ const jsdocOnly = {
       }
     }
 
-    const visitor = { VariableDeclaration: collect, "Program:exit": report };
+    const visitor = { VariableDeclaration: collect, Property: collect, "Program:exit": report };
     for (const type of declarations) visitor[type] = collect;
     return visitor;
   },
