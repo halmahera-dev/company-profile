@@ -17,7 +17,7 @@ export const id: typeof en = {
   },
   ending: {
     title: "Ceritakan pertanyaan Anda.",
-    body: "Kami akan menunjukkan apa yang akan kami buat lebih dulu.",
+    body: "Kami akan menunjukkan apa yang kami buat lebih dulu.",
   },
   names: {
     government: {
@@ -59,7 +59,7 @@ export const id: typeof en = {
       problem: "Satu masalah",
       problemDetail: "AI mengelompokkan 100 laporan dan menyarankan siapa yang mengerjakannya",
       officer: "Petugas Anda",
-      officerDetail: "Memeriksa sebelum laporan dikirim",
+      officerDetail: "Menyetujui sebelum laporan dikirim",
       office: "Dinas PU",
       officeDetail: "Menerima satu laporan dan memperbaiki jalan",
       answer: "Semua pelapor bisa memantau perbaikannya",

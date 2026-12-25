@@ -14,7 +14,7 @@ Kembali ke contoh kasus
 Logistik
 “Kontainer saya sampai mana?”
 Perusahaan yang mengirim barang lewat laut menyerahkan kontainernya kepada perusahaan logistik, lalu menunggu. Jadwal truk, gudang, dan pelanggannya bergantung pada hari kapal tiba. Karena itu, bagi pelanggan, hari tiba sering lebih penting daripada posisi kapal saat ini.
-Setiap kapal punya jadwal, tetapi banyak kapal tidak menepatinya. Pada September 2026, hanya 50,6% kapal kontainer di seluruh dunia yang tiba tepat waktu. Kapal yang terlambat rata-rata mundur 6,65 hari [1]. Kabar keterlambatan juga datang lambat. Dalam survei 2026 oleh Descartes, perusahaan software logistik, 37% perusahaan logistik mengaku menelepon perusahaan pelayaran untuk menanyakan kiriman, dan 41% memakai spreadsheet dan email [2]. Kesulitan utamanya, tanggal baru sampai ke tim Anda lebih dulu, dan setiap pelanggan harus menelepon untuk mengetahuinya.
+Setiap kapal punya jadwal, tetapi banyak kapal tidak menepatinya. Pada September 2026, hanya 50,6% kapal kontainer di seluruh dunia yang tiba tepat waktu. Kapal yang terlambat rata-rata mundur 6,65 hari [1]. Kabar keterlambatan juga datang lambat. Dalam survei 2026 oleh Descartes, perusahaan software logistik, 37% perusahaan logistik mengatakan mereka menelepon perusahaan pelayaran untuk menanyakan kiriman, dan 41% memakai spreadsheet dan email [2]. Kesulitan utamanya, tanggal baru sampai ke tim Anda lebih dulu, dan setiap pelanggan harus menelepon untuk mengetahuinya.
 Supaya lebih jelas, berikut contoh yang kami buat. Sebuah kontainer berangkat dari Singapura dan seharusnya tiba di Jakarta hari Kamis. Kapalnya terlambat satu hari, jadi pemeriksaan bea cukai dan kedatangannya mundur ke hari Jumat. Tim Anda tahu soal ini, tetapi pelanggan sudah memesan truk untuk hari Kamis. Satu kapal yang terlambat bisa membawa kontainer milik banyak pelanggan, dan semuanya menanyakan hal yang sama.
 aria-label: Contoh: Kontainer ke Jakarta
 Yang dilihat pelanggan
@@ -55,7 +55,7 @@ Distributor
 Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
 Baca
 Ceritakan pertanyaan Anda.
-Kami akan menunjukkan apa yang akan kami buat lebih dulu.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Bagian bawah halaman
 Desain

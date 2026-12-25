@@ -33,7 +33,7 @@ Eksportir
 Tunjukkan kebun asal setiap lot kepada pembeli Anda.
 Baca
 Ceritakan pertanyaan Anda.
-Kami akan menunjukkan apa yang akan kami buat lebih dulu.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Bagian bawah halaman
 Desain

@@ -38,7 +38,7 @@ Tim Anda yang memutuskan
 Satu masalah
 AI mengelompokkan 100 laporan dan menyarankan siapa yang mengerjakannya
 Petugas Anda
-Memeriksa sebelum laporan dikirim
+Menyetujui sebelum laporan dikirim
 Dinas PU
 Menerima satu laporan dan memperbaiki jalan
 Semua pelapor bisa memantau perbaikannya
@@ -52,7 +52,7 @@ Rumah sakit
 Berhenti mengirim klaim dengan rekam medis yang belum lengkap.
 Baca
 Ceritakan pertanyaan Anda.
-Kami akan menunjukkan apa yang akan kami buat lebih dulu.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Bagian bawah halaman
 Desain

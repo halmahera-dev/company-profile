@@ -31,7 +31,7 @@ Tagihan terakhir
 Terlambat 14 hari
 Minta pembayaran tagihan terakhir sebelum mengirim barang lagi.
 Catat pembayaran
-Untuk mencegahnya, beberapa distributor menghentikan pesanan baru dari toko yang belum membayar. Distributor di Padang itu sudah punya aturan ini. Kantornya menahan tagihan baru untuk pelanggan yang masih berutang, lalu membukanya lagi setelah pembayaran. Namun, tim penjualan mengumpulkan pembayaran lebih dulu, baru menyerahkan laporan ke kantor. Kantor lalu mengetiknya ke program akuntansi [2]. Utang pelanggan tetap naik dari Rp2,5 miliar pada 2016 menjadi Rp4,6 miliar pada 2019, sementara penjualan juga naik. Aturan di kantor tidak cukup jika pesanan dibuat di toko.
+Untuk mencegahnya, beberapa distributor menghentikan pesanan baru dari toko yang belum membayar. Distributor di Padang itu sudah punya aturan ini. Kantornya menahan tagihan baru untuk pelanggan yang masih berutang, lalu mengizinkannya lagi setelah pelanggan membayar. Namun, tim penjualan mengumpulkan pembayaran lebih dulu, baru menyerahkan laporan ke kantor. Kantor lalu mengetiknya ke program akuntansi [2]. Utang pelanggan tetap naik dari Rp2,5 miliar pada 2016 menjadi Rp4,6 miliar pada 2019, sementara penjualan juga naik. Aturan di kantor tidak cukup jika pesanan dibuat di toko.
 Karena pesanan dibuat di toko, kami akan memberi tenaga penjual dan kantor satu catatan yang sama. Di toko, tenaga penjual memeriksa stok dan tagihan yang belum dibayar, menagih pembayaran, lalu mengirim pesanan. Kantor melihat angka yang sama pada waktu yang sama, jadi tidak ada yang mengetik ulang laporan. Sistem ini mulai dari daftar stok dan tagihan Anda yang belum dibayar. Tenaga penjual tetap menentukan cara berbicara dengan pemilik toko, tetapi dia tahu siapa yang masih berutang sebelum barang dikirim lagi.
 Sistem distributor
 Tim Anda yang memutuskan
@@ -61,7 +61,7 @@ Eksportir
 Tunjukkan kebun asal setiap lot kepada pembeli Anda.
 Baca
 Ceritakan pertanyaan Anda.
-Kami akan menunjukkan apa yang akan kami buat lebih dulu.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Bagian bawah halaman
 Desain
