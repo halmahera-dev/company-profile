@@ -18,7 +18,7 @@ export function QuestionEnding({ locale }: { locale: Locale }) {
         src="/home/horizon.webp"
         alt=""
         loading="lazy"
-        className="mt-10 h-50 w-full object-cover"
+        className="mt-10 h-50 w-full object-cover object-top"
       />
     </section>
   );

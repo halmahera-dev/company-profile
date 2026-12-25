@@ -55,9 +55,18 @@ export function SiteHeader({
 }) {
   const isHidden = useHiddenInStory();
 
+  /** A link to the open page does not scroll by itself. */
+  function scrollUpAtHome() {
+    if (window.location.pathname === homeLink) window.scrollTo({ top: 0 });
+  }
+
   return (
     <header data-hidden={isHidden} className="site-header">
-      <Link href={homeLink} className="flex items-center gap-2 px-3 text-sm font-semibold">
+      <Link
+        href={homeLink}
+        onNavigate={scrollUpAtHome}
+        className="flex items-center gap-2 px-3 text-sm font-semibold"
+      >
         <Mark className="size-5" />
         Halmahera
       </Link>

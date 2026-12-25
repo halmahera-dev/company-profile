@@ -474,14 +474,13 @@ body +=
     })
     .join("") +
   `</g>`;
-body += `<circle data-e="pulse" r="4" class="e-pulse"/>`;
 const css =
   readFileSync("src/components/iso/iso.css", "utf8")
     .split("@keyframes")[0]
     .replace(/\.dark \.iso \{[^}]*\}/, "") +
   `
 .iso{--anatomy-paper:#08090A;--anatomy-face:#1E1F20;--anatomy-top:#26282A;--anatomy-shade-0:#101112;--anatomy-shade-1:#141516;--anatomy-shade-2:#191A1B;--anatomy-shade-3:#1E1F20;--anatomy-lit-top:#67232C;--anatomy-lit-shade:#39232E;--anatomy-hi:#D9DBDD;--anatomy-mid:#8A8F98;--anatomy-lo:#595C62;--anatomy-faint:#2C2F30;--anatomy-lit:#FF2357;--anatomy-halo:#000;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-weight:.8px}
-.e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}.e-pulse{fill:#FF667F}
+.e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}
 .e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img"><style>${css}</style>${body}</svg>`;
 
@@ -516,8 +515,6 @@ const data = {
   hs: moduleHeights,
   posts: posts.map((p) => at([...p, 0])),
   slot: mv(24),
-  right: at([right[0], right[1], 0]),
-  hMid,
   arms,
   marks,
   taps,
@@ -525,5 +522,10 @@ const data = {
   vh: viewHeight,
 };
 /** Its own class names keep the drawing apart from iso.css, which other pages load. */
-const scoped = svg.replaceAll(/(?<=class="|[ .])iso(?=[ "{:-])/g, "engine");
-writeFileSync("public/home/software-engine.json", JSON.stringify({ svg: scoped, data }));
+function scope(markup) {
+  return markup.replaceAll(/(?<=class="|[ .])iso(?=[ "{:-])/g, "engine");
+}
+writeFileSync(
+  "public/home/software-engine.json",
+  JSON.stringify({ svg: scope(svg), data: { ...data, arms: arms.map(scope) } }),
+);

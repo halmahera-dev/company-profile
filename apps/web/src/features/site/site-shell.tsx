@@ -24,9 +24,9 @@ export function SiteShell({
   const { menu, mainMenu } = siteContent[locale];
 
   return (
-    <div id="top" data-site className="min-h-svh overflow-x-clip bg-background text-foreground">
+    <div data-site className="min-h-svh overflow-x-clip bg-background text-foreground">
       <SiteHeader
-        homeLink={localizePath("/#top", locale)}
+        homeLink={localizePath("/", locale)}
         items={buildMainMenu(locale, path)}
         otherLanguage={buildLanguageLink(locale, path)}
         contact={{

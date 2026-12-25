@@ -9,10 +9,8 @@ export interface EngineData {
   spread: number;
   z: number[];
   hs: number[];
-  hMid: number[];
   posts: Point[];
   slot: Point;
-  right: Point;
   arms: string[];
   marks: string[];
   taps: string[];
@@ -52,7 +50,6 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
   const arm = part("arm");
   const mark = part("mark");
   const tap = part("tap");
-  const pulse = part("pulse");
   const cacheHit = part("hit");
   let shownArm = -1;
 
@@ -83,7 +80,6 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
       label.setAttribute("transform", `translate(${x} ${(-floors[index] * data.up).toFixed(1)})`);
       label.setAttribute("opacity", shown.toFixed(2));
     });
-    return floors;
   }
 
   function runMachine(time: number) {
@@ -103,26 +99,11 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
     });
   }
 
-  /** A request goes down from the screen. Every second one is answered by the cache and turns back early. */
-  function sendRequest(opened: number, time: number, floors: number[]) {
+  /** The screen gets a tap in each cycle. The cache lifts its answer in every second one. */
+  function answerTaps(time: number) {
     const seconds = 3.2;
     const cycle = (time % seconds) / seconds;
     const isAnsweredByCache = Math.floor(time / seconds) % 2 === 1;
-    const lowestFloor = isAnsweredByCache ? 2 : 0;
-    let depth = 1;
-    if (cycle < 0.45) depth = cycle / 0.45;
-    if (cycle > 0.55) depth = 1 - (cycle - 0.55) / 0.45;
-    const eased = depth * depth * (3 - 2 * depth);
-    const level = 4 - (4 - lowestFloor) * eased;
-    const floor = Math.min(3, Math.floor(level));
-    const between = level - floor;
-    const from = (floors[floor] + data.hMid[floor]) * (1 - between);
-    const to = (floors[floor + 1] + data.hMid[floor + 1]) * between;
-    const visible = clamp((opened - 0.5) * 4, 0, 1) * Math.min(1, cycle * 12, (1 - cycle) * 12);
-    pulse.setAttribute("cx", data.right[0].toFixed(1));
-    pulse.setAttribute("cy", (data.right[1] - (from + to) * data.up).toFixed(1));
-    pulse.setAttribute("opacity", visible.toFixed(2));
-
     const bounce = isAnsweredByCache ? Math.max(0, 1 - Math.abs(cycle - 0.5) * 6) : 0;
     cacheHit.setAttribute("transform", `translate(0 ${(-7 * bounce * data.up).toFixed(1)})`);
 
@@ -133,8 +114,8 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
   }
 
   return function pose(opened: number, time: number) {
-    const floors = poseModules(opened);
+    poseModules(opened);
     runMachine(time);
-    sendRequest(opened, time, floors);
+    answerTaps(time);
   };
 }
