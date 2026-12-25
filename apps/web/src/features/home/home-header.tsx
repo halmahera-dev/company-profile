@@ -1,10 +1,11 @@
 "use client";
 
-import { Button } from "@halmahera/ui/components/button";
+import { buttonVariants } from "@halmahera/ui/components/button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { pageLinks } from "@/features/home/links";
+import { languages } from "@/features/home/language";
+import { MainMenu, PhoneMenu } from "@/features/home/main-menu";
 import { Mark } from "@/features/mark/mark";
 
 /* The header leaves only while the reader scrolls down through the story, so it does not cover it. */
@@ -37,6 +38,7 @@ function useHiddenInStory() {
 
 export function HomeHeader({ currentPage }: { currentPage?: string }) {
   const isHidden = useHiddenInStory();
+  const otherLanguage = currentPage === languages.id.href ? languages.en : languages.id;
 
   return (
     <header data-hidden={isHidden} className="home-header">
@@ -44,29 +46,29 @@ export function HomeHeader({ currentPage }: { currentPage?: string }) {
         <Mark className="size-5" />
         Halmahera
       </Link>
-      <nav aria-label="Main" className="hidden lg:flex">
-        {pageLinks.map(function renderLink(link) {
-          return (
-            <Button
-              key={link.href}
-              variant="ghost"
-              size="sm"
-              nativeButton={false}
-              render={
-                <Link
-                  href={link.href}
-                  aria-current={link.href === currentPage ? "page" : undefined}
-                />
-              }
-            >
-              {link.label}
-            </Button>
-          );
+      <MainMenu currentPage={currentPage} />
+      <div className="flex items-center gap-1 border-l pl-1 max-md:hidden">
+        <Link
+          href={otherLanguage.href}
+          lang={otherLanguage.code}
+          hrefLang={otherLanguage.code}
+          aria-label={otherLanguage.switchLabel}
+          className={buttonVariants({ variant: "ghost", size: "sm" })}
+        >
+          {otherLanguage.code.toUpperCase()}
+        </Link>
+      </div>
+      <a
+        href="#contact"
+        className={buttonVariants({
+          variant: "secondary",
+          size: "sm",
+          className: "max-md:ml-auto max-md:h-9.5 max-md:px-3.5",
         })}
-      </nav>
-      <Button variant="secondary" size="sm" nativeButton={false} render={<a href="#contact" />}>
+      >
         Book a call
-      </Button>
+      </a>
+      <PhoneMenu currentPage={currentPage} otherLanguage={otherLanguage} />
     </header>
   );
 }

@@ -69,15 +69,77 @@
     opacity 200ms var(--ease-out);
 }
 
-.home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+/* The header stays while a menu is open, because the open panel hangs from it. */
+.home-header[data-hidden="true"]:not(:has(:focus-visible, [aria-expanded="true"])) {
   opacity: 0;
   pointer-events: none;
   translate: -50% -72px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-header[data-hidden="true"]:not(:has(:focus-visible)) {
+  .home-header[data-hidden="true"]:not(:has(:focus-visible, [aria-expanded="true"])) {
     translate: -50% 0;
+  }
+}
+
+/* On phones the bar is as wide as the page column, and its buttons are bigger for fingers. */
+@media (max-width: 767px) {
+  .home-header {
+    width: calc(100% - 2 * var(--home-margin));
+    height: 48px;
+    padding: 5px;
+  }
+
+  /* As wide as the bar, minus 4px of panel padding on each side. */
+  .phone-menu {
+    width: calc(var(--anchor-width) - 8px);
+  }
+}
+
+/* Two lines that turn into a cross while the menu is open. */
+.menu-lines {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.menu-lines::before,
+.menu-lines::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: var(--foreground);
+  transition:
+    translate 200ms var(--ease-in-out),
+    rotate 200ms var(--ease-in-out);
+}
+
+.menu-lines::before {
+  translate: 0 -3px;
+}
+
+.menu-lines::after {
+  translate: 0 3px;
+}
+
+[data-open] > .menu-lines::before {
+  translate: 0 0;
+  rotate: 45deg;
+}
+
+[data-open] > .menu-lines::after {
+  translate: 0 0;
+  rotate: -45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-lines::before,
+  .menu-lines::after {
+    transition: none;
   }
 }
 

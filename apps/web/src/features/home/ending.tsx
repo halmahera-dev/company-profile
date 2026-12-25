@@ -29,7 +29,7 @@ export function Ending() {
         </div>
       </div>
 
-      <div className="crew">
+      <div id="about" className="crew">
         <img src="/home/horizon.webp" alt="" loading="lazy" className="crew-horizon" />
         {crew.map(function renderMember(member) {
           return (
