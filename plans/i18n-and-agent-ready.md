@@ -265,8 +265,8 @@ About 2,300 words. This is the largest writing task.
 
 ## PR 12. Open `/id` to search engines
 
-- [ ] Remove `noindex` from `/id`.
-- [ ] Add `hreflang` for `en`, `id`, and `x-default` to each page and the sitemap. `x-default` points to English.
+- [x] Remove `noindex` from `/id`.
+- [x] Add `hreflang` for `en`, `id`, and `x-default` to each page and the sitemap. `x-default` points to English.
 
 **Live, on production:** each page and its other language link to each other. `verify --url https://halmahera.site` passes.
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import type { Locale } from "./locales";
 
-import { localizePath } from "./paths";
+import { languageAlternates, localizePath } from "./paths";
 
 export function pageMetadata({
   locale,
@@ -16,6 +16,6 @@ export function pageMetadata({
 }): Metadata {
   return {
     ...text,
-    alternates: { canonical: localizePath(path, locale) },
+    alternates: { canonical: localizePath(path, locale), languages: languageAlternates(path) },
   };
 }

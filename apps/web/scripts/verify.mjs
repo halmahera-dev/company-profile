@@ -49,10 +49,7 @@ async function waitForSite(url) {
 
 async function readRoutes(url) {
   const sitemap = await (await fetch(new URL("/sitemap.xml", url))).text();
-  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-    ([, link]) => new URL(link).pathname,
-  );
-  return routes.flatMap((route) => [route, route === "/" ? "/id" : `/id${route}`]);
+  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, link]) => new URL(link).pathname);
 }
 
 /** The visible text of a page, one block on each line, with the text for screen readers. */
@@ -114,12 +111,21 @@ async function checkHtml(browser, url, route) {
     headings: document.querySelectorAll("h1").length,
     canonical: document.querySelector("link[rel=canonical]")?.href,
     shareImage: document.querySelector("meta[property='og:image']")?.content,
+    robots: document.querySelector("meta[name=robots]")?.content,
+    languages: Object.fromEntries(
+      [...document.querySelectorAll("link[rel=alternate][hreflang]")].map((link) => [
+        link.hreflang,
+        new URL(link.href).pathname,
+      ]),
+    ),
   }));
   if (head.language !== localeOf(route)) report(route, `lang is "${head.language}"`);
   if (head.headings !== 1) report(route, `the page has ${head.headings} h1 headings`);
   if (!head.canonical || new URL(head.canonical).pathname !== route) {
     report(route, `canonical is ${head.canonical}`);
   }
+  if (head.robots?.includes("noindex")) report(route, "search engines skip the page");
+  checkLanguages(route, head.languages);
 
   await checkFile(url, new URL(head.shareImage ?? "/no-share-image", url).pathname);
 
@@ -128,6 +134,18 @@ async function checkHtml(browser, url, route) {
   if (localeOf(route) === "id") await checkTranslation(route, text);
   if (!options.url) await checkScripts(url, route, await response.text());
   await context.close();
+}
+
+/** Both languages of a page name the same two addresses, and English is the default. */
+function checkLanguages(route, languages) {
+  const english = route.replace(/^\/id(?=\/|$)/, "") || "/";
+  const indonesian = english === "/" ? "/id" : `/id${english}`;
+  const expected = { en: english, id: indonesian, "x-default": english };
+  for (const [language, address] of Object.entries(expected)) {
+    if (languages[language] !== address) {
+      report(route, `hreflang ${language} is ${languages[language]}, not ${address}`);
+    }
+  }
 }
 
 async function checkText(route, text) {

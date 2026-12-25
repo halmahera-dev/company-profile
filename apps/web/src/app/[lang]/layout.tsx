@@ -34,7 +34,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     twitter: {
       card: "summary_large_image",
     },
-    robots: locale === "id" ? { index: false } : undefined,
   };
 }
 
