@@ -1,15 +1,113 @@
+"use client";
+
 import { Button } from "@halmahera/ui/components/button";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { BlurInHeading } from "@/components/blur-in-heading";
 import { LetterPhoto } from "@/features/use-cases/letter-photo";
-import { useCases } from "@/features/use-cases/use-cases";
+import { type Photo, useCases } from "@/features/use-cases/use-cases";
 
+import { SystemTitle, systems } from "./system-diagrams";
 import "./use-cases.css";
 
-export function UseCases() {
+const industries = Object.values(useCases);
+
+/* The photos are large, so a photo starts to load before the click ends. */
+function preloadPhoto(photo: Photo) {
+  new Image().src = photo.source;
+}
+
+/* Slides the pill from where it is on screen now, also when it is still moving. */
+function slidePill(pill: HTMLElement, moveToNewTab: () => void) {
+  const from = pill.getBoundingClientRect();
+  for (const animation of pill.getAnimations()) animation.cancel();
+  moveToNewTab();
+  const to = pill.getBoundingClientRect();
+  pill.animate(
+    [
+      { translate: `${from.left - to.left}px 0`, width: `${from.width}px` },
+      { translate: "0 0", width: `${to.width}px` },
+    ],
+    { duration: 240, easing: getComputedStyle(pill).getPropertyValue("--ease-in-out") },
+  );
+}
+
+function IndustryTabs({
+  selected,
+  onSelect,
+}: {
+  selected: number;
+  onSelect: (index: number, isAnimated: boolean) => void;
+}) {
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  function selectTab(event: React.MouseEvent<HTMLElement>, index: number) {
+    if (index === selected) return;
+    const tab = event.currentTarget;
+    const isKeyboard = event.detail === 0;
+    const isStill = isKeyboard || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (isStill) {
+      onSelect(index, !isKeyboard);
+    } else {
+      slidePill(pillRef.current!, () => flushSync(() => onSelect(index, true)));
+    }
+    tab.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: isStill ? "instant" : "smooth",
+    });
+  }
+
   return (
-    <section id="work" className="home-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:gap-12 lg:py-32">
+    <div role="group" aria-label="Industries" className="industry-tabs">
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="industry-pill"
+        style={{ "--column": selected + 1 } as React.CSSProperties}
+      />
+      {industries.map(function renderTab(useCase, index) {
+        return (
+          <Button
+            key={useCase.id}
+            variant="ghost"
+            aria-pressed={index === selected}
+            style={{ "--column": index + 1 } as React.CSSProperties}
+            onPointerEnter={() => preloadPhoto(useCase.photo)}
+            onClick={(event) => selectTab(event, index)}
+          >
+            <HugeiconsIcon icon={useCase.icon} data-icon="inline-start" aria-hidden />
+            {useCase.industry}
+          </Button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function UseCases() {
+  const [view, setView] = useState<{ selected: number; previous?: number; isAnimated: boolean }>({
+    selected: 0,
+    isAnimated: false,
+  });
+  const { title, Diagram } = systems[industries[view.selected].id];
+  /* The old photo stays below the new one until the new one is fully visible. */
+  const photos = [view.previous, view.selected].filter((index) => index !== undefined);
+
+  function showSystem(index: number, isAnimated: boolean) {
+    setView({ selected: index, previous: isAnimated ? view.selected : undefined, isAnimated });
+  }
+
+  function removeOldPhoto() {
+    setView((current) => ({ ...current, previous: undefined }));
+  }
+
+  return (
+    <section id="work" className="home-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:py-32">
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
         <BlurInHeading className="home-headline">See what we can build for you.</BlurInHeading>
         <div className="-ml-3.5 sm:ml-0">
@@ -18,19 +116,26 @@ export function UseCases() {
           </Button>
         </div>
       </div>
-      <ul className="use-case-cards">
-        {Object.values(useCases).map(function renderCard({ id, industry, question, photo }) {
+      <IndustryTabs selected={view.selected} onSelect={showSystem} />
+      <div className="system dark" data-animated={view.isAnimated || undefined}>
+        {photos.map(function renderPhoto(index) {
+          const useCase = industries[index];
           return (
-            <li key={id} data-card={id}>
-              <Link href={`/use-cases#${id}`} className="use-case-card dark pressable">
-                <LetterPhoto photo={photo} surface="card" />
-                <p className="use-case-card-industry">{industry}</p>
-                <h3 className="use-case-card-question hanging-quote">“{question}”</h3>
-              </Link>
-            </li>
+            <div
+              key={useCase.id}
+              className="system-photo"
+              data-industry={useCase.id}
+              data-entering={index === view.selected || undefined}
+              onAnimationEnd={removeOldPhoto}
+            >
+              <LetterPhoto photo={useCase.photo} />
+            </div>
           );
         })}
-      </ul>
+        <div className="system-shade" />
+        <SystemTitle key={title}>{title}</SystemTitle>
+        <Diagram />
+      </div>
     </section>
   );
 }

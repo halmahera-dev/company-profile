@@ -1,153 +1,150 @@
-.use-case-cards {
+/* The tabs scroll sideways on phones, up to the edge of the screen. The padding keeps the focus ring visible. */
+.industry-tabs {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 330px);
-  grid-template-areas:
-    "government government hospitals freight"
-    "distributors exporters hospitals freight";
-  gap: 10px;
+  grid-auto-columns: max-content;
+  justify-content: start;
+  gap: 4px;
+  margin: -4px calc(-1 * var(--home-margin)) -4px;
+  padding: 4px var(--home-margin);
+  overflow-x: auto;
+  scroll-padding-inline: var(--home-margin);
+  scrollbar-width: none;
 }
 
-.use-case-cards [data-card="government"] {
-  --zoom: 2;
-  --at-x: 0.68;
-  --at-y: 0.6;
-  grid-area: government;
-}
-
-.use-case-cards [data-card="hospitals"] {
-  --zoom: 1.04;
-  --at-x: 0.5;
-  --at-y: 0.56;
-  grid-area: hospitals;
-}
-
-.use-case-cards [data-card="freight"] {
-  --zoom: 1.12;
-  --at-x: 0.5;
-  --at-y: 0.64;
-  grid-area: freight;
-}
-
-.use-case-cards [data-card="distributors"] {
-  --zoom: 1.75;
-  --at-x: 0.5;
-  --at-y: 0.66;
-  grid-area: distributors;
-}
-
-.use-case-cards [data-card="exporters"] {
-  --zoom: 1.55;
-  --at-x: 0.5;
-  --at-y: 0.68;
-  grid-area: exporters;
-}
-
-.use-case-card {
+.industry-tabs > * {
   position: relative;
-  display: block;
-  height: 100%;
-  padding: 18px 20px;
-  overflow: hidden;
-  border-radius: 14px;
+  grid-area: 1 / var(--column) / 2 / calc(var(--column) + 1);
+}
+
+/* One pill stands behind the selected tab. It is absolute, so its width cannot stretch a tab while it slides. */
+.industry-tabs .industry-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: var(--button-secondary);
+  box-shadow: var(--button-secondary-shadow);
+}
+
+.industry-tabs [aria-pressed="true"] {
   color: var(--foreground);
-  background-color: var(--card);
-  transition: scale 160ms var(--ease-out);
+  background-color: transparent;
 }
 
-.use-case-card:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
+.system-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 330px;
+  --zoom: 1;
+  --cover: 1;
 }
 
-.use-case-card .letter-photo {
-  border-radius: inherit;
+/* The system has its own shade. */
+.system-photo .letter-photo::after {
+  display: none;
 }
 
-.use-case-card-industry,
-.use-case-card-question {
-  position: relative;
+.system-shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 331px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--background) 85%, transparent),
+    color-mix(in srgb, var(--background) 60%, transparent) 20%,
+    transparent 42%,
+    transparent 50%,
+    var(--background)
+  );
 }
 
-.use-case-card-industry {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--body);
+/* The title stands on the photo, and the diagram starts where the photo fades. */
+.system-photo ~ .system-title {
+  height: 220px;
+  padding-bottom: 0;
 }
 
-.use-case-card-question {
-  max-width: 205px;
-  margin-top: 6px;
-  font-size: 23px;
-  font-weight: 510;
-  line-height: 27px;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+/* How each photo is cropped. See letter-photo.css. */
+.system-photo[data-industry="government"] {
+  --at-x: 0.5;
+  --at-y: 0.42;
 }
 
-[data-card="government"] .use-case-card {
-  padding: 22px 24px;
+.system-photo[data-industry="hospitals"] {
+  --at-x: 0.5;
+  --at-y: 0.42;
 }
 
-[data-card="government"] .use-case-card-question {
-  max-width: 300px;
-  font-size: 32px;
-  line-height: 36px;
-  letter-spacing: -0.028em;
+.system-photo[data-industry="freight"] {
+  --at-x: 0.5;
+  --at-y: 0.42;
 }
 
-@media (max-width: 1000px) {
-  .use-case-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 300px repeat(2, max(270px, 37vw)) 300px;
-    grid-template-areas:
-      "government government"
-      "hospitals distributors"
-      "hospitals exporters"
-      "freight freight";
+.system-photo[data-industry="distributors"] {
+  --at-x: 0.51;
+  --at-y: 0.58;
+}
+
+.system-photo[data-industry="exporters"] {
+  --at-x: 0.5;
+  --at-y: 0.5;
+}
+
+@container system (min-width: 560px) {
+  .system-photo[data-industry="exporters"] {
+    --at-y: 0.77;
+  }
+}
+
+@container system (min-width: 800px) {
+  .system-photo {
+    height: 456px;
   }
 
-  /* This card is wide here, so the person moves aside for the text. */
-  .use-case-cards [data-card="distributors"] {
-    --zoom: 2.1;
-    --cover: 1.36;
-    --at-x: 0.7;
-    --at-y: 0.8;
+  .system-shade {
+    height: 457px;
+  }
+
+  .system-photo ~ .system-title {
+    height: 300px;
   }
 }
 
-@media (max-width: 639px) {
-  .use-case-cards {
-    grid-template-rows: repeat(4, 250px);
-    gap: 8px;
+/*
+ * The frame stays still and only its content changes. The parts of the diagram appear in the order
+ * the work flows. Nothing moves, and a change from the keyboard has no animation.
+ */
+.system[data-animated] {
+  .system-photo[data-entering],
+  .system-title h3,
+  .diagram > * {
+    animation: fade-in 200ms var(--ease-out) both;
   }
+}
 
-  .use-case-cards [data-card="distributors"] {
-    --zoom: 1.75;
-    --cover: 1.04;
-    --at-x: 0.5;
-    --at-y: 0.66;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .system[data-animated] .diagram {
+    > :nth-child(2) {
+      animation-delay: 50ms;
+    }
 
-  .use-case-card {
-    padding: 14px 12px 14px 14px;
-  }
+    > :nth-child(3) {
+      animation-delay: 90ms;
+    }
 
-  .use-case-card-industry {
-    font-size: 12px;
-  }
+    > :nth-child(4) {
+      animation-delay: 120ms;
+    }
 
-  .use-case-card-question {
-    font-size: 18px;
-    line-height: 22px;
-  }
+    > :nth-child(5) {
+      animation-delay: 145ms;
+    }
 
-  [data-card="government"] .use-case-card {
-    padding: 16px;
-  }
+    > :nth-child(6) {
+      animation-delay: 165ms;
+    }
 
-  [data-card="government"] .use-case-card-question {
-    font-size: 24px;
-    line-height: 28px;
+    > :nth-child(n + 7) {
+      animation-delay: 180ms;
+    }
   }
 }

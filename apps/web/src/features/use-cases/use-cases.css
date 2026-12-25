@@ -1,110 +1,148 @@
-.chapter {
-  display: grid;
-  gap: 56px;
-  padding-block: 56px;
-  scroll-margin-top: 40px;
+/* The opening quote stands outside the text edge, so the first letter lines up with the line below. */
+.hanging-quote {
+  text-indent: -0.34em;
 }
 
-.chapter:not([data-layout="wide"]) {
-  grid-template-columns: 520fr 512fr;
+.hanging-quote-small {
+  text-indent: -0.45em;
 }
 
-.chapter[data-layout="photo-last"] .chapter-photo {
-  order: 1;
-}
-
-.chapter-photo {
+.use-case-row {
   position: relative;
-  height: 600px;
-  padding: 26px 28px;
-  overflow: hidden;
-  border-radius: 16px;
-  color: var(--foreground);
-  background-color: var(--card);
-}
-
-.chapter-photo .letter-photo {
-  border-radius: inherit;
-}
-
-.chapter-question {
-  position: relative;
-  max-width: 340px;
-  margin-top: 6px;
-  font-size: 36px;
-  font-weight: 510;
-  line-height: 40px;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.chapter-title {
-  font-size: 28px;
-  font-weight: 510;
-  line-height: 33px;
-  letter-spacing: -0.024em;
-  text-wrap: balance;
-}
-
-.chapter-answer {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-width: 0;
+  gap: 48px;
+  align-items: center;
+  padding-block: 28px;
+  border-top: 1px solid var(--rule);
 }
 
-.chapter[data-layout="wide"] {
-  gap: 32px;
+.use-case-thumbnail {
+  position: relative;
+  flex: none;
+  width: 320px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
-.chapter[data-layout="wide"] .chapter-photo {
-  height: 480px;
+.use-case-thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
-.chapter[data-layout="wide"] .chapter-question {
-  max-width: 430px;
-  font-size: 44px;
-  line-height: 48px;
+.use-case-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% calc(var(--thumbnail-y) * 100%);
 }
 
-.chapter[data-layout="wide"] .chapter-answer {
+.use-case-question {
+  font-size: 32px;
+  font-weight: 510;
+  line-height: 38px;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.use-case-question a {
+  outline: none;
+}
+
+.use-case-question a::after {
+  content: "";
+  position: absolute;
+  inset: 12px -16px;
+  border-radius: 20px;
+}
+
+.use-case-question a:focus-visible::after {
+  outline: 2px solid var(--brand);
+}
+
+.use-case-read {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+  transition: color 160ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .use-case-row:hover .use-case-read {
+    color: var(--foreground);
+  }
+}
+
+.story-column {
+  width: min(672px, 100% - 2 * var(--home-margin));
+  margin-inline: auto;
+}
+
+/* The negative margin is the padding of the button, so its text lines up with the title. */
+.back-button {
+  position: relative;
+  width: fit-content;
+  margin-left: -20px;
+}
+
+.back-button a {
+  text-decoration: none;
+}
+
+/* It appears beside the text, so the text stays still. */
+.back-chevron {
+  position: absolute;
+  left: -2px;
+  color: var(--muted-foreground);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.back-button a:focus-visible .back-chevron {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .back-button a:hover .back-chevron {
+    opacity: 1;
+  }
+}
+
+.story-text {
   display: grid;
-  grid-template-columns: 520fr 512fr;
-  gap: 32px 56px;
-  align-items: start;
+  gap: 28px;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--body);
+  text-wrap: pretty;
 }
 
 /* How each photo is cropped. See letter-photo.css. */
-#government {
+.story-photo {
+  --zoom: 1;
+  --at-x: 0.5;
+  --at-y: 0.5;
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.story-photo .letter-photo {
+  border-radius: inherit;
+}
+
+.story-photo[data-industry="government"] {
   --zoom: 1.9;
   --at-x: 0.66;
   --at-y: 0.62;
 }
 
-#hospitals {
-  --zoom: 1.04;
-  --at-x: 0.5;
-  --at-y: 0.6;
-}
-
-#freight {
-  --zoom: 1.12;
-  --at-x: 0.52;
-  --at-y: 0.66;
-}
-
-#distributors {
-  --zoom: 1.5;
-  --cover: 1.36;
-  --at-x: 0.7;
-  --at-y: 0.7;
-}
-
-#exporters {
-  --zoom: 1.5;
-  --at-x: 0.5;
-  --at-y: 0.68;
+.story-photo[data-industry="exporters"] {
+  --at-y: 0.8;
 }
 
 .example-screen {
@@ -166,45 +204,47 @@
 }
 
 @media (max-width: 1000px) {
-  .chapter:is([data-layout]) {
-    grid-template-columns: minmax(0, 1fr);
+  .use-case-row {
     gap: 28px;
-    padding-block: 36px;
-    scroll-margin-top: 60px;
   }
 
-  .chapter[data-layout="photo-last"] .chapter-photo {
-    order: 0;
+  .use-case-thumbnail {
+    width: 240px;
+    height: 150px;
   }
 
-  .chapter-photo {
-    height: min(118vw, 560px);
+  .use-case-question {
+    font-size: 26px;
+    line-height: 31px;
   }
 
-  .chapter[data-layout="wide"] .chapter-photo {
+  .story-photo {
     height: min(84vw, 460px);
-  }
-
-  .chapter[data-layout="wide"] .chapter-answer {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 639px) {
-  .chapter-photo {
-    padding: 18px;
+  .use-case-row {
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+    padding-block: 20px 28px;
   }
 
-  .chapter-question,
-  .chapter[data-layout="wide"] .chapter-question {
-    max-width: 270px;
-    font-size: 28px;
-    line-height: 32px;
+  .use-case-thumbnail {
+    width: auto;
+    height: auto;
+    aspect-ratio: 8 / 5;
   }
 
-  .chapter-title {
-    font-size: 25px;
-    line-height: 30px;
+  .use-case-question a::after {
+    inset: 8px -8px;
+  }
+
+  .story-text {
+    gap: 24px;
+    font-size: 17px;
+    line-height: 28px;
   }
 
   .example-screen {

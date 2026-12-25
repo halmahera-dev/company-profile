@@ -118,13 +118,13 @@ const FIRST_ORDER = 20;
 
 export function VisitExample() {
   const [step, setStep] = useState<VisitStep>("unpaid");
-  const [pieces, setPieces] = useState(FIRST_ORDER);
+  const [sacks, setSacks] = useState(FIRST_ORDER);
   const isPaid = step !== "unpaid";
   const isSent = step === "sent";
 
   function startAgain() {
     setStep("unpaid");
-    setPieces(FIRST_ORDER);
+    setSacks(FIRST_ORDER);
   }
 
   const actions = {
@@ -140,32 +140,30 @@ export function VisitExample() {
       announcement={isPaid ? visitNotes[step] : ""}
       action={actions[step]}
     >
-      <ExampleRow label="Batik shirts in stock">
-        {isSent ? STOCK - pieces : STOCK} pieces
-      </ExampleRow>
+      <ExampleRow label="Rice in stock">{isSent ? STOCK - sacks : STOCK} sacks</ExampleRow>
       <ExampleRow label="New order" className="py-1">
         {isSent ? (
-          `${pieces} pieces`
+          `${sacks} sacks`
         ) : (
           <div className="flex items-center gap-1 text-foreground">
             <Button
               variant="secondary"
               size="icon-sm"
               aria-label="Order four fewer"
-              disabled={pieces <= ORDER_STEP}
+              disabled={sacks <= ORDER_STEP}
               focusableWhenDisabled
-              onClick={() => setPieces(pieces - ORDER_STEP)}
+              onClick={() => setSacks(sacks - ORDER_STEP)}
             >
               −
             </Button>
-            <output className="min-w-18 text-center">{pieces} pieces</output>
+            <output className="min-w-18 text-center">{sacks} sacks</output>
             <Button
               variant="secondary"
               size="icon-sm"
               aria-label="Order four more"
-              disabled={pieces >= STOCK}
+              disabled={sacks >= STOCK}
               focusableWhenDisabled
-              onClick={() => setPieces(pieces + ORDER_STEP)}
+              onClick={() => setSacks(sacks + ORDER_STEP)}
             >
               +
             </Button>

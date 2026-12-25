@@ -36,7 +36,7 @@
   height: 100%;
 }
 
-/* A shade keeps the text on the photo readable. The hairline is on top of it. */
+/* A shade blends the top of the photo into the page. The hairline is on top of it. */
 .letter-photo::after {
   content: "";
   position: absolute;
@@ -45,19 +45,4 @@
   box-shadow: inset 0 0 0 1px var(--border);
   background: linear-gradient(#08090aeb, #08090a96 50%, #08090a00) top / 100% min(60%, 300px)
     no-repeat;
-}
-
-.letter-photo[data-surface="card"]::after {
-  background:
-    linear-gradient(#08090aeb, #08090a9e 50%, #08090a00) top / 100% min(72%, 240px) no-repeat,
-    linear-gradient(#08090a00, #08090a80) bottom / 100% 90px no-repeat;
-}
-
-/* The opening quote stands outside the text edge, so the first letter lines up with the line below. */
-.hanging-quote {
-  text-indent: -0.34em;
-}
-
-.hanging-quote-small {
-  text-indent: -0.45em;
 }
