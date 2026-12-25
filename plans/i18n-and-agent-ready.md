@@ -114,7 +114,7 @@ I ran both rules on the current code in a trial.
 
 ## Landing order
 
-`feat/quiet-navbar` merges to `main` first. It has 3 commits that this work builds on.
+Each PR below is now one step on `main`, as one or more commits. The owner pushes `main` at the end, and CI must pass before it deploys.
 
 | PR  | Change                                   | Waits for | Your review before merge     |
 | --- | ---------------------------------------- | --------- | ---------------------------- |
@@ -170,12 +170,12 @@ Baseline from `next build` at `571bc57`, gzip, all script files that the HTML na
 
 ## PR 2. Add `bun run verify`
 
-- [ ] Add `scripts/verify.ts` with Playwright. It accepts `--url`, and a route such as `/mark` to check one page.
-- [ ] For each route in the sitemap, check the status, `lang`, `<h1>`, canonical link, and console errors.
-- [ ] Save screenshots to `.verify/`, ignored by Git. Save visible text to `apps/web/text/en/*.txt`, committed.
-- [ ] Check the JavaScript size against the baseline table.
-- [ ] In CI, start the Worker with `wrangler dev` after `build:cloudflare`, and run `verify --url` on it.
-- [ ] Upload `.verify/` as a CI artifact.
+- [x] Add `apps/web/scripts/verify.mjs` with Playwright. It accepts `--url`, and a route such as `mark` to check one page.
+- [x] For each route in the sitemap, check the status, `lang`, `<h1>`, canonical link, and console errors.
+- [x] Save screenshots to `.verify/`, ignored by Git. Save visible text to `apps/web/text/en/*.txt`, committed.
+- [x] Check the JavaScript size against the baseline table.
+- [x] In CI, start the Worker with `wrangler dev` after `build:cloudflare`, and run `verify --url` on it.
+- [x] Upload `.verify/` as a CI artifact.
 
 **Result:** one command shows whether the site works. A text change is visible in the diff.
 **Live:** break one heading on purpose. `verify` must fail and name the route.

@@ -1,0 +1,79 @@
+title: Halmahera · Software that feels good to use
+description: Halmahera is a software studio in Indonesia. We craft every detail for the people who use it, make it fast, and point it at the one number your business lives by.
+Halmahera
+aria-label: Main
+Services
+Use cases
+About
+aria-label: ID, baca dalam Bahasa Indonesia
+ID
+Book a call
+aria-label: Main
+aria-label: Menu
+aria-label: Opening, then the four things we focus on
+We make software that feels good to use.
+We craft every detail for the people who use it, make it fast, and point it at the one number your business lives by.
+Book a call
+See use cases
+alt: A shipment from Jakarta to Rotterdam, shown as one line of stops
+alt: The truck reached the port, with a note that the container is a day early
+9,200people visit
+1,150place a first order
+96%get it on time
+North star metric1,284repeat orders a week
+We focus on four things.
+Design
+We care about every detail, because people can feel it.
+Software
+We build with top‑notch craft and optimize everything.
+Business
+We point every screen at your north star metric.
+These numbers are an example.
+Intelligence
+We deliver frontier intelligence at a fraction of the cost.
+aria-label: Four things
+aria-label: Design
+aria-label: Software
+aria-label: Business
+aria-label: Intelligence
+See what we can build for you.
+Read use cases
+aria-label: Industries
+Government
+Hospitals
+Freight
+Distributors
+Exporters
+Government system
+Your team is in control
+“There is a big hole near the school.”
+“My motorbike fell on the broken road.”
+“The road by the school is broken again.”
+97 more reports98 more reports
+One problem
+AI groups the 100 reports and suggests who should handle them
+Your officer
+Confirms before anything is sent
+Public Works
+Gets one report and repairs the road
+Everyone who reported it can follow the repair
+Tell us who you’re building for.
+The people you meet are the people who build it. There are five of us, one for each part of the job.
+Book a call
+Product and business
+Design engineering
+Research
+AI and software
+Data
+aria-label: Footer
+Design
+Software
+Business
+Intelligence
+Use cases
+GitHub
+support@halmahera.site
+aria-label: Theme
+aria-label: System theme
+aria-label: Light theme
+aria-label: Dark theme

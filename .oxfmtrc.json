@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "tabWidth": 2,
-  "ignorePatterns": ["apps/web/public/home/software-engine.json"],
+  "ignorePatterns": [
+    "apps/web/public/home/software-engine.json",
+    ".agents/**",
+    ".claude/**",
+    "apps/web/text/**"
+  ],
   "sortTailwindcss": {
     "stylesheet": "./packages/ui/src/styles/globals.css",
     "functions": ["clsx", "cn", "cva"],

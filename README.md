@@ -42,8 +42,11 @@ Open [http://localhost:3001](http://localhost:3001).
 | `bun run lint`             | Run Oxlint                                                        |
 | `bun run format:check`     | Report format issues and leave files unchanged                    |
 | `bun run check`            | Run Oxlint, then write formatting with Oxfmt                      |
+| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`   |
 
 Run `bun run check` before you commit.
+
+`bun run verify` fails when a page has an error, a wrong heading or language, sideways scroll, too many scripts, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
 
 The pre-commit hook runs `bunx lint-staged`. On staged JavaScript and TypeScript it writes formatting and runs Oxlint. On staged JSON, CSS, HTML, Markdown, and YAML it writes formatting.
 

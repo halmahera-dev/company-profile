@@ -8,7 +8,8 @@
     "start": "next start",
     "dev": "next dev --port 3001",
     "build:cloudflare": "opennextjs-cloudflare build",
-    "deploy": "opennextjs-cloudflare deploy"
+    "deploy": "opennextjs-cloudflare deploy",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "@halmahera/ui": "workspace:*",
@@ -32,6 +33,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "playwright": "1.66.1",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "wrangler": "^4.129.0"

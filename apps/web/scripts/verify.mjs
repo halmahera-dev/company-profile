@@ -1,0 +1,224 @@
+import { spawn, spawnSync } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { gzipSync } from "node:zlib";
+import { chromium } from "playwright";
+
+const { values: options, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    url: { type: "string" },
+    update: { type: "boolean", default: false },
+  },
+});
+
+const webFolder = path.resolve(import.meta.dirname, "..");
+const pictureFolder = path.join(webFolder, ".verify");
+const textFolder = path.join(webFolder, "text");
+const ownPort = 3199;
+const screens = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
+const narrowestWidth = 320;
+const storyStops = ["design", "software", "business", "intelligence"];
+const scriptBudgetKb = 292;
+
+const problems = [];
+
+function report(route, problem) {
+  problems.push(`${route}: ${problem}`);
+}
+
+function runNext(...args) {
+  return ["node", [path.join(webFolder, "node_modules/next/dist/bin/next"), ...args]];
+}
+
+async function startSite() {
+  const build = spawnSync(...runNext("build"), { cwd: webFolder, stdio: "inherit" });
+  if (build.status !== 0) process.exit(1);
+  return spawn(...runNext("start", "--port", String(ownPort)), { cwd: webFolder });
+}
+
+async function waitForSite(url) {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const response = await fetch(new URL("/robots.txt", url)).catch(() => undefined);
+    if (response?.ok) return;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  throw new Error(`${url} did not answer`);
+}
+
+async function readRoutes(url) {
+  const sitemap = await (await fetch(new URL("/sitemap.xml", url))).text();
+  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, link]) => new URL(link).pathname);
+}
+
+/** The visible text of a page, one block on each line, with the text for screen readers. */
+function readPageText() {
+  const blocks = "p,h1,h2,h3,h4,li,dt,dd,a,button,div,section,ul,ol,nav,text,article,aside,output";
+  const lines = [
+    `title: ${document.title}`,
+    `description: ${document.querySelector("meta[name=description]")?.content}`,
+  ];
+
+  function addLine(text) {
+    const line = text.replace(/\s+/g, " ").trim();
+    if (line) lines.push(line);
+  }
+
+  function visit(node) {
+    if (node.nodeType === Node.TEXT_NODE) addLine(node.textContent);
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches("script,style,noscript")) return;
+    for (const name of ["aria-label", "alt"]) {
+      if (node.getAttribute(name)) lines.push(`${name}: ${node.getAttribute(name)}`);
+    }
+    if (node.querySelector(`${blocks},[aria-label],[alt]`)) node.childNodes.forEach(visit);
+    else addLine(node.textContent);
+  }
+
+  visit(document.body);
+  return `${lines.join("\n")}\n`;
+}
+
+/** Git Bash changes "/mark" into a Windows path, so "mark" works too. */
+function toRoute(name) {
+  return name.startsWith("/") ? name : `/${name}`;
+}
+
+function fileNameOf(route) {
+  return route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
+}
+
+async function checkHtml(browser, url, route) {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: screens.desktop,
+  });
+  const page = await context.newPage();
+  const response = await page.goto(new URL(route, url).href);
+  if (response.status() !== 200) report(route, `status is ${response.status()}`);
+
+  const head = await page.evaluate(() => ({
+    language: document.documentElement.lang,
+    headings: document.querySelectorAll("h1").length,
+    canonical: document.querySelector("link[rel=canonical]")?.href,
+  }));
+  if (head.language !== "en") report(route, `lang is "${head.language}"`);
+  if (head.headings !== 1) report(route, `the page has ${head.headings} h1 headings`);
+  if (!head.canonical || new URL(head.canonical).pathname !== route) {
+    report(route, `canonical is ${head.canonical}`);
+  }
+
+  await checkText(route, await page.evaluate(readPageText));
+  if (!options.url) await checkScripts(url, route, await response.text());
+  await context.close();
+}
+
+async function checkText(route, text) {
+  const file = path.join(textFolder, "en", `${fileNameOf(route)}.txt`);
+  if (options.update) {
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, text);
+    return;
+  }
+  const savedText = await readFile(file, "utf8").catch(() => "");
+  if (text === savedText) return;
+  const savedLines = new Set(savedText.split("\n"));
+  const newLine = text.split("\n").find((line) => !savedLines.has(line));
+  report(
+    route,
+    `the text changed near "${newLine ?? "a removed line"}". Use --update to accept it`,
+  );
+}
+
+async function checkScripts(url, route, html) {
+  const links = new Set([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(([, link]) => link));
+  const sizes = await Promise.all(
+    [...links].map(async (link) => {
+      const file = await fetch(new URL(link, url));
+      return gzipSync(Buffer.from(await file.arrayBuffer())).length;
+    }),
+  );
+  const totalKb = sizes.reduce((total, size) => total + size, 0) / 1024;
+  console.log(`${route}  ${totalKb.toFixed(1)} kB of scripts`);
+  if (totalKb > scriptBudgetKb) report(route, `scripts are ${totalKb.toFixed(1)} kB`);
+}
+
+/** Late images load and headings appear only when they are on screen. */
+async function scrollThrough(page) {
+  await page.evaluate(async function scrollInSteps() {
+    const step = window.innerHeight / 2;
+    for (let top = 0; top < document.body.scrollHeight; top += step) {
+      window.scrollTo({ top, behavior: "instant" });
+      await new Promise((resolve) => setTimeout(resolve, 60));
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(700);
+}
+
+async function checkOnScreen(browser, url, route, [screenName, viewport]) {
+  const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  page.on("pageerror", (error) => report(route, `error: ${error.message}`));
+  page.on("console", function reportError(message) {
+    if (message.type() === "error") report(route, `console: ${message.text()}`);
+  });
+  await page.goto(new URL(route, url).href, { waitUntil: "networkidle" });
+
+  function takePicture(name, fullPage = false) {
+    const file = `${fileNameOf(route)}-${screenName}${name}.png`;
+    return page.screenshot({ path: path.join(pictureFolder, file), fullPage });
+  }
+
+  await scrollThrough(page);
+  await takePicture("", true);
+  if (route === "/") {
+    for (const stop of storyStops) {
+      await page.goto(new URL(`${route}#${stop}`, url).href);
+      await page.waitForTimeout(600);
+      await takePicture(`-${stop}`);
+    }
+  }
+
+  if (screenName === "phone") {
+    await page.setViewportSize({ width: narrowestWidth, height: viewport.height });
+    const extraWidth = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (extraWidth > 0)
+      report(route, `scrolls sideways by ${extraWidth} px at ${narrowestWidth} px`);
+  }
+  await context.close();
+}
+
+async function checkMissingPage(url) {
+  const response = await fetch(new URL("/missing-page", url));
+  const html = await response.text();
+  if (response.status !== 404) report("/missing-page", `status is ${response.status}`);
+  if (!html.includes("</h1>")) report("/missing-page", "the HTML has no heading");
+}
+
+const site = options.url ? undefined : await startSite();
+const siteUrl = options.url ?? `http://localhost:${ownPort}`;
+
+try {
+  await waitForSite(siteUrl);
+  await mkdir(pictureFolder, { recursive: true });
+  const browser = await chromium.launch();
+  const routes = positionals.length > 0 ? positionals.map(toRoute) : await readRoutes(siteUrl);
+  for (const route of routes) {
+    await checkHtml(browser, siteUrl, route);
+    for (const screen of Object.entries(screens)) {
+      await checkOnScreen(browser, siteUrl, route, screen);
+    }
+  }
+  await checkMissingPage(siteUrl);
+  await browser.close();
+  console.log(`Checked ${routes.length} pages. Pictures are in ${pictureFolder}`);
+} finally {
+  site?.kill();
+}
+
+for (const problem of problems) console.error(problem);
+process.exitCode = problems.length > 0 ? 1 : 0;
