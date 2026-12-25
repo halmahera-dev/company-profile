@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  async redirects() {
+    return [{ source: "/team", destination: "/#about", permanent: true }];
+  },
   images: {
     qualities: [75, 90],
   },

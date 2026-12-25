@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(useCases).map(function toEntry({ id }) {
       return { url: new URL(`/use-cases/${id}`, siteUrl).href, priority: 0.8 };
     }),
-    { url: new URL("/team", siteUrl).href, priority: 0.8 },
     { url: new URL("/mark", siteUrl).href, priority: 0.6 },
   ];
 }

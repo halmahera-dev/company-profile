@@ -322,13 +322,6 @@
   }
 }
 
-/* Resize and press on one element. Each property gets its own duration and curve. */
-@utility transition-resize-press {
-  transition-property: flex-grow, scale;
-  transition-duration: 500ms, 160ms;
-  transition-timing-function: var(--ease-in-out), var(--ease-out);
-}
-
 /* A device frame that changes between phone and laptop. */
 @utility transition-device {
   transition-property: width, height, border-radius;
@@ -413,12 +406,6 @@
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes autoplay-progress {
-  from {
-    scale: 0 1;
   }
 }
 
@@ -580,17 +567,6 @@
 
   &[data-ready] {
     opacity: 1;
-  }
-}
-
-/* A carousel advances when this bar finishes, and pauses with it. */
-@utility autoplay-progress {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: autoplay-progress 8s linear both;
-
-    [data-paused="true"] & {
-      animation-play-state: paused;
-    }
   }
 }
 
@@ -784,17 +760,6 @@
   90%,
   100% {
     opacity: 0;
-  }
-}
-
-@utility caption-blur {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  mask-image: linear-gradient(to top, black 35%, transparent);
-
-  @media (prefers-reduced-transparency: reduce) {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 
