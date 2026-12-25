@@ -1,88 +1,52 @@
-import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
+import { buttonVariants } from "@halmahera/ui/components/button";
 import { cn } from "@halmahera/ui/lib/utils";
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { cva } from "class-variance-authority";
+import * as NavigationMenuPrimitive from "@ui-sdk/react/navigation-menu";
 
-function NavigationMenu({
-  align = "start",
-  className,
-  children,
-  ...props
-}: NavigationMenuPrimitive.Root.Props & Pick<NavigationMenuPrimitive.Positioner.Props, "align">) {
-  return (
-    <NavigationMenuPrimitive.Root
-      data-slot="navigation-menu"
-      className={cn(
-        "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <NavigationMenuPositioner align={align} />
-    </NavigationMenuPrimitive.Root>
-  );
-}
+const NavigationMenu = NavigationMenuPrimitive.NavigationMenu;
+const NavigationMenuItem = NavigationMenuPrimitive.NavigationMenuItem;
 
 function NavigationMenuList({
   className,
   ...props
-}: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
+}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuList>) {
   return (
-    <NavigationMenuPrimitive.List
-      data-slot="navigation-menu-list"
-      className={cn("group flex flex-1 list-none items-center justify-center gap-0", className)}
+    <NavigationMenuPrimitive.NavigationMenuList
+      className={cn("flex list-none items-center", className)}
       {...props}
     />
   );
 }
 
-function NavigationMenuItem({
-  className,
-  ...props
-}: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>) {
-  return (
-    <NavigationMenuPrimitive.Item
-      data-slot="navigation-menu-item"
-      className={cn("relative", className)}
-      {...props}
-    />
-  );
-}
-
-const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-full px-3.5 type-ui font-medium transition-all outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-surface-raised data-open:bg-surface-raised",
-);
-
+/* The trigger stays still on press, so the panel does not jump. */
 function NavigationMenuTrigger({
+  size = "sm",
   className,
-  children,
   ...props
-}: NavigationMenuPrimitive.Trigger.Props) {
+}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuTrigger> & {
+  size?: "sm" | "icon";
+}) {
   return (
-    <NavigationMenuPrimitive.Trigger
-      data-slot="navigation-menu-trigger"
-      className={cn(navigationMenuTriggerStyle(), "group", className)}
+    <NavigationMenuPrimitive.NavigationMenuTrigger
+      className={cn(buttonVariants({ variant: "ghost", size }), "active:scale-100", className)}
       {...props}
-    >
-      {children}{" "}
-      <HugeiconsIcon
-        icon={ArrowDown01Icon}
-        strokeWidth={2}
-        className="relative top-px ml-1 size-3 transition duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
-        aria-hidden="true"
-      />
-    </NavigationMenuPrimitive.Trigger>
+    />
   );
 }
 
-function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.Content.Props) {
+/* A bar link sits next to the triggers. A panel link is a row inside an open panel. */
+function NavigationMenuLink({
+  variant = "bar",
+  className,
+  ...props
+}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuLink> & {
+  variant?: "bar" | "panel";
+}) {
   return (
-    <NavigationMenuPrimitive.Content
-      data-slot="navigation-menu-content"
+    <NavigationMenuPrimitive.NavigationMenuLink
       className={cn(
-        "data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-2.5 pr-3 transition-[opacity,transform,translate] duration-300 ease-out group-data-[viewport=false]/navigation-menu:rounded-3xl group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-lg group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-foreground/5 group-data-[viewport=false]/navigation-menu:duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none group-data-[viewport=false]/navigation-menu:dark:ring-foreground/10 group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95",
+        variant === "bar"
+          ? buttonVariants({ variant: "ghost", size: "sm" })
+          : "flex flex-col justify-center rounded-2xl px-2.5 py-2 type-ui font-medium transition-colors outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset active:bg-accent aria-[current]:bg-accent max-md:min-h-12 max-md:px-3.5 max-md:text-base",
         className,
       )}
       {...props}
@@ -90,41 +54,30 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
   );
 }
 
-function NavigationMenuPositioner({
-  className,
-  side = "bottom",
-  sideOffset = 8,
-  align = "start",
-  alignOffset = 0,
-  ...props
-}: NavigationMenuPrimitive.Positioner.Props) {
+function NavigationMenuLinkDescription({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <NavigationMenuPrimitive.Portal>
-      <NavigationMenuPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-300 ease-out data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
-          className,
-        )}
-        {...props}
-      >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-3xl bg-popover text-popover-foreground shadow-lg transition-[opacity,transform,width,height,scale,translate] duration-300 ease-out outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0">
-          <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
-        </NavigationMenuPrimitive.Popup>
-      </NavigationMenuPrimitive.Positioner>
-    </NavigationMenuPrimitive.Portal>
+    <span
+      data-slot="navigation-menu-link-description"
+      className={cn("type-ui font-normal text-muted-foreground", className)}
+      {...props}
+    />
   );
 }
 
-function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Link.Props) {
+function NavigationMenuContent({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuContent>, "className"> & {
+  className?: string;
+}) {
   return (
-    <NavigationMenuPrimitive.Link
-      data-slot="navigation-menu-link"
+    <NavigationMenuPrimitive.NavigationMenuContent
       className={cn(
-        "flex items-center gap-1.5 rounded-2xl p-3 type-ui transition-all outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-2xl data-[active=true]:bg-accent [&_svg:not([class*='size-'])]:size-4",
+        "absolute start-0 top-0 w-max p-1 outline-none",
+        "transition-[translate,opacity] duration-240 data-motion:data-ending-style:opacity-0 data-motion:data-starting-style:opacity-0",
+        "data-[motion=from-end]:data-starting-style:translate-x-6 data-[motion=from-start]:data-starting-style:-translate-x-6",
+        "data-[motion=to-end]:data-ending-style:translate-x-6 data-[motion=to-start]:data-ending-style:-translate-x-6",
+        "motion-reduce:translate-x-0! motion-reduce:duration-160",
         className,
       )}
       {...props}
@@ -132,32 +85,39 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
   );
 }
 
-function NavigationMenuIndicator({
+/* One panel for every item. It moves and resizes from one trigger to the next. */
+function NavigationMenuViewport({
+  sideOffset = 14,
+  collisionPadding = 16,
   className,
   ...props
-}: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>) {
+}: Omit<
+  React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuViewport>,
+  "className"
+> & { className?: string }) {
   return (
-    <NavigationMenuPrimitive.Icon
-      data-slot="navigation-menu-indicator"
+    <NavigationMenuPrimitive.NavigationMenuViewport
+      sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
       className={cn(
-        "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in",
+        "h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-lg outline-none",
+        "[transition:left_240ms_var(--ease-in-out),top_240ms_var(--ease-in-out),width_240ms_var(--ease-in-out),height_240ms_var(--ease-in-out),opacity_150ms_var(--ease-out),scale_150ms_var(--ease-out)]",
+        "data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-97 data-starting-style:opacity-0",
+        "motion-reduce:scale-100! motion-reduce:[transition:opacity_160ms_var(--ease-out)]",
         className,
       )}
       {...props}
-    >
-      <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" />
-    </NavigationMenuPrimitive.Icon>
+    />
   );
 }
 
 export {
   NavigationMenu,
   NavigationMenuContent,
-  NavigationMenuIndicator,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuLinkDescription,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-  NavigationMenuPositioner,
+  NavigationMenuViewport,
 };
