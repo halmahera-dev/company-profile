@@ -6,17 +6,16 @@ The app is Next.js 16 on Bun, with React 19, Tailwind 4, and a shared UI package
 
 ## Pages
 
-| Route             | File                                       |
-| ----------------- | ------------------------------------------ |
-| `/`               | `apps/web/src/app/page.tsx`                |
-| `/use-cases`      | `apps/web/src/app/use-cases/page.tsx`      |
-| `/use-cases/[id]` | `apps/web/src/app/use-cases/[id]/page.tsx` |
-| `/mark`           | `apps/web/src/app/mark/page.tsx`           |
-| `/id`             | `apps/web/src/app/id/page.tsx`             |
-| `/design-system`  | `apps/web/src/app/design-system/page.tsx`  |
-| `/og-source`      | `apps/web/src/app/og-source/page.tsx`      |
+| Route             | File in `apps/web/src/app`          |
+| ----------------- | ----------------------------------- |
+| `/`               | `[lang]/page.tsx`                   |
+| `/use-cases`      | `[lang]/use-cases/page.tsx`         |
+| `/use-cases/[id]` | `[lang]/use-cases/[id]/page.tsx`    |
+| `/mark`           | `[lang]/mark/page.tsx`              |
+| `/design-system`  | `(internal)/design-system/page.tsx` |
+| `/og-source`      | `(internal)/og-source/page.tsx`     |
 
-`/id` is an Indonesian draft. `/og-source` is the source of the share picture. Search engines skip `/id`, `/design-system`, and `/og-source`. `/team` redirects to `/#about`.
+The first four pages are in English, and in Indonesian under `/id`. `next.config.ts` leads an address without a prefix to the English page. `/og-source` is the source of the share pictures. Search engines skip `/design-system` and `/og-source`. `/team` redirects to `/#about`.
 
 ## Setup
 
@@ -31,22 +30,25 @@ Open [http://localhost:3001](http://localhost:3001).
 
 ## Scripts
 
-| Command                    | What it does                                                      |
-| -------------------------- | ----------------------------------------------------------------- |
-| `bun run dev`              | Start every package dev task. Today that is the site on port 3001 |
-| `bun run dev:web`          | Start the web package on port 3001                                |
-| `bun run build`            | Next.js production build                                          |
-| `bun run build:cloudflare` | OpenNext build for the Worker                                     |
-| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`               |
-| `bun run check-types`      | Typecheck every package                                           |
-| `bun run lint`             | Run Oxlint                                                        |
-| `bun run format:check`     | Report format issues and leave files unchanged                    |
-| `bun run check`            | Run Oxlint, then write formatting with Oxfmt                      |
-| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`   |
+| Command                    | What it does                                                          |
+| -------------------------- | --------------------------------------------------------------------- |
+| `bun run dev`              | Start every package dev task. Today that is the site on port 3001     |
+| `bun run dev:web`          | Start the web package on port 3001                                    |
+| `bun run build`            | Next.js production build                                              |
+| `bun run build:cloudflare` | OpenNext build for the Worker                                         |
+| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`                   |
+| `bun run check-types`      | Typecheck every package                                               |
+| `bun run lint`             | Run Oxlint                                                            |
+| `bun run format:check`     | Report format issues and leave files unchanged                        |
+| `bun run check`            | Run Oxlint, then write formatting with Oxfmt                          |
+| `bun run test`             | Compare the numbers and sources of the English and Indonesian stories |
+| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`       |
 
 Run `bun run check` before you commit.
 
-`bun run verify` fails when a page has an error, a wrong heading or language, sideways scroll, too many scripts, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
+Two scripts in `apps/web/scripts` draw pictures that contain words. Run `node scripts/build-pictures.mjs http://localhost:3001` from `apps/web` while the site runs, after a change to the share line or the freight pictures. `build-software-engine.mjs` builds the engine drawing of the home story.
+
+`bun run verify` fails when a page has an error, a wrong heading or language link, sideways scroll, too many scripts, Indonesian text that is still English, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
 
 The pre-commit hook runs `bunx lint-staged`. On staged JavaScript and TypeScript it writes formatting and runs Oxlint. On staged JSON, CSS, HTML, Markdown, and YAML it writes formatting.
 

@@ -272,9 +272,10 @@ About 2,300 words. This is the largest writing task.
 
 ## PR 13. Shorten `AGENTS.md` and test it
 
-- [ ] Write a map of one screen: where text, routes, tokens, and diagrams live, and which command proves a change.
-- [ ] Remove each rule that lint, types, or `verify` now enforces. Keep the design rules.
+- [x] Write a map of one screen: where text, routes, tokens, and diagrams live, and which command proves a change.
+- [x] Remove each rule that lint, types, or `verify` now enforces. Keep the design rules.
 - [ ] Give a new agent one task with no other help: "Add a sixth use case in both languages." It passes when `verify` is green, and it returns screenshots.
+      Only the first part ran. With a new id in `UseCaseId` and nothing else, `check-types` names every file that needs the sixth use case.
 - [ ] If the agent makes a mistake, fix the code or add a check first. Add prose last.
 
 ## Not in this plan

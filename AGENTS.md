@@ -9,6 +9,28 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
 
+## Map
+
+A company site in English and Indonesian. English has no prefix, and Indonesian is under `/id`.
+
+| To change            | Go to                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| Text                 | `apps/web/src/features/<feature>/content/en.ts` and `id.ts`. The types ask for both                |
+| Indonesian text      | Read `.agents/skills/bahasa-indonesia-plain/SKILL.md` first                                        |
+| A page               | `apps/web/src/app/[lang]`. Add the address to `app/sitemap.ts`, and `verify` then opens it         |
+| Links and metadata   | `localizePath` and `pageMetadata` in `apps/web/src/i18n`. Do not write `/id` by hand               |
+| Header, footer, menu | `apps/web/src/features/site`                                                                       |
+| A use case           | Add an id to `UseCaseId` in `features/use-cases/use-cases.ts`. `check-types` lists what is missing |
+| Diagrams             | `apps/web/src/features/use-cases/system-diagrams.tsx`                                              |
+| Home scroll story    | `apps/web/src/features/home/story`                                                                 |
+| Pictures with words  | `apps/web/scripts/build-pictures.mjs` and `build-software-engine.mjs`. Do not edit the output      |
+| Colors, type, motion | `packages/ui/src/styles/globals.css`, with `design.md` in the same change                          |
+
+Prove each change:
+
+1. `bun run check`, `bun run check-types`, and `bun run test`. Lint also checks comments, constant names, untranslated text, and the import direction.
+2. `bun run verify`, or `bun run verify mark` for one page. Look at the pictures in `apps/web/.verify`. When you changed text on purpose, add `--update` and read the diff of `apps/web/text`.
+
 ## Engineering Preferences
 
 - Pragmatic over perfect. Solve the problem at hand.
@@ -21,8 +43,6 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 - DRY in data-fetching and shared components. Not in one-off pages.
 - No unnecessary files. Only create helpers/utils if used in 2+ places.
 - Prefer regular functions over arrow functions. Use arrow functions only when passed as an argument or the functions are defined inside a component.
-- Write no comments, except JSDoc directly above a declaration. Use a JSDoc comment only for intent that clear code cannot express. CSS has no comments. Lint checks this.
-- Name constants in `camelCase`, never in `SCREAMING_SNAKE_CASE`. Lint checks this.
 - Keep values in the narrowest scope that uses them. Promote a value to a module constant only when it is shared, configurable, or a stable domain concept.
 - Do not add `Co-authored-by` trailers to commit messages.
 
