@@ -4,14 +4,10 @@ import { IsoFigure, Solid } from "@/components/iso/react/draw";
 import { letters, nearClip, planet, ring } from "./geometry";
 import { height, width } from "./view";
 
-export function MarkFigure() {
+export function MarkFigure({ label }: { label: string }) {
   return (
     <div className="iso">
-      <IsoFigure
-        width={width}
-        height={height}
-        label="The Halmahera mark. A letter H stands in a ring. A small planet sits on the ring."
-      >
+      <IsoFigure width={width} height={height} label={label}>
         <defs>
           <clipPath id="mark-near">
             <polygon points={nearClip} />

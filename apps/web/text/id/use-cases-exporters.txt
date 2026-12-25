@@ -1,5 +1,5 @@
-title: Which farms is this batch from? · Halmahera
-description: Show your buyer the farms behind each batch.
+title: Lot ini dari kebun mana? · Halmahera
+description: Tunjukkan kebun asal setiap lot kepada pembeli Anda.
 Halmahera
 aria-label: Utama
 Layanan
@@ -10,68 +10,68 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-Back to use case
-Exporters
-“Which farms is this batch from?”
-Indonesia is the third-largest coffee producer in the world, and most of its coffee comes from small farms. Between 1.7 and 1.9 million people grow it, and most of them have less than one hectare [1]. Much of this coffee passes through local collectors and traders before it reaches an exporter. One bag can therefore hold coffee from many farms.
-Although this way of buying has worked for a long time, buyers in Europe now need to know more. A new European law requires coffee to come from land where no forest was cut after 2020. It applies to large and medium-sized companies from 30 December 2026, and to smaller ones from 30 June 2027 [2]. The buyer must have the location of every farm behind the coffee, and coffee without these locations cannot be sold there [1]. The main difficulty is that the coffee is mixed on the way, and the names of the farms can get lost.
-To show this difficulty more clearly, here is an example we made. Coffee batch 0412 comes from 24 farms, and four collectors bought it. Your buyer asks where the coffee was grown. If each collector has a paper notebook, someone must call all four of them and compare their notes. If each purchase was saved with its farm, the answer is already there.
-aria-label: Example: Coffee batch 0412
-Coffee batch 0412
-24 farms
-aria-label: Farm 1
-aria-label: Farm 2
-aria-label: Farm 3
-aria-label: Farm 4
-aria-label: Farm 5
-aria-label: Farm 6
-aria-label: Farm 7
-aria-label: Farm 8
-aria-label: Farm 9
-aria-label: Farm 10
-aria-label: Farm 11
-aria-label: Farm 12
-aria-label: Farm 13
-aria-label: Farm 14
-aria-label: Farm 15
-aria-label: Farm 16
-aria-label: Farm 17
-aria-label: Farm 18
-aria-label: Farm 19
-aria-label: Farm 20
-aria-label: Farm 21
-aria-label: Farm 22
-aria-label: Farm 23
-aria-label: Farm 24
-Farm 07
-4.62° N, 96.84° E
-Send the farm locations
-Farm 07, 4.62° N, 96.84° E
-To answer the buyer, the location must be saved when the coffee is bought. The government already registers small farms and their locations. However, by December 2024 only 10,985 coffee farmers had this registration, which is less than 1% of them. Large exporters did not wait, and they built their own systems to map their farms. The same report says that smaller exporters may be less ready, even when they know their farmers well [1]. For them, this step is still open.
-Because this step is still open, we would build a simple log for your collectors. They save each purchase on their phones, with or without a signal, and each purchase keeps the location of its farm. When you make a batch, the system knows which farms are in it. You check the batch and send the farm locations with the coffee. Your buyer can then open all 24 locations. This does not prove that no forest was cut, but it gives your buyer the places that they need to check.
-Exporter system
-Your team is in control
-Coffee batch 0412
-You send the farm locations with the coffee
-Your buyer
-Can open all 24 farm locations
-Collector 1
-Collector 2
-Farm 07, 4.62° N, 96.84° E
-Collector 3
-Collector 4
-Collectors log each purchase on their phones, with or without a signal
-To start, we need one collector’s purchase notes and a morning at the place where they buy.
-Sources
+Kembali ke contoh kasus
+Eksportir
+“Lot ini dari kebun mana?”
+Indonesia adalah produsen kopi terbesar ketiga di dunia, dan sebagian besar kopinya berasal dari kebun kecil. Antara 1,7 dan 1,9 juta orang menanamnya, dan sebagian besar punya lahan kurang dari satu hektare [1]. Banyak kopi ini melewati pengepul dan pedagang setempat sebelum sampai ke eksportir. Karena itu, satu karung bisa berisi kopi dari banyak kebun.
+Cara membeli seperti ini sudah lama berjalan, tetapi pembeli di Eropa sekarang perlu tahu lebih banyak. Aturan baru Uni Eropa mewajibkan kopi berasal dari lahan yang hutannya tidak ditebang setelah 2020. Aturan ini berlaku untuk perusahaan besar dan menengah mulai 30 Desember 2026, dan untuk perusahaan yang lebih kecil mulai 30 Juni 2027 [2]. Pembeli harus punya lokasi setiap kebun asal kopi, dan kopi tanpa lokasi itu tidak boleh dijual di sana [1]. Kesulitan utamanya, kopi tercampur di perjalanan, dan nama kebunnya bisa hilang.
+Supaya lebih jelas, berikut contoh yang kami buat. Lot kopi 0412 berasal dari 24 kebun dan dibeli oleh empat pengepul. Pembeli Anda bertanya di mana kopi itu ditanam. Jika setiap pengepul memakai buku catatan, seseorang harus menelepon keempatnya dan mencocokkan catatan mereka. Jika setiap pembelian disimpan bersama nama kebunnya, jawabannya sudah ada.
+aria-label: Contoh: Lot kopi 0412
+Lot kopi 0412
+24 kebun
+aria-label: Kebun 1
+aria-label: Kebun 2
+aria-label: Kebun 3
+aria-label: Kebun 4
+aria-label: Kebun 5
+aria-label: Kebun 6
+aria-label: Kebun 7
+aria-label: Kebun 8
+aria-label: Kebun 9
+aria-label: Kebun 10
+aria-label: Kebun 11
+aria-label: Kebun 12
+aria-label: Kebun 13
+aria-label: Kebun 14
+aria-label: Kebun 15
+aria-label: Kebun 16
+aria-label: Kebun 17
+aria-label: Kebun 18
+aria-label: Kebun 19
+aria-label: Kebun 20
+aria-label: Kebun 21
+aria-label: Kebun 22
+aria-label: Kebun 23
+aria-label: Kebun 24
+Kebun 07
+4,62° LU, 96,84° BT
+Kirim lokasi kebun
+Kebun 07, 4,62° LU, 96,84° BT
+Untuk menjawab pembeli, lokasi harus disimpan saat kopi dibeli. Pemerintah sudah mendaftarkan kebun kecil dan lokasinya. Namun, sampai Desember 2024 baru 10.985 petani kopi yang terdaftar, atau kurang dari 1% dari semuanya. Eksportir besar tidak menunggu dan membuat sistem sendiri untuk memetakan kebun mereka. Laporan yang sama menyebutkan bahwa eksportir yang lebih kecil mungkin belum sesiap itu, meskipun mereka mengenal petaninya dengan baik [1]. Bagi mereka, langkah ini masih perlu dikerjakan.
+Karena itu, kami akan membuat buku catatan digital yang sederhana untuk pengepul Anda. Mereka menyimpan setiap pembelian di ponsel, dengan atau tanpa sinyal, dan setiap pembelian menyimpan lokasi kebunnya. Saat Anda membuat lot, sistem tahu kebun mana saja yang ada di dalamnya. Anda memeriksa lot itu dan mengirim lokasi kebun bersama kopinya. Pembeli lalu bisa membuka ke-24 lokasinya. Ini tidak membuktikan bahwa tidak ada hutan yang ditebang, tetapi pembeli jadi tahu tempat mana yang perlu diperiksa.
+Sistem eksportir
+Tim Anda yang memutuskan
+Lot kopi 0412
+Anda mengirim lokasi kebun bersama kopinya
+Pembeli Anda
+Bisa membuka lokasi 24 kebun itu
+Pengepul 1
+Pengepul 2
+Kebun 07, 4,62° LU, 96,84° BT
+Pengepul 3
+Pengepul 4
+Pengepul mencatat setiap pembelian di ponsel, dengan atau tanpa sinyal
+Untuk mulai, kami membutuhkan catatan pembelian satu pengepul dan satu pagi di tempat mereka membeli kopi.
+Sumber
 [1] European Forest Institute, “Preparedness check for the coffee and cocoa sectors in Indonesia”, November 2026.
-[2] European Commission, “Regulation on Deforestation-free Products”, read on 25 December 2026.
-Read next
-Government
-“When will someone fix this road?”
-Handle a hundred reports about one broken road together.
-Read
-Tell us your question.
-We’ll show you what we would build first.
+[2] Komisi Eropa, “Regulation on Deforestation-free Products”, dibaca pada 25 Desember 2026.
+Baca berikutnya
+Pemerintah
+“Kapan jalan ini diperbaiki?”
+Selesaikan seratus laporan tentang satu jalan rusak sekaligus.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Kaki halaman
 Desain

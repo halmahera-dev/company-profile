@@ -1,5 +1,5 @@
-title: Mark · Halmahera
-description: The Halmahera mark. A letter H, one ring, and a small planet.
+title: Logo · Halmahera
+description: Logo Halmahera. Huruf H, satu cincin, dan sebuah planet kecil.
 Halmahera
 aria-label: Utama
 Layanan
@@ -10,9 +10,9 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-The mark
-The Halmahera mark is a letter H. A thin ring goes around it. A small planet sits on the ring.
-aria-label: The Halmahera mark. A letter H stands in a ring. A small planet sits on the ring.
+Logo kami
+Logo Halmahera adalah huruf H. Cincin tipis mengelilinginya. Sebuah planet kecil ada di cincin itu.
+aria-label: Logo Halmahera. Huruf H berdiri di dalam cincin. Sebuah planet kecil ada di cincin itu.
 aria-label: Kaki halaman
 Desain
 Software

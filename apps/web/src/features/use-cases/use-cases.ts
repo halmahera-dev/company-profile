@@ -29,10 +29,7 @@ export type UseCaseId = "government" | "hospitals" | "freight" | "distributors" 
 
 export interface UseCase {
   id: UseCaseId;
-  industry: string;
   icon: IconSvgElement;
-  question: string;
-  summary: string;
   /** Where the small photo in the list is cropped, as a share of its height. */
   thumbnailY: number;
   photo: Photo;
@@ -41,10 +38,7 @@ export interface UseCase {
 export const useCases: Record<UseCaseId, UseCase> = {
   government: {
     id: "government",
-    industry: "Government",
     icon: BankIcon,
-    question: "When will someone fix this road?",
-    summary: "Handle a hundred reports about one broken road together.",
     thumbnailY: 0.7,
     photo: {
       source: "/use-cases/government.webp",
@@ -60,10 +54,7 @@ export const useCases: Record<UseCaseId, UseCase> = {
   },
   hospitals: {
     id: "hospitals",
-    industry: "Hospitals",
     icon: Hospital01Icon,
-    question: "Why did our claim come back?",
-    summary: "Stop sending claims with missing records.",
     thumbnailY: 0.54,
     photo: {
       source: "/use-cases/hospitals.webp",
@@ -79,10 +70,7 @@ export const useCases: Record<UseCaseId, UseCase> = {
   },
   freight: {
     id: "freight",
-    industry: "Freight",
     icon: CargoShipIcon,
-    question: "Where is my\u00a0container?",
-    summary: "Let your customers track their container without calling you.",
     thumbnailY: 0.62,
     photo: {
       source: "/use-cases/freight.webp",
@@ -98,10 +86,7 @@ export const useCases: Record<UseCaseId, UseCase> = {
   },
   distributors: {
     id: "distributors",
-    industry: "Distributors",
     icon: Store01Icon,
-    question: "Does this shop still owe us?",
-    summary: "Know who still owes you before you send more stock.",
     thumbnailY: 0.65,
     photo: {
       source: "/use-cases/distributors.webp",
@@ -116,10 +101,7 @@ export const useCases: Record<UseCaseId, UseCase> = {
   },
   exporters: {
     id: "exporters",
-    industry: "Exporters",
     icon: CoffeeBeansIcon,
-    question: "Which farms is this batch from?",
-    summary: "Show your buyer the farms behind each batch.",
     thumbnailY: 0.62,
     photo: {
       source: "/use-cases/exporters.webp",

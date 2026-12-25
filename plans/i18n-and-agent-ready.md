@@ -220,21 +220,21 @@ If the rewrite fails, stop and use the two root layouts.
 
 ## PR 7. Home in Indonesian
 
-- [ ] Save the writing guide as a skill, with the table of answers above.
-- [ ] Add `content/en.ts` and `content/id.ts` for `site` and `home`. Include `aria-label`, `alt`, the booking email subject, metadata, and the Organization data.
-- [ ] Store the opening sentence as parts with an icon name, because the word order changes in Indonesian.
-- [ ] Give `formatNumber` in `play-story.ts` the locale.
-- [ ] Turn on `react/jsx-no-literals` for these folders.
-- [ ] Add a check to `verify`: each text on an `/id` page that is the same as English must be on a short list, such as "Halmahera" and "SATUSEHAT". The lint rule cannot see text in props or objects.
-- [ ] Delete `indonesian-content.tsx` and `language.ts`.
+- [x] Save the writing guide as a skill, with the table of answers above.
+- [x] Add `content/en.ts` and `content/id.ts` for `site` and `home`. Include `aria-label`, `alt`, the booking email subject, metadata, and the Organization data.
+- [x] Store the opening sentence as parts with an icon name, because the word order changes in Indonesian.
+- [x] Give `formatNumber` in `play-story.ts` the locale.
+- [x] Turn on `react/jsx-no-literals` for these folders.
+- [x] Add a check to `verify`: each text on an `/id` page that is the same as English must be on a short list, such as "Halmahera" and "SATUSEHAT". The lint rule cannot see text in props or objects.
+- [x] Delete `indonesian-content.tsx` and `language.ts`.
 
 **Live:** scroll the full story in Indonesian at 320, 390, and 1440 px, in light and dark. No label overlaps, and the header stays on one line. Use the `break-ui` failure list. Record a video of the story.
 
 ## PR 8. Use case list, examples, and diagrams
 
-- [ ] Split `use-cases.ts` into facts and content.
-- [ ] Pass text into the five examples and five diagrams as props.
-- [ ] Use `{count}` in dynamic text. Screen reader announcements are text too.
+- [x] Split `use-cases.ts` into facts and content.
+- [x] Pass text into the five examples and five diagrams as props.
+- [x] Use `{count}` in dynamic text. Screen reader announcements are text too.
 
 **Live:** in Indonesian, press through all five examples to the last step and back. No button changes the layout, and the diagrams fit at 320 px. Use the `fix-layout-shift` steps.
 
@@ -242,24 +242,24 @@ If the rewrite fails, stop and use the two root layouts.
 
 About 2,300 words. This is the largest writing task.
 
-- [ ] Write each story for an Indonesian reader. Do not translate word by word.
-- [ ] Keep each number, each `[1]` mark, and each link. A unit test compares the numbers, marks, and links of both languages. It allows the locale number format.
-- [ ] Make a short word list first and use it everywhere: for example "klaim", "rekam medis", "piutang", "pengepul". Helium reviews the list before the writer starts the stories.
+- [x] Write each story for an Indonesian reader. Do not translate word by word.
+- [x] Keep each number, each `[1]` mark, and each link. A unit test compares the numbers, marks, and links of both languages. It allows the locale number format.
+- [x] Use one word list everywhere: for example "klaim", "rekam medis", "piutang", "pengepul". The list was not reviewed on its own before the stories. Helium reviews the words together with the finished text.
 
 **Live:** read each `/id/use-cases/*` page at 390 px and 1440 px.
 
 ## PR 10. Mark and 404
 
-- [ ] Add content files for the mark page, theme buttons, and the bilingual 404.
-- [ ] Turn on `jsx-no-literals` for all public features.
+- [x] Add content files for the mark page, theme buttons, and the bilingual 404.
+- [x] Turn on `jsx-no-literals` for all public features.
 
 **Live:** `/id/mark` passes the English text check.
 
 ## PR 11. Pictures that contain English words
 
-- [ ] `freight-window.webp` and `freight-panel.webp` are full of English. Make Indonesian versions at the same size.
-- [ ] `software-engine.json` has 10 English labels in its SVG. Take the labels out and draw them from content, so both languages share one drawing.
-- [ ] Make a new share picture for each language. The current one says "Less orbit. More landing.", which is not on the site now.
+- [x] `freight-window.webp` and `freight-panel.webp` are full of English. Make Indonesian versions at the same size.
+- [x] `software-engine.json` has 10 English labels in its SVG. Take the labels out and draw them from content, so both languages share one drawing.
+- [x] Make a new share picture for each language. The current one says "Less orbit. More landing.", which is not on the site now.
 
 **Live:** the software and design stops of the story in Indonesian. The page loads only the pictures of its own language.
 

@@ -1,5 +1,6 @@
 import type { Route } from "next";
 
+import { useCaseContent } from "@/features/use-cases/content";
 import { useCases } from "@/features/use-cases/use-cases";
 import { type Locale } from "@/i18n/locales";
 import { localizePath } from "@/i18n/paths";
@@ -46,7 +47,8 @@ export function buildServiceLinks(locale: Locale): PanelLink[] {
 
 export function buildMainMenu(locale: Locale, path: `/${string}`): MenuItem[] {
   const { services, useCases: useCaseLabels, about } = siteContent[locale];
-  const useCaseLinks = Object.values(useCases).map(function toLink({ id, industry, summary }) {
+  const useCaseLinks = Object.values(useCases).map(function toLink({ id }) {
+    const { industry, summary } = useCaseContent[locale].names[id];
     return {
       href: localizePath(`/use-cases/${id}`, locale),
       label: industry,

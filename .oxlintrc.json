@@ -189,6 +189,19 @@
           }
         ]
       }
+    },
+    {
+      "files": ["apps/web/src/features/{home,site,use-cases,mark}/**"],
+      "plugins": ["react"],
+      "rules": {
+        "react/jsx-no-literals": [
+          "error",
+          {
+            "allowedStrings": ["Halmahera", "GitHub", "“", "”", "[", "]", "−", "+"],
+            "ignoreProps": true
+          }
+        ]
+      }
     }
   ],
   "env": {

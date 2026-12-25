@@ -5,9 +5,13 @@ import { localizePath } from "@/i18n/paths";
 
 import type { UseCase } from "./use-cases";
 
+import { useCaseContent } from "./content";
+
 /** The question is the link, and it covers the full row. */
 export function UseCaseRow({ useCase, locale }: { useCase: UseCase; locale: Locale }) {
-  const { id, industry, question, summary, photo, thumbnailY } = useCase;
+  const { id, photo, thumbnailY } = useCase;
+  const { names, list } = useCaseContent[locale];
+  const { industry, question, summary } = names[id];
 
   return (
     <article className="use-case-row">
@@ -29,7 +33,7 @@ export function UseCaseRow({ useCase, locale }: { useCase: UseCase; locale: Loca
         <p className="text-pretty text-muted-foreground">{summary}</p>
       </div>
       <p aria-hidden className="use-case-read">
-        Read
+        {list.read}
       </p>
     </article>
   );

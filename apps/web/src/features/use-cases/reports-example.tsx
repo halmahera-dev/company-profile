@@ -2,72 +2,73 @@
 
 import { useState } from "react";
 
-import { ExampleNote, ExampleRow, ExampleScreen } from "./example-screen";
+import type { UseCaseContent } from "./content";
+
+import { ExampleNote, ExampleRow, ExampleScreen, type SharedText } from "./example-screen";
 
 type ReportStep = "new" | "grouped" | "confirmed";
 
-const reportAnnouncements: Record<ReportStep, string> = {
-  new: "",
-  grouped: "The reports are grouped. Suggested office: Public Works.",
-  confirmed: "Confirmed. Public Works has the report.",
-};
-
-export function ReportsExample() {
+export function ReportsExample({
+  text,
+  shared,
+}: {
+  text: UseCaseContent["examples"]["government"];
+  shared: SharedText;
+}) {
   const [step, setStep] = useState<ReportStep>("new");
-  const announcement = reportAnnouncements[step];
 
   if (step === "new") {
     return (
       <ExampleScreen
-        title="Reports this week"
-        status="100 new"
-        announcement={announcement}
-        action={{ label: "Group the reports", onPress: () => setStep("grouped") }}
+        label={shared.label}
+        title={text.title}
+        status={text.status}
+        announcement=""
+        action={{ label: text.group, onPress: () => setStep("grouped") }}
       >
-        <ExampleRow label="“There is a big hole near the school.”">Monday</ExampleRow>
-        <ExampleRow label="“My motorbike fell on the broken road.”">Monday</ExampleRow>
-        <ExampleRow label="“The road by the school is broken again.”">Tuesday</ExampleRow>
-        <ExampleNote>There are 97 more.</ExampleNote>
+        {text.reports.map(function renderReport(report) {
+          return (
+            <ExampleRow key={report.text} label={report.text}>
+              {report.day}
+            </ExampleRow>
+          );
+        })}
+        <ExampleNote>{text.more}</ExampleNote>
       </ExampleScreen>
     );
   }
 
   return (
     <ExampleScreen
-      title="Broken road near the school"
-      status="100 reports"
-      announcement={announcement}
+      label={shared.label}
+      title={text.groupedTitle}
+      status={text.groupedStatus}
+      announcement={step === "grouped" ? text.groupedAnnouncement : text.confirmedAnnouncement}
       action={
         step === "grouped"
-          ? { label: "Confirm", onPress: () => setStep("confirmed") }
-          : { label: "Start again", onPress: () => setStep("new"), isQuiet: true }
+          ? { label: text.confirm, onPress: () => setStep("confirmed") }
+          : { label: shared.startAgain, onPress: () => setStep("new"), isQuiet: true }
       }
       secondAction={
-        step === "grouped"
-          ? { label: "Show the reports", onPress: () => setStep("new") }
-          : undefined
+        step === "grouped" ? { label: text.showReports, onPress: () => setStep("new") } : undefined
       }
     >
       {step === "grouped" ? (
         <>
-          <ExampleRow label="Suggested office" tone="good" isSelected className="swap-in">
-            Public Works
+          <ExampleRow label={text.suggestedOffice} tone="good" isSelected className="swap-in">
+            {text.office}
           </ExampleRow>
-          <ExampleNote className="swap-in">
-            All 100 reports are about the same road, and Public Works repairs it.
-          </ExampleNote>
+          <ExampleNote className="swap-in">{text.groupedNote}</ExampleNote>
         </>
       ) : (
         <>
-          <ExampleRow label="Your officer" tone="good" className="swap-in">
-            Confirmed
+          <ExampleRow label={text.officer} tone="good" className="swap-in">
+            {text.confirmed}
           </ExampleRow>
-          <ExampleRow label="Public Works" tone="good" isSelected className="swap-in">
-            Has the report
+          <ExampleRow label={text.office} tone="good" isSelected className="swap-in">
+            {text.hasReport}
           </ExampleRow>
-          <ExampleNote className="swap-in">
-            Everyone who reported it can follow the repair.
-          </ExampleNote>
+          <ExampleNote className="swap-in">{text.confirmedNote}</ExampleNote>
         </>
       )}
     </ExampleScreen>

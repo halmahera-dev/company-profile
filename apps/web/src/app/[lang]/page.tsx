@@ -22,10 +22,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     description: siteContent[locale].description,
     areaServed: "Indonesia",
     award: Object.values(awards).map(function toAwardName(award) {
-      return `${award.place}, ${award.event}`;
+      return `${award.place[locale]}, ${award.event}`;
     }),
     member: members.map(function toPerson(member) {
-      return { "@type": "Person", name: member.name, jobTitle: member.title };
+      return { "@type": "Person", name: member.name, jobTitle: member.title[locale] };
     }),
   };
 

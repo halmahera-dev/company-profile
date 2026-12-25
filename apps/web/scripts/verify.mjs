@@ -123,7 +123,9 @@ async function checkHtml(browser, url, route) {
 
   await checkFile(url, new URL(head.shareImage ?? "/no-share-image", url).pathname);
 
-  await checkText(route, await page.evaluate(readPageText));
+  const text = await page.evaluate(readPageText);
+  await checkText(route, text);
+  if (localeOf(route) === "id") await checkTranslation(route, text);
   if (!options.url) await checkScripts(url, route, await response.text());
   await context.close();
 }
@@ -143,6 +145,34 @@ async function checkText(route, text) {
     route,
     `the text changed near "${newLine ?? "a removed line"}". Use --update to accept it`,
   );
+}
+
+/** These words are the same in both languages. */
+const sharedWords = new Set([
+  "Halmahera",
+  "Software",
+  "GitHub",
+  "Menu",
+  "support@halmahera.site",
+  "SATUSEHAT",
+  "Toko Melati",
+  "Data",
+  "Distributor",
+  "96%",
+  "“",
+  "”",
+]);
+
+/** An Indonesian page with an English line has text that nobody translated. */
+async function checkTranslation(route, text) {
+  const file = path.join(textFolder, "en", `${fileNameOf(route)}.txt`);
+  const englishLines = new Set((await readFile(file, "utf8")).split("\n"));
+  for (const line of new Set(text.split("\n"))) {
+    const words = line.replace(/^(title|description|aria-label|alt): /, "");
+    const isSource = /^\[\d\] /.test(line);
+    const isShared = isSource || sharedWords.has(words) || !/[a-z]{3}/i.test(words);
+    if (englishLines.has(line) && !isShared) report(route, `"${line}" is in English`);
+  }
 }
 
 async function checkScripts(url, route, html) {

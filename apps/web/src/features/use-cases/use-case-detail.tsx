@@ -6,10 +6,12 @@ import Link from "next/link";
 import { type Locale } from "@/i18n/locales";
 import { localizePath } from "@/i18n/paths";
 
+import { storyContent, useCaseContent } from "./content";
 import { LetterPhoto } from "./letter-photo";
 import { QuestionEnding } from "./question-ending";
-import { stories } from "./stories";
-import { SystemTitle, systems } from "./system-diagrams";
+import { sources } from "./sources";
+import { SystemDiagram, SystemTitle } from "./system-diagrams";
+import { UseCaseExample } from "./use-case-example";
 import { UseCaseRow } from "./use-case-row";
 import { type UseCase, useCases } from "./use-cases";
 import "./use-cases.css";
@@ -24,7 +26,7 @@ function BackButton({ locale }: { locale: Locale }) {
         render={<Link href={localizePath("/use-cases", locale)} />}
       >
         <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden className="back-chevron" />
-        Back to use case
+        {useCaseContent[locale].story.back}
       </Button>
     </div>
   );
@@ -43,8 +45,9 @@ function nextUseCase({ id }: UseCase) {
 }
 
 export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: Locale }) {
-  const { beforeExample, Example, afterExample, toStart, sources } = stories[useCase.id];
-  const { title, Diagram } = systems[useCase.id];
+  const { names, story, diagrams, examples } = useCaseContent[locale];
+  const { industry, question } = names[useCase.id];
+  const { beforeExample, afterExample, toStart } = storyContent[locale][useCase.id];
 
   return (
     <>
@@ -53,9 +56,9 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
           <BackButton locale={locale} />
           <p className="mt-6 flex items-center gap-2 text-muted-foreground lg:mt-9">
             <HugeiconsIcon icon={useCase.icon} aria-hidden className="size-4.5" />
-            {useCase.industry}
+            {industry}
           </p>
-          <h1 className="site-display hanging-quote mt-5">“{useCase.question}”</h1>
+          <h1 className="site-display hanging-quote mt-5">“{question}”</h1>
         </header>
         <div className="site-column">
           <div className="story-photo dark" data-industry={useCase.id}>
@@ -66,15 +69,15 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
           <Paragraphs texts={beforeExample} />
         </div>
         <div className="story-column">
-          <Example />
+          <UseCaseExample id={useCase.id} texts={examples} locale={locale} />
         </div>
         <div className="story-column story-text pt-12">
           <Paragraphs texts={afterExample} />
         </div>
         <div className="site-column py-14">
           <div className="system">
-            <SystemTitle>{title}</SystemTitle>
-            <Diagram />
+            <SystemTitle inControl={diagrams.inControl}>{diagrams[useCase.id].title}</SystemTitle>
+            <SystemDiagram id={useCase.id} texts={diagrams} />
           </div>
         </div>
         <div className="story-column story-text">
@@ -85,13 +88,13 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
           className="story-column pt-14 text-sm/5.5 text-muted-foreground"
         >
           <h2 id="sources" className="border-t border-rule pt-6 font-semibold text-foreground">
-            Sources
+            {story.sources}
           </h2>
-          {sources.map(function renderSource({ text, link }, index) {
+          {sources[useCase.id].map(function renderSource({ text, link }, index) {
             return (
               <p key={link} className="mt-2.5 text-pretty">
                 <a href={link} className="transition-colors hover:text-foreground">
-                  [{index + 1}] {text}
+                  [{index + 1}] {text[locale]}
                 </a>
               </p>
             );
@@ -99,7 +102,7 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
         </section>
       </article>
       <aside className="site-column pt-20 lg:pt-28">
-        <p className="mb-5 text-muted-foreground">Read next</p>
+        <p className="mb-5 text-muted-foreground">{story.readNext}</p>
         <UseCaseRow useCase={nextUseCase(useCase)} locale={locale} />
       </aside>
       <QuestionEnding locale={locale} />

@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 
-import { ExampleNote, ExampleRow, ExampleScreen } from "./example-screen";
+import type { Locale } from "@/i18n/locales";
+
+import { fill } from "@/i18n/fill";
+import { formatNumber } from "@/i18n/numbers";
+
+import type { UseCaseContent } from "./content";
+
+import { ExampleNote, ExampleRow, ExampleScreen, type SharedText } from "./example-screen";
 
 /** Made-up places, as shares of the map from its top left corner. */
 const farms = [
@@ -34,24 +41,33 @@ const farms = [
 
 const mapArea = { north: 4.7, west: 96.76, degrees: 0.16 };
 
-export function FarmsExample() {
+export function FarmsExample({
+  text,
+  shared,
+  locale,
+}: {
+  text: UseCaseContent["examples"]["exporters"];
+  shared: SharedText;
+  locale: Locale;
+}) {
   const [selected, setSelected] = useState(6);
   const [isSent, setIsSent] = useState(false);
   const [across, down] = farms[selected];
-  const north = (mapArea.north - down * mapArea.degrees).toFixed(2);
-  const east = (mapArea.west + across * mapArea.degrees).toFixed(2);
+  const north = formatNumber(mapArea.north - down * mapArea.degrees, locale, 2);
+  const east = formatNumber(mapArea.west + across * mapArea.degrees, locale, 2);
 
-  const farm = `Farm ${String(selected + 1).padStart(2, "0")}`;
-  const place = `${north}° N, ${east}° E`;
+  const farm = fill(text.farm, { number: String(selected + 1).padStart(2, "0") });
+  const place = fill(text.place, { north, east });
 
   return (
     <ExampleScreen
-      title="Coffee batch 0412"
-      status={isSent ? "Sent to your buyer" : `${farms.length} farms`}
+      label={shared.label}
+      title={text.title}
+      status={isSent ? text.sent : fill(text.status, { count: farms.length })}
       statusTone={isSent ? "good" : "plain"}
-      announcement={isSent ? "Sent to your buyer." : `${farm}, ${place}`}
+      announcement={isSent ? text.sentAnnouncement : `${farm}, ${place}`}
       action={{
-        label: isSent ? "Start again" : "Send the farm locations",
+        label: isSent ? shared.startAgain : text.send,
         onPress: () => setIsSent(!isSent),
         isQuiet: isSent,
       }}
@@ -62,7 +78,7 @@ export function FarmsExample() {
             <button
               key={index}
               type="button"
-              aria-label={`Farm ${index + 1}`}
+              aria-label={fill(text.farm, { number: index + 1 })}
               aria-pressed={index === selected}
               className="farm-dot"
               style={{ "--across": farmAcross, "--down": farmDown } as React.CSSProperties}
@@ -74,9 +90,7 @@ export function FarmsExample() {
       <ExampleRow label={farm} isSelected>
         {place}
       </ExampleRow>
-      {isSent && (
-        <ExampleNote className="swap-in">Your buyer can open all 24 locations.</ExampleNote>
-      )}
+      {isSent && <ExampleNote className="swap-in">{text.sentNote}</ExampleNote>}
     </ExampleScreen>
   );
 }

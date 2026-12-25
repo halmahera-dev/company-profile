@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 
+import { homeContent } from "@/features/home/content";
 import { Mark } from "@/features/mark/mark";
+import { siteContent } from "@/features/site/content";
+import { type Locale, locales } from "@/i18n/locales";
 
-/** Source of public/share/en.png. Open at 1200x630 and screenshot the frame. */
+/** Source of the pictures in public/share. scripts/build-pictures.mjs saves them. */
 export const metadata: Metadata = {
   title: "OG source",
   robots: { index: false, follow: false },
@@ -27,9 +30,16 @@ const glyphs = [
   { c: "#", x: 690, y: 400, o: 0.3 },
 ];
 
-export default function OgSource() {
+export default function ShareCardsPage() {
+  return locales.map((locale) => <ShareCard key={locale} locale={locale} />);
+}
+
+function ShareCard({ locale }: { locale: Locale }) {
   return (
-    <div className="dark relative h-[630px] w-[1200px] overflow-hidden bg-background text-foreground">
+    <div
+      data-share={locale}
+      className="dark relative h-[630px] w-[1200px] overflow-hidden bg-background text-foreground"
+    >
       <style>{"nextjs-portal{display:none}"}</style>
       <div aria-hidden className="absolute inset-0 star-field text-muted-foreground opacity-60" />
       <svg aria-hidden viewBox="0 0 1200 630" className="absolute inset-0">
@@ -98,14 +108,11 @@ export default function OgSource() {
       </div>
 
       <div className="absolute top-1/2 left-16 grid -translate-y-[44%] gap-6">
-        <h1 className="text-[88px] leading-[0.98] font-medium tracking-[-0.022em]">
-          Less orbit.
-          <br />
-          More landing.
+        <h1 className="max-w-[600px] text-[68px] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
+          {homeContent[locale].opening.headline}
         </h1>
         <p className="max-w-[480px] text-[28px] leading-[1.3] tracking-[-0.011em] text-muted-foreground">
-          A small AI team in Indonesia. A working prototype in{" "}
-          <span className="text-foreground">two weeks</span>.
+          {siteContent[locale].shareImage.line}
         </p>
       </div>
 

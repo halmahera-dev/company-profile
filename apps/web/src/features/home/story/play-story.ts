@@ -1,3 +1,7 @@
+import type { Locale } from "@/i18n/locales";
+
+import { formatNumber } from "@/i18n/numbers";
+
 import {
   type Cloud,
   type Color,
@@ -32,7 +36,12 @@ import {
   starBlockPx,
   starHeight,
 } from "./slope";
-import { createEnginePoser, type EngineData } from "./software-engine";
+import {
+  createEnginePoser,
+  type EngineData,
+  type EngineText,
+  writeEngineText,
+} from "./software-engine";
 import { positionAt, restEdge } from "./timeline";
 
 interface Layer {
@@ -79,10 +88,6 @@ function loadImage(source: string) {
   return image.decode().then(() => image);
 }
 
-function formatNumber(value: number) {
-  return Math.round(value).toLocaleString("en-US");
-}
-
 /** How solid the real thing of a stop is. It appears just before its stop and is gone just after. */
 function solidity(stop: number, current: number) {
   const distance = current - stop;
@@ -104,7 +109,10 @@ function pictureSpace(widthPx: number) {
 }
 
 /** Plays the scroll story inside a track. Returns a function that stops it. */
-export function playStory(track: HTMLElement, isLight: boolean) {
+export function playStory(
+  track: HTMLElement,
+  { isLight, locale, engineText }: { isLight: boolean; locale: Locale; engineText: EngineText },
+) {
   choosePalette(isLight);
   restartRandom();
 
@@ -307,9 +315,9 @@ export function playStory(track: HTMLElement, isLight: boolean) {
 
     const spots = groupSpots(isWide);
     const metrics = [
-      { spot: spots[0], text: formatNumber(mix(6100, 9200, climb)) },
-      { spot: spots[1], text: formatNumber(mix(420, 1150, climb)) },
-      { spot: climberSpot(climb, isWide), text: `${formatNumber(mix(81, 96, climb))}%` },
+      { spot: spots[0], text: formatNumber(mix(6100, 9200, climb), locale) },
+      { spot: spots[1], text: formatNumber(mix(420, 1150, climb), locale) },
+      { spot: climberSpot(climb, isWide), text: `${formatNumber(mix(81, 96, climb), locale)}%` },
     ];
     tags.forEach(function placeTag(tag, index) {
       const { spot, text } = metrics[index];
@@ -326,7 +334,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const starY = (starHeight(isWide) * heightPx).toFixed(1);
     starTag.style.opacity = String(alpha * smooth((drift + 0.24) / 0.12));
     starTag.style.transform = `translate(${starX}px,${starY}px) translate(-100%,-50%)`;
-    starTag.querySelector("b")!.textContent = formatNumber(mix(320, 1284, climb));
+    starTag.querySelector("b")!.textContent = formatNumber(mix(320, 1284, climb), locale);
   }
 
   /** Light adds up in the dark. On a light page it would turn white. */
@@ -634,6 +642,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     if (cleanup.signal.aborted) return;
     layerElements.engine.innerHTML = markup;
     const svg = layerElements.engine.querySelector("svg")!;
+    writeEngineText(svg, engineText);
     const pose = createEnginePoser(svg, data);
     const aspect = data.vh / data.vw;
     machine = { pose, aspect };

@@ -4,7 +4,8 @@ export const en = {
     "Halmahera is a software studio in Indonesia. We craft every detail for the people who use it, make it fast, and point it at the one number your business lives by.",
   shareImage: {
     source: "/share/en.png",
-    alt: "Halmahera. Less orbit. More landing. A planet inside orbit rings on a dark background.",
+    line: "A software studio in Indonesia.",
+    alt: "Halmahera. We make software that feels good to use. A planet inside orbit rings on a dark background.",
   },
   menu: "Menu",
   mainMenu: "Main",

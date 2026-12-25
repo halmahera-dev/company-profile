@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { SiteShell } from "@/features/site/site-shell";
+import { useCaseContent } from "@/features/use-cases/content";
 import { UseCaseDetail } from "@/features/use-cases/use-case-detail";
 import { useCases } from "@/features/use-cases/use-cases";
 import { toLocale } from "@/i18n/locales";
@@ -20,9 +21,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { id, question, summary } = await findUseCase(params);
+  const locale = toLocale((await params).lang);
+  const { id } = await findUseCase(params);
+  const { question, summary } = useCaseContent[locale].names[id];
+
   return pageMetadata({
-    locale: toLocale((await params).lang),
+    locale,
     path: `/use-cases/${id}`,
     title: question,
     description: summary,

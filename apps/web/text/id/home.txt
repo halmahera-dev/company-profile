@@ -10,60 +10,60 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-aria-label: Opening, then the four things we focus on
-We make software that feels good to use.
-We craft every detail for the people who use it, make it fast, and point it at the one number your business lives by.
+aria-label: Pembuka, lalu empat hal yang menjadi fokus kami
+Kami membuat software yang nyaman dipakai.
+Kami menggarap setiap detail untuk orang yang memakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang menentukan bisnis Anda.
 Jadwalkan diskusi
-See use cases
-alt: A shipment from Jakarta to Rotterdam, shown as one line of stops
-alt: The truck reached the port, with a note that the container is a day early
-9,200people visit
-1,150place a first order
-96%get it on time
-North star metric1,284repeat orders a week
-We focus on four things.
-Design
-We care about every detail, because people can feel it.
+Lihat contoh kasus
+alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perhentian
+alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal
+9.200orang berkunjung
+1.150memesan pertama kali
+96%menerima tepat waktu
+Angka terpenting1.284pesanan ulang per minggu
+Kami fokus pada empat hal.
+Desain
+Kami memperhatikan setiap detail, karena orang bisa merasakannya.
 Software
-We build with top‑notch craft and optimize everything.
-Business
-We point every screen at your north star metric.
-These numbers are an example.
-Intelligence
-We deliver frontier intelligence at a fraction of the cost.
-aria-label: Four things
-aria-label: Design
+Kami membangunnya dengan teliti dan membuat semuanya berjalan cepat.
+Bisnis
+Kami mengarahkan setiap layar ke angka yang paling penting bagi Anda.
+Angka-angka ini hanya contoh.
+Kecerdasan
+Kami menyediakan AI terdepan dengan biaya yang jauh lebih kecil.
+aria-label: Empat hal
+aria-label: Desain
 aria-label: Software
-aria-label: Business
-aria-label: Intelligence
-See what we can build for you.
-Read use cases
-aria-label: Industries
-Government
-Hospitals
-Freight
-Distributors
-Exporters
-Government system
-Your team is in control
-“There is a big hole near the school.”
-“My motorbike fell on the broken road.”
-“The road by the school is broken again.”
-97 more reports98 more reports
-One problem
-AI groups the 100 reports and suggests who should handle them
-Your officer
-Confirms before anything is sent
-Public Works
-Gets one report and repairs the road
-Everyone who reported it can follow the repair
-Tell us who you’re building for.
-The people you meet are the people who build it. There are five of us, one for each part of the job.
+aria-label: Bisnis
+aria-label: Kecerdasan
+Lihat apa yang bisa kami buat untuk Anda.
+Baca contoh kasus
+aria-label: Industri
+Pemerintah
+Rumah sakit
+Logistik
+Distributor
+Eksportir
+Sistem pemerintah
+Tim Anda yang memutuskan
+“Ada lubang besar dekat sekolah.”
+“Motor saya jatuh di jalan rusak itu.”
+“Jalan di samping sekolah rusak lagi.”
+97 laporan lagi98 laporan lagi
+Satu masalah
+AI mengelompokkan 100 laporan dan menyarankan siapa yang mengerjakannya
+Petugas Anda
+Memeriksa sebelum laporan dikirim
+Dinas PU
+Menerima satu laporan dan memperbaiki jalan
+Semua pelapor bisa memantau perbaikannya
+Ceritakan untuk siapa Anda membuatnya.
+Orang yang Anda temui adalah orang yang mengerjakannya. Kami berlima, satu orang untuk setiap bagian pekerjaan.
 Jadwalkan diskusi
-Product and business
-Design engineering
-Research
-AI and software
+Produk dan bisnis
+Desain dan kode
+Riset
+AI dan software
 Data
 aria-label: Kaki halaman
 Desain

@@ -5,8 +5,9 @@ export const id: typeof en = {
   description:
     "Halmahera adalah studio software di Indonesia. Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang menentukan bisnis Anda.",
   shareImage: {
-    source: "/share/en.png",
-    alt: "Halmahera. Planet di dalam cincin orbit, dengan latar gelap.",
+    source: "/share/id.png",
+    line: "Studio software di Indonesia.",
+    alt: "Halmahera. Kami membuat software yang nyaman dipakai. Planet di dalam cincin orbit, dengan latar gelap.",
   },
   menu: "Menu",
   mainMenu: "Utama",

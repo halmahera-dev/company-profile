@@ -3,27 +3,25 @@
 import { Button } from "@halmahera/ui/components/button";
 import { useEffect, useState } from "react";
 
-import { ExampleNote, ExampleRow, ExampleScreen } from "./example-screen";
+import { fill } from "@/i18n/fill";
+
+import type { UseCaseContent } from "./content";
+
+import { ExampleNote, ExampleRow, ExampleScreen, type SharedText } from "./example-screen";
 
 type SignatureStep = "missing" | "waiting" | "signed";
 
-const signatureTexts = {
-  missing: { status: "Needs a signature", tone: "late", announcement: "" },
-  waiting: {
-    status: "Waiting for the doctor",
-    tone: "plain",
-    announcement: "Waiting for the doctor.",
-  },
-  signed: {
-    status: "Signed and sent",
-    tone: "good",
-    announcement: "Record 2043 is signed and sent.",
-  },
-} as const;
+const signatureTones = { missing: "late", waiting: "plain", signed: "good" } as const;
 
-export function ClaimsExample() {
+export function ClaimsExample({
+  text,
+  shared,
+}: {
+  text: UseCaseContent["examples"]["hospitals"];
+  shared: SharedText;
+}) {
   const [step, setStep] = useState<SignatureStep>("missing");
-  const { status, tone, announcement } = signatureTexts[step];
+  const { status, announcement } = text.steps[step];
   const isSigned = step === "signed";
 
   useEffect(
@@ -39,66 +37,75 @@ export function ClaimsExample() {
 
   return (
     <ExampleScreen
-      title="Records for today"
-      status={isSigned ? "19 of 19 sent" : "18 of 19 sent"}
+      label={shared.label}
+      title={text.title}
+      status={fill(text.status, { count: isSigned ? 19 : 18 })}
       statusTone={isSigned ? "good" : "plain"}
       announcement={announcement}
       action={
         isSigned
-          ? { label: "Start again", onPress: () => setStep("missing"), isQuiet: true }
+          ? { label: shared.startAgain, onPress: () => setStep("missing"), isQuiet: true }
           : {
-              label: "Ask the doctor to sign",
+              label: text.askDoctor,
               onPress: () => setStep("waiting"),
               isWaiting: step === "waiting",
             }
       }
     >
-      <ExampleRow label="Record 2042" tone="good">
-        Sent
+      <ExampleRow label={fill(text.record, { number: 2042 })} tone="good">
+        {text.sent}
       </ExampleRow>
-      <ExampleRow label="Record 2043" tone={tone} isSelected>
+      <ExampleRow
+        label={fill(text.record, { number: 2043 })}
+        tone={signatureTones[step]}
+        isSelected
+      >
         <span key={step} className={step === "missing" ? undefined : "swap-in"}>
           {status}
         </span>
       </ExampleRow>
-      <ExampleRow label="Record 2044" tone="good">
-        Sent
+      <ExampleRow label={fill(text.record, { number: 2044 })} tone="good">
+        {text.sent}
       </ExampleRow>
-      <ExampleRow label="16 more records" tone="good">
-        Sent
+      <ExampleRow label={text.moreRecords} tone="good">
+        {text.sent}
       </ExampleRow>
     </ExampleScreen>
   );
 }
 
-export function ContainerExample() {
+export function ContainerExample({
+  text,
+  shared,
+}: {
+  text: UseCaseContent["examples"]["freight"];
+  shared: SharedText;
+}) {
   const [isDelayed, setIsDelayed] = useState(false);
+  const delay = isDelayed ? text.late : text.onTime;
 
   return (
     <ExampleScreen
-      caption="Your customer sees"
-      title="Container to Jakarta"
-      status={isDelayed ? "Arrives Friday" : "Arrives Thursday"}
-      announcement={isDelayed ? "Your customer now sees Friday." : ""}
+      label={shared.label}
+      caption={text.caption}
+      title={text.title}
+      status={delay.status}
+      announcement={delay.announcement}
       action={{
-        label: isDelayed ? "Start again" : "Add a one-day delay",
+        label: isDelayed ? shared.startAgain : text.addDelay,
         onPress: () => setIsDelayed(!isDelayed),
         isQuiet: isDelayed,
       }}
     >
-      <ExampleRow label="Left Singapore" tone="good">
-        Done
+      <ExampleRow label={text.left} tone="good">
+        {text.done}
       </ExampleRow>
-      <ExampleRow label="At sea" isSelected>
-        Now
+      <ExampleRow label={text.atSea} isSelected>
+        {text.now}
       </ExampleRow>
-      <ExampleRow label="Customs check in Jakarta">
-        {isDelayed ? "Friday morning" : "Thursday morning"}
-      </ExampleRow>
+      <ExampleRow label={text.customs}>{delay.customsDay}</ExampleRow>
       <ExampleNote key={String(isDelayed)} className={isDelayed ? "swap-in" : undefined}>
-        {isDelayed
-          ? "The ship is one day late. Your container now arrives on Friday."
-          : "We will update this page if anything changes."}
+        {delay.note}
       </ExampleNote>
     </ExampleScreen>
   );
@@ -106,19 +113,20 @@ export function ContainerExample() {
 
 type VisitStep = "unpaid" | "paid" | "sent";
 
-const visitNotes: Record<VisitStep, string> = {
-  unpaid: "Collect the last invoice before you send more.",
-  paid: "The shop has paid. You can send the order.",
-  sent: "Your office has the order.",
-};
-
 const stock = 48;
 const orderStep = 4;
 const firstOrder = 20;
 
-export function VisitExample() {
+export function VisitExample({
+  text,
+  shared,
+}: {
+  text: UseCaseContent["examples"]["distributors"];
+  shared: SharedText;
+}) {
   const [step, setStep] = useState<VisitStep>("unpaid");
   const [sacks, setSacks] = useState(firstOrder);
+  const { note, action } = text.steps[step];
   const isPaid = step !== "unpaid";
   const isSent = step === "sent";
 
@@ -128,39 +136,42 @@ export function VisitExample() {
   }
 
   const actions = {
-    unpaid: { label: "Record the payment", onPress: () => setStep("paid") },
-    paid: { label: "Send the order", onPress: () => setStep("sent") },
-    sent: { label: "Start again", onPress: startAgain, isQuiet: true },
+    unpaid: { label: action, onPress: () => setStep("paid") },
+    paid: { label: action, onPress: () => setStep("sent") },
+    sent: { label: action, onPress: startAgain, isQuiet: true },
   };
 
   return (
     <ExampleScreen
+      label={shared.label}
       title="Toko Melati"
-      status="Visit 6 of 14"
-      announcement={isPaid ? visitNotes[step] : ""}
+      status={text.visit}
+      announcement={isPaid ? note : ""}
       action={actions[step]}
     >
-      <ExampleRow label="Rice in stock">{isSent ? stock - sacks : stock} sacks</ExampleRow>
-      <ExampleRow label="New order" className="py-1">
+      <ExampleRow label={text.stock}>
+        {fill(text.sacks, { count: isSent ? stock - sacks : stock })}
+      </ExampleRow>
+      <ExampleRow label={text.order} className="py-1">
         {isSent ? (
-          `${sacks} sacks`
+          fill(text.sacks, { count: sacks })
         ) : (
           <div className="flex items-center gap-1 text-foreground">
             <Button
               variant="secondary"
               size="icon-sm"
-              aria-label="Order four fewer"
+              aria-label={text.fewer}
               disabled={sacks <= orderStep}
               focusableWhenDisabled
               onClick={() => setSacks(sacks - orderStep)}
             >
               −
             </Button>
-            <output className="min-w-18 text-center">{sacks} sacks</output>
+            <output className="min-w-18 text-center">{fill(text.sacks, { count: sacks })}</output>
             <Button
               variant="secondary"
               size="icon-sm"
-              aria-label="Order four more"
+              aria-label={text.more}
               disabled={sacks >= stock}
               focusableWhenDisabled
               onClick={() => setSacks(sacks + orderStep)}
@@ -170,11 +181,11 @@ export function VisitExample() {
           </div>
         )}
       </ExampleRow>
-      <ExampleRow label="Last invoice" tone={isPaid ? "good" : "late"} isSelected>
-        {isPaid ? "Paid today" : "14 days late"}
+      <ExampleRow label={text.invoice} tone={isPaid ? "good" : "late"} isSelected>
+        {isPaid ? text.paidToday : text.late}
       </ExampleRow>
       <ExampleNote key={step} className={isPaid ? "swap-in" : undefined}>
-        {visitNotes[step]}
+        {note}
       </ExampleNote>
     </ExampleScreen>
   );

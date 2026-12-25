@@ -4,6 +4,7 @@ import * as k from "../src/components/iso/iso-kit.ts";
 
 /**
  * Draws the software engine of the home scroll story: five modules on four corner posts.
+ * play-story.ts writes the names of the floors, so both languages share one drawing.
  * Run from apps/web: node scripts/build-software-engine.mjs
  */
 const viewWidth = 700,
@@ -453,13 +454,6 @@ function face() {
 }
 
 const mods = [database(), queue(), cache(), logic(), face()];
-const names = [
-  ["Database", "It keeps every order safe."],
-  ["Queue", "It carries slow work in the background."],
-  ["Cache", "It remembers recent answers."],
-  ["Logic", "It decides what happens next."],
-  ["Interface", "It answers your tap at once."],
-];
 const right = k.corners(B, 0).sort((a, b) => at([...b, 0])[0] - at([...a, 0])[0])[0],
   hMid = [4.5, 3, 3, 2.5, 4.7];
 let body = "";
@@ -473,10 +467,10 @@ mods.forEach((m, i) => {
 });
 body +=
   `<g data-e="labels">` +
-  names
-    .map(([a, b], i) => {
+  mods
+    .map((_, i) => {
       const p = at([right[0], right[1], hMid[i]]);
-      return `<g data-l="${i}"><path class="iso-line" data-tone="mid" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}H${(p[0] + 26).toFixed(1)}"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" class="e-dot"/><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 4.5).toFixed(1)}" class="e-name">${a}</text><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 23).toFixed(1)}" class="e-say">${b}</text></g>`;
+      return `<g data-l="${i}"><path class="iso-line" data-tone="mid" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}H${(p[0] + 26).toFixed(1)}"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" class="e-dot"/><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 4.5).toFixed(1)}" class="e-name"></text><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 23).toFixed(1)}" class="e-say"></text></g>`;
     })
     .join("") +
   `</g>`;
@@ -489,7 +483,7 @@ const css =
 .iso{--anatomy-paper:#08090A;--anatomy-face:#1E1F20;--anatomy-top:#26282A;--anatomy-shade-0:#101112;--anatomy-shade-1:#141516;--anatomy-shade-2:#191A1B;--anatomy-shade-3:#1E1F20;--anatomy-lit-top:#67232C;--anatomy-lit-shade:#39232E;--anatomy-hi:#D9DBDD;--anatomy-mid:#8A8F98;--anatomy-lo:#595C62;--anatomy-faint:#2C2F30;--anatomy-lit:#FF2357;--anatomy-halo:#000;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-weight:.8px}
 .e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}.e-pulse{fill:#FF667F}
 .e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}`;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img" aria-label="A software engine that comes apart into five parts: interface, logic, cache, queue and database."><style>${css}</style>${body}</svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img"><style>${css}</style>${body}</svg>`;
 
 /** the few numbers the page needs to move it */
 const up = at([0, 0, 0])[1] - at([0, 0, 1])[1],

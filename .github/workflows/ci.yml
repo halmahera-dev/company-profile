@@ -20,6 +20,7 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run check-types
+      - run: bun run test
       - run: bun run build:cloudflare
       - run: bunx playwright install --with-deps chromium
         working-directory: apps/web

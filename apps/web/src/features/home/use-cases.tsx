@@ -8,10 +8,12 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import type { UseCaseContent } from "@/features/use-cases/content";
+
 import { BlurInHeading } from "@/components/blur-in-heading";
 import { LetterPhoto } from "@/features/use-cases/letter-photo";
-import { SystemTitle, systems } from "@/features/use-cases/system-diagrams";
-import { type Photo, useCases } from "@/features/use-cases/use-cases";
+import { SystemDiagram, SystemTitle } from "@/features/use-cases/system-diagrams";
+import { type Photo, type UseCaseId, useCases } from "@/features/use-cases/use-cases";
 
 import "./use-cases.css";
 
@@ -38,9 +40,13 @@ function slidePill(pill: HTMLElement, moveToNewTab: () => void) {
 }
 
 function IndustryTabs({
+  label,
+  names,
   selected,
   onSelect,
 }: {
+  label: string;
+  names: Record<UseCaseId, string>;
   selected: number;
   onSelect: (index: number, isAnimated: boolean) => void;
 }) {
@@ -65,7 +71,7 @@ function IndustryTabs({
   }
 
   return (
-    <div role="group" aria-label="Industries" className="industry-tabs">
+    <div role="group" aria-label={label} className="industry-tabs">
       <span
         ref={pillRef}
         aria-hidden
@@ -83,7 +89,7 @@ function IndustryTabs({
             onClick={(event) => selectTab(event, index)}
           >
             <HugeiconsIcon icon={useCase.icon} data-icon="inline-start" aria-hidden />
-            {useCase.industry}
+            {names[useCase.id]}
           </Button>
         );
       })}
@@ -92,12 +98,23 @@ function IndustryTabs({
 }
 
 /** The old photo stays below the new one until the new one is fully visible. */
-export function UseCases({ useCasesLink }: { useCasesLink: Route }) {
+export function UseCases({
+  useCasesLink,
+  text,
+  industryNames,
+  diagrams,
+}: {
+  useCasesLink: Route;
+  text: { title: string; readMore: string; industries: string };
+  industryNames: Record<UseCaseId, string>;
+  diagrams: UseCaseContent["diagrams"];
+}) {
   const [view, setView] = useState<{ selected: number; previous?: number; isAnimated: boolean }>({
     selected: 0,
     isAnimated: false,
   });
-  const { title, Diagram } = systems[industries[view.selected].id];
+  const selectedId = industries[view.selected].id;
+  const { title } = diagrams[selectedId];
   const photos = [view.previous, view.selected].filter((index) => index !== undefined);
 
   function showSystem(index: number, isAnimated: boolean) {
@@ -111,14 +128,19 @@ export function UseCases({ useCasesLink }: { useCasesLink: Route }) {
   return (
     <section id="work" className="site-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:py-32">
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-        <BlurInHeading className="site-headline">See what we can build for you.</BlurInHeading>
+        <BlurInHeading className="site-headline">{text.title}</BlurInHeading>
         <div className="-ml-3.5 sm:ml-0">
           <Button variant="link" nativeButton={false} render={<Link href={useCasesLink} />}>
-            Read use cases
+            {text.readMore}
           </Button>
         </div>
       </div>
-      <IndustryTabs selected={view.selected} onSelect={showSystem} />
+      <IndustryTabs
+        label={text.industries}
+        names={industryNames}
+        selected={view.selected}
+        onSelect={showSystem}
+      />
       <div className="system dark" data-animated={view.isAnimated || undefined}>
         {photos.map(function renderPhoto(index) {
           const useCase = industries[index];
@@ -135,8 +157,10 @@ export function UseCases({ useCasesLink }: { useCasesLink: Route }) {
           );
         })}
         <div className="system-shade" />
-        <SystemTitle key={title}>{title}</SystemTitle>
-        <Diagram />
+        <SystemTitle key={title} inControl={diagrams.inControl}>
+          {title}
+        </SystemTitle>
+        <SystemDiagram id={selectedId} texts={diagrams} />
       </div>
     </section>
   );

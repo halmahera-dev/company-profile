@@ -24,6 +24,22 @@ function easeOut(share: number) {
   return 1 - (1 - clamp(share, 0, 1)) ** 3;
 }
 
+export interface EngineText {
+  label: string;
+  /** From the bottom to the top. */
+  floors: { name: string; detail: string }[];
+}
+
+export function writeEngineText(svg: SVGSVGElement, { label, floors }: EngineText) {
+  svg.setAttribute("aria-label", label);
+  const names = svg.querySelectorAll(".e-name");
+  const details = svg.querySelectorAll(".e-say");
+  floors.forEach(function writeFloor(floor, index) {
+    names[index].textContent = floor.name;
+    details[index].textContent = floor.detail;
+  });
+}
+
 /** Returns a function that poses the drawing. opened runs from 0 (one block) to 1 (five floors). */
 export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
   function part(name: string) {

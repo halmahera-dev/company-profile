@@ -1,5 +1,5 @@
-title: Why did our claim come back? · Halmahera
-description: Stop sending claims with missing records.
+title: Kenapa klaim kita dikembalikan? · Halmahera
+description: Berhenti mengirim klaim dengan rekam medis yang belum lengkap.
 Halmahera
 aria-label: Utama
 Layanan
@@ -10,50 +10,50 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-Back to use case
-Hospitals
-“Why did our claim come back?”
-Most hospitals in Indonesia treat patients who are covered by BPJS Kesehatan, the national health insurance. The hospital gives the care first and then sends a claim to be paid. BPJS checks each claim, and it sends a claim back when something in it is missing or wrong. The hospital must correct the claim and send it again, so the money arrives later.
-Although the care was given, the claim can still come back because of the record. A study of a public hospital in Klaten looked at 361 claims from late 2024, and 75 of them were put on hold. In 46 of those 75, the reason was an incomplete medical summary [1]. A missing test result or a wrong code can also stop a claim. The main difficulty is that the hospital often learns about the gap after the patient has gone home, when the doctor is already busy with other patients.
-To show this difficulty more clearly, here is an example we made. A hospital has 19 records to send today, and 18 of them are complete. Record 2043 has no signature from the doctor. If nobody sees this today, the claim can come back later, and someone must find the record and the doctor again. If someone sees it now, it takes one signature.
-aria-label: Example: Records for today
-Records for today
-18 of 19 sent
-Record 2042
-Sent
-Record 2043
-Needs a signature
-Record 2044
-Sent
-16 more records
-Sent
-Ask the doctor to sign
-To stop this from happening, a record must be checked before it leaves the hospital. The study in Klaten suggests the same thing, and it says that the check should happen before the patient goes home [1]. The government is also changing how claims are sent. By May 2026, about 2,400 hospitals had sent electronic records to SATUSEHAT, the national health data platform. Since August 2026, hospitals have been testing claims that use these records and not scanned documents, and the government plans to require this in 2027 if hospitals are ready [2]. However, an electronic record can still be incomplete, so the hospital must still find what is missing.
-Because the gap must be found early, we would build a check between your hospital system and SATUSEHAT. You keep the system that you already use. The check looks at each record, shows your team what is missing, and tells them who needs to fix it. The doctor reads the record and signs it, and then the system checks it again. SATUSEHAT gets only complete records, and your team knows about a problem on the same day.
-Hospital system
-Your team is in control
-Your hospital system
-Holds 19 patient records for today
-Check
-Is anything missing in the record?
-No signature
-Signed, so we check again
-The doctor
-Sees what is missing and signs the record
-Complete
+Kembali ke contoh kasus
+Rumah sakit
+“Kenapa klaim kita dikembalikan?”
+Sebagian besar rumah sakit di Indonesia merawat pasien yang dijamin BPJS Kesehatan. Rumah sakit merawat pasien lebih dulu, lalu mengirim klaim untuk dibayar. BPJS memeriksa setiap klaim dan mengembalikannya jika ada yang kurang atau salah. Rumah sakit harus memperbaiki klaim itu dan mengirimnya lagi, sehingga uangnya datang lebih lambat.
+Meskipun pasien sudah dirawat, klaim tetap bisa dikembalikan karena rekam medisnya. Sebuah studi di rumah sakit umum di Klaten memeriksa 361 klaim dari akhir 2024, dan 75 di antaranya tertunda. Pada 46 dari 75 klaim itu, penyebabnya adalah resume medis yang tidak lengkap [1]. Hasil pemeriksaan yang hilang atau kode yang salah juga bisa menahan klaim. Kesulitan utamanya, rumah sakit sering baru tahu setelah pasien pulang, saat dokter sudah sibuk dengan pasien lain.
+Supaya lebih jelas, berikut contoh yang kami buat. Sebuah rumah sakit punya 19 rekam medis yang harus dikirim hari ini, dan 18 di antaranya lengkap. Rekam medis 2043 belum ditandatangani dokter. Jika tidak ada yang melihatnya hari ini, klaimnya bisa dikembalikan nanti. Lalu seseorang harus mencari rekam medis dan dokternya lagi. Jika ada yang melihatnya sekarang, cukup satu tanda tangan.
+aria-label: Contoh: Rekam medis hari ini
+Rekam medis hari ini
+18 dari 19 terkirim
+Rekam medis 2042
+Terkirim
+Rekam medis 2043
+Belum ditandatangani
+Rekam medis 2044
+Terkirim
+16 rekam medis lagi
+Terkirim
+Minta tanda tangan dokter
+Agar ini tidak terjadi, rekam medis harus diperiksa sebelum keluar dari rumah sakit. Studi di Klaten menyarankan hal yang sama, yaitu memeriksanya sebelum pasien pulang [1]. Pemerintah juga sedang mengubah cara klaim dikirim. Sampai Mei 2026, sekitar 2.400 rumah sakit sudah mengirim rekam medis elektronik ke SATUSEHAT, platform data kesehatan nasional. Sejak Agustus 2026, rumah sakit menguji klaim yang memakai rekam medis elektronik ini, bukan dokumen hasil pindai. Pemerintah berencana mewajibkannya pada 2027 jika rumah sakit sudah siap [2]. Namun, rekam medis elektronik pun bisa tidak lengkap, jadi rumah sakit tetap harus menemukan apa yang kurang.
+Karena kekurangannya harus ditemukan lebih awal, kami akan membuat pemeriksaan di antara sistem rumah sakit Anda dan SATUSEHAT. Sistem yang sudah Anda pakai tetap dipakai. Pemeriksaan ini membaca setiap rekam medis, menunjukkan apa yang kurang, dan memberi tahu siapa yang perlu melengkapinya. Dokter membaca rekam medis dan menandatanganinya, lalu sistem memeriksanya lagi. SATUSEHAT hanya menerima rekam medis yang lengkap, dan tim Anda tahu ada masalah pada hari yang sama.
+Sistem rumah sakit
+Tim Anda yang memutuskan
+Sistem rumah sakit Anda
+Menyimpan 19 rekam medis untuk hari ini
+Pemeriksaan
+Adakah yang kurang di rekam medis ini?
+Belum ditandatangani
+Selesai, lalu diperiksa lagi
+Dokter
+Melihat apa yang kurang dan menandatangani rekam medis
+Lengkap
 SATUSEHAT
-Gets only complete records
-To start, we need a test login for your hospital system and a few returned claims with the patients’ names removed.
-Sources
-[1] A. Jayanti, D. Y. Waskito and S. Sugiarsi, “Analisis Kelengkapan Rekam Medis Dengan Kelayakan Klaim BPJS Pasien Rawat Inap”, J-REMI, vol. 6, no. 4, September 2025.
-[2] Liputan6, “Mulai Agustus 2026, Rumah Sakit Didorong Terapkan Klaim Elektronik JKN untuk Cegah Fraud”, 31 July 2026.
-Read next
-Freight
-“Where is my container?”
-Let your customers track their container without calling you.
-Read
-Tell us your question.
-We’ll show you what we would build first.
+Hanya menerima rekam medis yang lengkap
+Untuk mulai, kami membutuhkan akun uji coba di sistem rumah sakit Anda dan beberapa klaim yang dikembalikan, dengan nama pasien yang sudah dihapus.
+Sumber
+[1] A. Jayanti, D. Y. Waskito dan S. Sugiarsi, “Analisis Kelengkapan Rekam Medis Dengan Kelayakan Klaim BPJS Pasien Rawat Inap”, J-REMI, vol. 6, no. 4, September 2025.
+[2] Liputan6, “Mulai Agustus 2026, Rumah Sakit Didorong Terapkan Klaim Elektronik JKN untuk Cegah Fraud”, 31 Juli 2026.
+Baca berikutnya
+Logistik
+“Kontainer saya sampai mana?”
+Pelanggan bisa melacak kontainernya tanpa menelepon Anda.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Kaki halaman
 Desain

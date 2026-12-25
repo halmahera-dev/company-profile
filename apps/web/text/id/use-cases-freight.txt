@@ -1,5 +1,5 @@
-title: Where is my container? · Halmahera
-description: Let your customers track their container without calling you.
+title: Kontainer saya sampai mana? · Halmahera
+description: Pelanggan bisa melacak kontainernya tanpa menelepon Anda.
 Halmahera
 aria-label: Utama
 Layanan
@@ -10,52 +10,52 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-Back to use case
-Freight
-“Where is my container?”
-A company that sends goods by sea gives its container to a freight company and then waits. It plans its trucks, its warehouse and its own customers around the day when the ship arrives. For this reason, the arrival day is often more important to the customer than the place where the ship is now.
-Although every ship has a schedule, many ships do not keep it. In September 2026, only 50.6% of container ships around the world arrived on time, and the late ones were 6.65 days late on average [1]. The news about a delay also moves slowly. In a 2026 survey by Descartes, a logistics software company, 37% of logistics companies said that they phone the carrier to ask about a shipment, and 41% use spreadsheets and emails [2]. The main difficulty is that the new date reaches your team first, and each customer must call to hear it.
-To show this difficulty more clearly, here is an example we made. A container leaves Singapore and should arrive in Jakarta on Thursday. The ship is one day late, so the customs check and the arrival both move to Friday. Your team knows this, but the customer has already booked a truck for Thursday. One late ship can carry containers for many customers, and each of them asks the same question.
-aria-label: Example: Container to Jakarta
-Your customer sees
-Container to Jakarta
-Arrives Thursday
-Left Singapore
-Done
-At sea
-Now
-Customs check in Jakarta
-Thursday morning
-We will update this page if anything changes.
-Add a one-day delay
-To answer this question before the customer asks it, the new date must be easy to share. Indonesia already works on part of this. The National Logistics Ecosystem, a project that Indonesian Customs started, includes a national system to track goods from the arrival of a ship to its departure. In October 2024, Customs wrote that the platform was still being tested, and that some companies could not connect their systems to it [3]. A national system like this can show where the goods are. However, your customer also needs to know what a delay changes for their own container, and that message still comes from you.
-Because that message comes from you, we would build one page for each shipment. Your team adds a delay once, and every later stop on the route changes with it. Your customer opens the page and sees the new arrival day and what happens next, in plain words. Your team decides what the customer sees. The customer can then move the truck to Friday without calling you.
-Freight system
-Your team is in control
-Left Singapore
-Done
-At sea
-Now
-Your team
-Adds a delay once, and every later stop changes
-Customs check
-Thursday Friday
-Reaches Jakarta
-Thursday Friday
-Your customer sees
-“The ship is one day late. Your container now arrives on Friday.”
-To start, we need one route and the messages your customers send you about it.
-Sources
-[1] Sea-Intelligence, “Global Schedule Reliability Records a Marginal Gain in September”, 28 October 2026.
-[2] M. Lloyd, “A Decade of Data Shows Why the Transportation Visibility Bar Keeps Rising”, Logistics Viewpoints, 1 December 2026.
-[3] Indonesian Customs Administration, “National Logistics Ecosystem: Indonesia’s holistic approach to trade facilitation”, WCO News, no. 105, 31 October 2024.
-Read next
-Distributors
-“Does this shop still owe us?”
-Know who still owes you before you send more stock.
-Read
-Tell us your question.
-We’ll show you what we would build first.
+Kembali ke contoh kasus
+Logistik
+“Kontainer saya sampai mana?”
+Perusahaan yang mengirim barang lewat laut menyerahkan kontainernya kepada perusahaan logistik, lalu menunggu. Jadwal truk, gudang, dan pelanggannya bergantung pada hari kapal tiba. Karena itu, bagi pelanggan, hari tiba sering lebih penting daripada posisi kapal saat ini.
+Setiap kapal punya jadwal, tetapi banyak kapal tidak menepatinya. Pada September 2026, hanya 50,6% kapal kontainer di seluruh dunia yang tiba tepat waktu. Kapal yang terlambat rata-rata telat 6,65 hari [1]. Kabar keterlambatan juga datang lambat. Dalam survei 2026 oleh Descartes, perusahaan software logistik, 37% perusahaan logistik mengaku menelepon perusahaan pelayaran untuk menanyakan kiriman, dan 41% memakai spreadsheet dan email [2]. Kesulitan utamanya, tanggal baru sampai ke tim Anda lebih dulu, dan setiap pelanggan harus menelepon untuk mengetahuinya.
+Supaya lebih jelas, berikut contoh yang kami buat. Sebuah kontainer berangkat dari Singapura dan seharusnya tiba di Jakarta hari Kamis. Kapalnya terlambat satu hari, jadi pemeriksaan bea cukai dan kedatangannya mundur ke hari Jumat. Tim Anda tahu soal ini, tetapi pelanggan sudah memesan truk untuk hari Kamis. Satu kapal yang terlambat bisa membawa kontainer milik banyak pelanggan, dan semuanya menanyakan hal yang sama.
+aria-label: Contoh: Kontainer ke Jakarta
+Yang dilihat pelanggan
+Kontainer ke Jakarta
+Tiba Kamis
+Berangkat dari Singapura
+Selesai
+Di laut
+Sekarang
+Pemeriksaan bea cukai di Jakarta
+Kamis pagi
+Kami akan memperbarui halaman ini jika ada perubahan.
+Tambah keterlambatan satu hari
+Untuk menjawab pertanyaan ini sebelum pelanggan bertanya, tanggal baru harus mudah dibagikan. Indonesia sudah mengerjakan sebagiannya. National Logistics Ecosystem, proyek yang dimulai oleh Bea Cukai, mencakup sistem nasional untuk melacak barang sejak kapal tiba sampai berangkat lagi. Pada Oktober 2024, Bea Cukai menulis bahwa platform itu masih diuji, dan beberapa perusahaan belum bisa menghubungkan sistemnya [3]. Sistem nasional seperti ini bisa menunjukkan posisi barang. Namun, pelanggan Anda juga perlu tahu pengaruh keterlambatan pada kontainernya sendiri, dan kabar itu tetap datang dari Anda.
+Karena kabar itu datang dari Anda, kami akan membuat satu halaman untuk setiap pengiriman. Tim Anda mencatat keterlambatan sekali, dan semua perhentian berikutnya di rute itu ikut berubah. Pelanggan membuka halaman itu, lalu melihat hari tiba yang baru dan langkah selanjutnya dengan bahasa yang jelas. Tim Anda yang menentukan apa yang dilihat pelanggan. Pelanggan lalu bisa memindahkan truk ke hari Jumat tanpa menelepon Anda.
+Sistem logistik
+Tim Anda yang memutuskan
+Berangkat dari Singapura
+Selesai
+Di laut
+Sekarang
+Tim Anda
+Mencatat keterlambatan sekali, lalu semua perhentian berikutnya ikut berubah
+Pemeriksaan bea cukai
+Kamis Jumat
+Tiba di Jakarta
+Kamis Jumat
+Yang dilihat pelanggan
+“Kapal terlambat satu hari. Kontainer Anda sekarang tiba hari Jumat.”
+Untuk mulai, kami membutuhkan satu rute dan pesan-pesan pelanggan Anda tentang rute itu.
+Sumber
+[1] Sea-Intelligence, “Global Schedule Reliability Records a Marginal Gain in September”, 28 Oktober 2026.
+[2] M. Lloyd, “A Decade of Data Shows Why the Transportation Visibility Bar Keeps Rising”, Logistics Viewpoints, 1 Desember 2026.
+[3] Direktorat Jenderal Bea dan Cukai, “National Logistics Ecosystem: Indonesia’s holistic approach to trade facilitation”, WCO News, no. 105, 31 Oktober 2024.
+Baca berikutnya
+Distributor
+“Toko ini masih punya utang?”
+Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Kaki halaman
 Desain

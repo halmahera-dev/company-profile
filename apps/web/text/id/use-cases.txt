@@ -1,5 +1,5 @@
-title: Use cases · Halmahera
-description: Questions that government, hospitals, freight, distributors and exporters hear every day, and how we would solve each one.
+title: Contoh kasus · Halmahera
+description: Pertanyaan yang setiap hari didengar pemerintah, rumah sakit, perusahaan logistik, distributor, dan eksportir, serta cara kami menjawabnya.
 Halmahera
 aria-label: Utama
 Layanan
@@ -10,30 +10,30 @@ EN
 Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
-Find the question you hear every day.
-Choose a question to read how we would solve it. We made these examples to show what we can build. They are not our clients’ stories.
-Government
-“When will someone fix this road?”
-Handle a hundred reports about one broken road together.
-Read
-Hospitals
-“Why did our claim come back?”
-Stop sending claims with missing records.
-Read
-Freight
-“Where is my container?”
-Let your customers track their container without calling you.
-Read
-Distributors
-“Does this shop still owe us?”
-Know who still owes you before you send more stock.
-Read
-Exporters
-“Which farms is this batch from?”
-Show your buyer the farms behind each batch.
-Read
-Tell us your question.
-We’ll show you what we would build first.
+Temukan pertanyaan yang Anda dengar setiap hari.
+Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan kisah klien kami.
+Pemerintah
+“Kapan jalan ini diperbaiki?”
+Selesaikan seratus laporan tentang satu jalan rusak sekaligus.
+Baca
+Rumah sakit
+“Kenapa klaim kita dikembalikan?”
+Berhenti mengirim klaim dengan rekam medis yang belum lengkap.
+Baca
+Logistik
+“Kontainer saya sampai mana?”
+Pelanggan bisa melacak kontainernya tanpa menelepon Anda.
+Baca
+Distributor
+“Toko ini masih punya utang?”
+Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
+Baca
+Eksportir
+“Lot ini dari kebun mana?”
+Tunjukkan kebun asal setiap lot kepada pembeli Anda.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
 aria-label: Kaki halaman
 Desain
