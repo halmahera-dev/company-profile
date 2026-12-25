@@ -7,7 +7,7 @@ import type { Photo } from "./use-cases";
 import { playLetters } from "./play-letters";
 import "./letter-photo.css";
 
-/* The photo is a normal image. The letters are drawn on top of it, so it also works without them. */
+/** The photo is a normal image. The letters are drawn on top of it, so it also works without them. */
 export function LetterPhoto({ photo }: { photo: Photo }) {
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

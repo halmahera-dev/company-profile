@@ -1,4 +1,3 @@
-/* The tabs scroll sideways on phones, up to the edge of the screen. The padding keeps the focus ring visible. */
 .industry-tabs {
   position: relative;
   display: grid;
@@ -17,7 +16,6 @@
   grid-area: 1 / var(--column) / 2 / calc(var(--column) + 1);
 }
 
-/* One pill stands behind the selected tab. It is absolute, so its width cannot stretch a tab while it slides. */
 .industry-tabs .industry-pill {
   position: absolute;
   inset: 0;
@@ -39,7 +37,6 @@
   --cover: 1;
 }
 
-/* The system has its own shade. */
 .system-photo .letter-photo::after {
   display: none;
 }
@@ -57,13 +54,11 @@
   );
 }
 
-/* The title stands on the photo, and the diagram starts where the photo fades. */
 .system-photo ~ .system-title {
   height: 220px;
   padding-bottom: 0;
 }
 
-/* How each photo is cropped. See letter-photo.css. */
 .system-photo[data-industry="government"] {
   --at-x: 0.5;
   --at-y: 0.42;
@@ -109,10 +104,6 @@
   }
 }
 
-/*
- * The frame stays still and only its content changes. The parts of the diagram appear in the order
- * the work flows. Nothing moves, and a change from the keyboard has no animation.
- */
 .system[data-animated] {
   .system-photo[data-entering],
   .system-title h3,

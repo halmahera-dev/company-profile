@@ -1,9 +1,8 @@
-/* oxlint-disable shadcn/no-arbitrary-values, shadcn/no-raw-colors, shadcn/no-inline-styles -- fixed 1200x630 share card, not site UI */
 import type { Metadata } from "next";
 
 import { Mark } from "@/features/mark/mark";
 
-// Source of opengraph-image.png. Open at 1200x630 and screenshot the frame.
+/** Source of opengraph-image.png. Open at 1200x630 and screenshot the frame. */
 export const metadata: Metadata = {
   title: "OG source",
   robots: { index: false, follow: false },

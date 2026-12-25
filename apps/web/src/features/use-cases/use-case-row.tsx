@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import type { UseCase } from "./use-cases";
 
-/* The question is the link, and it covers the full row. */
+/** The question is the link, and it covers the full row. */
 export function UseCaseRow({ useCase }: { useCase: UseCase }) {
   const { id, industry, question, summary, photo, thumbnailY } = useCase;
 

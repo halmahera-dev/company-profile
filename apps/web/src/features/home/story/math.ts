@@ -6,13 +6,13 @@ export function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-/* Eases both ends of a 0 to 1 range. */
+/** Eases both ends of a 0 to 1 range. */
 export function smooth(share: number) {
   const k = clamp(share, 0, 1);
   return k * k * (3 - 2 * k);
 }
 
-/* A seeded generator, so the dots land in the same places on every visit. */
+/** A seeded generator, so the dots land in the same places on every visit. */
 const firstSeed = 7;
 let seed = firstSeed;
 

@@ -22,7 +22,7 @@ export function SystemTitle({ children }: { children: string }) {
   );
 }
 
-/* One part of a system. The icon marks the part where the customer's team is in control. */
+/** One part of a system. The icon marks the part where the customer's team is in control. */
 function Part({
   name,
   isTeam = false,
@@ -45,7 +45,7 @@ function Part({
   );
 }
 
-/* Wires go down. In the wide layout a wire can go right. */
+/** Wires go down. In the wide layout a wire can go right. */
 function Wire({
   isUp = false,
   isRightWhenWide = false,
@@ -71,7 +71,7 @@ function Wire({
   );
 }
 
-/* Many reports become one problem, and the answer goes back to the people who reported it. */
+/** Many reports become one problem, and the answer goes back to the people who reported it. */
 function GovernmentDiagram() {
   return (
     <div className="diagram government-diagram">
@@ -109,7 +109,7 @@ function GovernmentDiagram() {
   );
 }
 
-/* A record goes around the loop until it is complete. */
+/** A record goes around the loop until it is complete. */
 function HospitalDiagram() {
   return (
     <div className="diagram hospital-diagram">
@@ -169,7 +169,7 @@ function Stop({
   );
 }
 
-/* One delay moves every later stop on the route. */
+/** One delay moves every later stop on the route. */
 function FreightDiagram() {
   return (
     <div className="diagram freight-diagram">
@@ -198,7 +198,7 @@ function FreightDiagram() {
   );
 }
 
-/* The shop visit and the office use one record. */
+/** The shop visit and the office use one record. */
 function DistributorDiagram() {
   return (
     <div className="diagram distributor-diagram">
@@ -258,7 +258,7 @@ function Collector({ name, tracedFarm }: { name: string; tracedFarm?: string }) 
   );
 }
 
-/* Every batch leads back to its farms. One path is lit from the batch to a farm. */
+/** Every batch leads back to its farms. One path is lit from the batch to a farm. */
 function ExporterDiagram() {
   return (
     <div className="diagram exporter-diagram">

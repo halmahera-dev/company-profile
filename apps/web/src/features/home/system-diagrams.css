@@ -1,7 +1,3 @@
-/*
- * Each diagram has a narrow layout that goes down, and a wide layout that goes across.
- * The .system frame is the container that chooses between them.
- */
 .system {
   position: relative;
   overflow: hidden;
@@ -137,7 +133,6 @@
   rotate: -135deg;
 }
 
-/* Government: the reports join one line. */
 .reports {
   --stub: 20px;
   --report-gap: 8px;
@@ -185,7 +180,6 @@
   background-color: var(--background);
 }
 
-/* Hospitals: complete records go past the doctor. */
 .hospital-diagram {
   display: grid;
   grid-template:
@@ -244,7 +238,6 @@
   grid-area: satusehat;
 }
 
-/* Freight: the stops stand on one line. */
 .stop {
   position: relative;
   display: grid;
@@ -317,7 +310,6 @@
   margin-left: 12.5px;
 }
 
-/* Distributors: the record stands between the shop and the office. */
 .distributor-diagram {
   display: grid;
   grid-template:
@@ -390,7 +382,6 @@
   background-color: var(--background);
 }
 
-/* Exporters: a tree from the batch to the farms. */
 .shipment {
   display: flex;
   flex-direction: column-reverse;
@@ -578,7 +569,6 @@
     grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 64px minmax(0, 1fr);
   }
 
-  /* The reports can stand up to 24px apart, so the lines are that long and overlap. */
   .reports {
     --stub: 48px;
     --report-gap: 24px;
@@ -632,7 +622,6 @@
     flex: 1 0 0;
   }
 
-  /* From the middle of the row to the middle of the officer. The wire between the offices is 52px. */
   .diagram .officer-wire {
     --officer: calc((100% - 52px) / 4);
     --bend: calc((var(--officer) + 50%) / 2);
@@ -679,7 +668,6 @@
     height: 132px;
   }
 
-  /* The ends stand under the middle of the first and the last column. */
   .reports-return::before {
     content: "";
     position: absolute;
@@ -751,7 +739,6 @@
     padding-bottom: 0;
   }
 
-  /* The text below the line is 44px high. */
   .stop::after,
   .stop[data-state="done"]::after {
     top: auto;

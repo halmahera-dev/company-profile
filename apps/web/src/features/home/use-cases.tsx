@@ -15,12 +15,12 @@ import "./use-cases.css";
 
 const industries = Object.values(useCases);
 
-/* The photos are large, so a photo starts to load before the click ends. */
+/** The photos are large, so a photo starts to load before the click ends. */
 function preloadPhoto(photo: Photo) {
   new Image().src = photo.source;
 }
 
-/* Slides the pill from where it is on screen now, also when it is still moving. */
+/** Slides the pill from where it is on screen now, also when it is still moving. */
 function slidePill(pill: HTMLElement, moveToNewTab: () => void) {
   const from = pill.getBoundingClientRect();
   for (const animation of pill.getAnimations()) animation.cancel();
@@ -89,13 +89,13 @@ function IndustryTabs({
   );
 }
 
+/** The old photo stays below the new one until the new one is fully visible. */
 export function UseCases() {
   const [view, setView] = useState<{ selected: number; previous?: number; isAnimated: boolean }>({
     selected: 0,
     isAnimated: false,
   });
   const { title, Diagram } = systems[industries[view.selected].id];
-  /* The old photo stays below the new one until the new one is fully visible. */
   const photos = [view.previous, view.selected].filter((index) => index !== undefined);
 
   function showSystem(index: number, isAnimated: boolean) {

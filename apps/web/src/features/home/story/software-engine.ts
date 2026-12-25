@@ -2,7 +2,7 @@ import { clamp } from "./math";
 
 type Point = [number, number];
 
-/* The numbers that scripts/build-software-engine.mjs writes next to the drawing. */
+/** The numbers that scripts/build-software-engine.mjs writes next to the drawing. */
 export interface EngineData {
   up: number;
   mid: number;
@@ -24,7 +24,7 @@ function easeOut(share: number) {
   return 1 - (1 - clamp(share, 0, 1)) ** 3;
 }
 
-/* Returns a function that poses the drawing. opened runs from 0 (one block) to 1 (five floors). */
+/** Returns a function that poses the drawing. opened runs from 0 (one block) to 1 (five floors). */
 export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
   function part(name: string) {
     return svg.querySelector<SVGElement>(`[data-e="${name}"]`)!;
@@ -40,8 +40,8 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
   const cacheHit = part("hit");
   let shownArm = -1;
 
+  /** The outer floors leave first, so it opens like a hand. */
   function poseModules(opened: number) {
-    // The outer floors leave first, so it opens like a hand.
     const floors = data.z.map(function toHeight(height, index) {
       const fromMiddle = index - data.mid;
       const delay = (2 - Math.abs(fromMiddle)) * 0.08;
@@ -87,7 +87,7 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
     });
   }
 
-  /* A request goes down from the screen. Every second one is answered by the cache and turns back early. */
+  /** A request goes down from the screen. Every second one is answered by the cache and turns back early. */
   function sendRequest(opened: number, time: number, floors: number[]) {
     const seconds = 3.2;
     const cycle = (time % seconds) / seconds;

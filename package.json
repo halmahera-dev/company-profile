@@ -34,9 +34,9 @@
     "dev:web": "turbo run dev -F web",
     "deploy": "turbo run deploy -F web",
     "build:cloudflare": "turbo run build:cloudflare -F web",
-    "lint": "oxlint",
+    "lint": "oxlint && node tools/lint/css-comments.mjs",
     "format:check": "oxfmt --check",
-    "check": "oxlint && oxfmt --write",
+    "check": "bun run lint && oxfmt --write",
     "verify": "bun run --cwd apps/web verify",
     "prepare": "husky"
   },

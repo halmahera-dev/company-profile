@@ -20,12 +20,12 @@ const adultShape = [
 ];
 const childShape = ["##", "##", "", "####", "####", ".##.", ".##."];
 
-/* Where the three groups stand, as shares of the stage width. The last one is under the star. */
+/** Where the three groups stand, as shares of the stage width. The last one is under the star. */
 export function groupSpots(isWide: boolean) {
   return isWide ? [0.235, 0.5, 0.84] : [0.14, 0.46, 0.8];
 }
 
-/* The height of the slope at a share of the width, as a share of the stage height. */
+/** The height of the slope at a share of the width, as a share of the stage height. */
 export function slopeHeight(across: number, isWide: boolean) {
   return isWide ? 0.87 - 0.67 * across ** 2.1 : 0.6 - 0.4 * across ** 1.9;
 }
@@ -43,7 +43,7 @@ export function personBlockPx(isWide: boolean) {
   return isWide ? 4 : 3;
 }
 
-/* The climber walks this part of the slope while the reader scrolls through the stop. */
+/** The climber walks this part of the slope while the reader scrolls through the stop. */
 export function climberSpot(climb: number, isWide: boolean) {
   return isWide ? mix(0.58, 0.73, climb) : mix(0.56, 0.69, climb);
 }
@@ -56,7 +56,7 @@ function lineAlpha(line: number) {
   return line < 2 ? 0.85 : 0.62 * (1 - line / lineCount) ** 1.5;
 }
 
-/* The lines fade before the edge on wide screens, and before the text on phones. */
+/** The lines fade before the edge on wide screens, and before the text on phones. */
 function edgeFade(across: number, down: number, isWide: boolean) {
   if (isWide) return 1 - smooth((across - 0.86) / 0.14) * 0.8;
   return down > 0.74 ? 0 : 1 - smooth((down - 0.5) / 0.24);
@@ -142,7 +142,7 @@ function makeStar(): Dot[] {
   return dots;
 }
 
-/* The other dots land exactly on the dotted lines of the slope. */
+/** The other dots land exactly on the dotted lines of the slope. */
 function makeLineDot(): Dot {
   const start = random();
   const line = Math.floor(lineCount * random() ** 2);
@@ -179,7 +179,7 @@ export function makeSlopeCloud(): Cloud {
   );
 }
 
-/* The dotted lines do not move, so they are painted once for each stage size. */
+/** The dotted lines do not move, so they are painted once for each stage size. */
 export function paintSlope(view: View) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(view.widthPx * view.pixelRatio);

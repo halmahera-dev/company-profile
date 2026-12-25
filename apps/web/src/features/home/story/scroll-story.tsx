@@ -27,7 +27,7 @@ const metrics = [
   { value: "96%", label: "get it on time" },
 ];
 
-/* The opening and the four things, as one scene that the reader scrolls through. */
+/** The opening and the four things, as one scene that the reader scrolls through. */
 export function ScrollStory() {
   return (
     <StoryPlayer
@@ -162,7 +162,7 @@ function OpeningCopy() {
   );
 }
 
-/* The icons are drawn in the same squares as the people on the horizon. */
+/** The icons are drawn in the same squares as the people on the horizon. */
 function PixelIcon({ name, rows }: { name: string; rows: string[] }) {
   const columns = rows[0].length;
   const squares = rows.flatMap(function toSquares(row, y) {

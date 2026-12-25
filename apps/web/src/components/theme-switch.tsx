@@ -16,7 +16,7 @@ function subscribeToNothing() {
   return function stop() {};
 }
 
-/* The server does not know the saved theme, so no choice is marked until the page runs. */
+/** The server does not know the saved theme, so no choice is marked until the page runs. */
 function useIsHydrated() {
   return useSyncExternalStore(
     subscribeToNothing,

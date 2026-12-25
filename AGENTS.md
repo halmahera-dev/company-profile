@@ -16,12 +16,13 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 - Grow the system in layers. Start from the smallest version that works end-to-end, and add each new capability on top of a product that already works. Never trade a working product for unfinished complexity.
 - Keep components modular and concerns clearly separated.
 - Minimal abstractions. Extract only when a pattern appears 3+ times.
-- Explicit over clever. Prefer clear names over comments. Avoid long comments that explain what the code does.
+- Explicit over clever. Prefer clear names over comments.
 - Write expressive, readable code in React and backend code. Prefer clear names and explicit control flow over shorthand expressions.
 - DRY in data-fetching and shared components. Not in one-off pages.
 - No unnecessary files. Only create helpers/utils if used in 2+ places.
 - Prefer regular functions over arrow functions. Use arrow functions only when passed as an argument or the functions are defined inside a component.
-- Keep comments short and limited to intent that clear code cannot express.
+- Write no comments, except JSDoc directly above a declaration. Use a JSDoc comment only for intent that clear code cannot express. CSS has no comments. Lint checks this.
+- Name constants in `camelCase`, never in `SCREAMING_SNAKE_CASE`. Lint checks this.
 - Keep values in the narrowest scope that uses them. Promote a value to a module constant only when it is shared, configurable, or a stable domain concept.
 - Do not add `Co-authored-by` trailers to commit messages.
 

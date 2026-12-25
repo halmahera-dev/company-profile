@@ -3,7 +3,7 @@ import { useCases } from "@/features/use-cases/use-cases";
 
 export const bookingLink = `mailto:${contactEmail}?subject=Book%20a%20call`;
 
-/* Each id is a stop in the scroll story. */
+/** Each id is a stop in the scroll story. */
 export const thingLinks = [
   { id: "design", label: "Design", description: "Details that people can feel." },
   { id: "software", label: "Software", description: "Fast, and built with care." },
@@ -23,7 +23,7 @@ const useCaseLinks = Object.values(useCases).map(function toLink({ id, industry,
   return { href: `/use-cases/${id}` as const, label: industry, description: summary };
 });
 
-/* The navbar. An item with a panel opens it on wide screens and is a plain link on phones. */
+/** The navbar. An item with a panel opens it on wide screens and is a plain link on phones. */
 export const mainLinks = [
   { href: "/#design", label: "Services", panel: { links: serviceLinks } },
   {

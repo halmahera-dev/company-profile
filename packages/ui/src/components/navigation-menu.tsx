@@ -17,7 +17,7 @@ function NavigationMenuList({
   );
 }
 
-/* The trigger stays still on press, so the panel does not jump. */
+/** The trigger stays still on press, so the panel does not jump. */
 function NavigationMenuTrigger({
   size = "sm",
   className,
@@ -33,7 +33,7 @@ function NavigationMenuTrigger({
   );
 }
 
-/* A bar link sits next to the triggers. A panel link is a row inside an open panel. */
+/** A bar link sits next to the triggers. A panel link is a row inside an open panel. */
 function NavigationMenuLink({
   variant = "bar",
   className,
@@ -85,7 +85,7 @@ function NavigationMenuContent({
   );
 }
 
-/* One panel for every item. It moves and resizes from one trigger to the next. */
+/** One panel for every item. It moves and resizes from one trigger to the next. */
 function NavigationMenuViewport({
   sideOffset = 14,
   collisionPadding = 16,

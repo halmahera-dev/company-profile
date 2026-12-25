@@ -11,7 +11,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
-/* Sonner sets its own --success-text and --warning-text, so the icons use --success and --warning. */
+/** Sonner sets its own --success-text and --warning-text, so the icons use --success and --warning. */
 function Toaster({ ...props }: ToasterProps) {
   const { theme = "system" } = useTheme();
 

@@ -19,7 +19,10 @@ interface Action {
   isQuiet?: boolean;
 }
 
-/* A small made-up screen. Screen readers hear the announcement when a button changes something. */
+/**
+ * A small made-up screen. Screen readers hear the announcement when a button changes something.
+ * The same button stays through every step, so keyboard focus is not lost.
+ */
 export function ExampleScreen({
   title,
   status,
@@ -53,7 +56,6 @@ export function ExampleScreen({
         <p className={cn("text-right tabular-nums", toneStyles[statusTone])}>{status}</p>
       </div>
       {children}
-      {/* The same button stays through every step, so keyboard focus is not lost. */}
       <div className="mt-auto flex flex-wrap gap-2 px-2.5 pt-4">
         <Button
           ref={actionRef}

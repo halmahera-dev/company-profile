@@ -9,7 +9,6 @@
   --story-shadow: #000;
 }
 
-/* A link to a stop lands where the story has arrived there. */
 .story-anchor {
   position: absolute;
   top: calc(var(--screen) * var(--screens));
@@ -29,7 +28,6 @@
   height: 100%;
 }
 
-/* Layers, texts and tags are placed on every frame by play-story.ts. */
 .story-layer,
 .story-tag {
   position: absolute;
@@ -224,7 +222,6 @@
   vertical-align: -3px;
 }
 
-/* The icons follow the light of the horizon, from indigo to rose, and appear just after the sentence. */
 .story-icon[data-icon="person"] {
   color: #9384ff;
   animation-delay: 260ms;
@@ -302,7 +299,6 @@
     max-width: none;
   }
 
-  /* The drawing is small here, so only the names of the floors stay, and they grow. */
   .story-engine .e-say {
     display: none;
   }
@@ -312,7 +308,6 @@
   }
 }
 
-/* Without JavaScript nothing can play, so the texts simply follow each other. */
 @media (scripting: none) {
   .story-track,
   .story-stage {

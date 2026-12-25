@@ -2,7 +2,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Lets the /design-system page pin interaction states with data-preview="hover focus active". */
 @custom-variant hover {
   @media (hover: hover) {
     &:hover {

@@ -4,7 +4,7 @@ import { cn } from "@halmahera/ui/lib/utils";
 import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
+/** Format: { THEME_NAME: CSS_SELECTOR } */
 const themes = { light: "", dark: ".dark" } as const;
 
 const fallbackDimension = { width: 320, height: 200 } as const;

@@ -190,9 +190,9 @@ Baseline from `next build` at `571bc57`, gzip, all script files that the HTML na
 
 ## PR 4. Remove comments, except JSDoc
 
-- [ ] Move a comment that explains a declaration into JSDoc. Delete a comment that repeats the code. For the rest, use a clearer name or a named function.
-- [ ] Read each comment in `play-story.ts`, `opening.ts`, `dots.ts`, and `drawer.tsx` by hand. They have 64 of the 158, and some explain browser problems.
-- [ ] Add the plugin, the CSS check, and the new `AGENTS.md` lines.
+- [x] Move a comment that explains a declaration into JSDoc. Delete a comment that repeats the code. For the rest, use a clearer name or a named function.
+- [x] Read each comment in `play-story.ts`, `opening.ts`, `dots.ts`, and `drawer.tsx` by hand. They have 64 of the 158, and some explain browser problems.
+- [x] Add the plugin, the CSS check, and the new `AGENTS.md` lines.
 
 **Live:** the compiled JavaScript is the same before and after for files where only comments changed.
 

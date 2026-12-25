@@ -9,7 +9,7 @@ export interface Story {
   Example: React.ComponentType;
   afterExample: string[];
   toStart: string;
-  /* The text refers to a source by its place in this list, from [1]. */
+  /** The text refers to a source by its place in this list, from [1]. */
   sources: { text: string; link: string }[];
 }
 

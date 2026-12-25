@@ -1,11 +1,11 @@
 import { clamp, mix, random, randomSpread, smooth } from "./math";
 
-/* Every scene is drawn in this space, then scaled to fit the stage. */
+/** Every scene is drawn in this space, then scaled to fit the stage. */
 export const sceneWidth = 720;
 export const sceneHeight = 600;
 export const sceneCenter = sceneWidth / 2;
 
-/* One set of dots is shared by every scene, so each thing can turn into the next. */
+/** One set of dots is shared by every scene, so each thing can turn into the next. */
 export const dotCount = 2600;
 
 export type Color = [number, number, number];
@@ -22,14 +22,14 @@ interface Palette {
 const nightPalette: Palette = { ink: [247, 248, 248], line: [208, 211, 217], isLight: false };
 const dayPalette: Palette = { ink: [38, 37, 30], line: [107, 103, 93], isLight: true };
 
-/* Dots keep the colour they are made with, so choose the palette before making them. */
+/** Dots keep the colour they are made with, so choose the palette before making them. */
 export let palette = nightPalette;
 
 export function choosePalette(isLight: boolean) {
   palette = isLight ? dayPalette : nightPalette;
 }
 
-/* What a frame needs to know about the stage. Lengths ending in "px" are screen pixels, the rest are scene units. */
+/** What a frame needs to know about the stage. Lengths ending in "px" are screen pixels, the rest are scene units. */
 export interface View {
   widthPx: number;
   heightPx: number;
@@ -57,14 +57,14 @@ export interface Dot {
   color: Color;
   alpha: number;
   place?: (out: Placement, time: number, view: View) => void;
-  /* A dot of a picture stands where that picture stands. x and y are shares of its size. */
+  /** A dot of a picture stands where that picture stands. x and y are shares of its size. */
   layer?: LayerName;
   isPerson?: boolean;
 }
 
 export interface Cloud {
   dots: Dot[];
-  /* For pictures: the size of one dot, as a share of the picture's width. */
+  /** For pictures: the size of one dot, as a share of the picture's width. */
   cell: number;
 }
 
@@ -76,7 +76,7 @@ export function mixColor(from: Color, to: Color, share: number): Color {
   return [mix(from[0], to[0], share), mix(from[1], to[1], share), mix(from[2], to[2], share)];
 }
 
-/* Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
+/** Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
 function litColor(shadow: number) {
   return mixColor(rose, indigo, clamp(shadow, 0, 1));
 }
@@ -88,7 +88,7 @@ export function litBall(x: number, y: number, shadowStrength = 1): Color {
   return mixColor(color, [255, 255, 255], shine).map((channel) => channel * shade) as Color;
 }
 
-/* The ground turns from indigo to rose, from left (-1) to right (1). */
+/** The ground turns from indigo to rose, from left (-1) to right (1). */
 export function groundColor(across: number) {
   return litColor(0.9 * smooth((-across - 0.12) / 1.05));
 }
@@ -140,7 +140,7 @@ function makeSkyDot(): Dot {
   };
 }
 
-/* The person of the first scene. Each block of the figure is nine dots. */
+/** The person of the first scene. Each block of the figure is nine dots. */
 export const adultShape = [
   ".###.",
   ".###.",
@@ -157,7 +157,7 @@ export const adultShape = [
 
 export const waveRestAngle = -1.02;
 
-/* The arm waves around the shoulder, and the wave settles after 2.6 seconds. */
+/** The arm waves around the shoulder, and the wave settles after 2.6 seconds. */
 export function waveAngle(time: number) {
   const settled = Math.min(1, time / 2.6);
   return waveRestAngle + Math.sin(time * 7) * 0.34 * (1 - settled * settled);
@@ -195,9 +195,8 @@ export function makePersonCloud(): Cloud {
         x: shoulderX + along * pitch * 0.4,
         y: shoulderY - along * pitch,
         place(out, time) {
-          // Whole rows only, so the arm never tears.
-          const shift = Math.round(-along / Math.tan(waveAngle(time)));
-          out.x = shoulderX + (shift + across - 1) * pitch;
+          const wholeRowShift = Math.round(-along / Math.tan(waveAngle(time)));
+          out.x = shoulderX + (wholeRowShift + across - 1) * pitch;
           out.y = shoulderY + (1 - along) * pitch;
         },
       });
@@ -206,7 +205,7 @@ export function makePersonCloud(): Cloud {
   return fillCloud(dots, makeGroundDot);
 }
 
-/* A slow galaxy with one lit heart. */
+/** A slow galaxy with one lit heart. */
 export function makeGalaxyCloud(): Cloud {
   const centerY = sceneHeight / 2;
   const pitch = 8;
@@ -255,7 +254,10 @@ export function makeGalaxyCloud(): Cloud {
   return fillCloud(dots, makeSkyDot);
 }
 
-/* Reads a picture's colours once, so its dots can stand exactly where the real thing stands. */
+/**
+ * Reads a picture's colours once, so its dots can stand exactly where the real thing stands.
+ * Bright pixels count for more, or thin text would vanish into the dark around it.
+ */
 export function makePictureCloud(
   image: HTMLImageElement,
   layer: LayerName,
@@ -281,7 +283,6 @@ export function makePictureCloud(
           const at = ((row * samples + sampleY) * canvas.width + column * samples + sampleX) * 4;
           const opacity = pixels[at + 3] / 255;
           const brightness = pixels[at] + pixels[at + 1] + pixels[at + 2];
-          // Bright pixels count for more, or thin text would vanish into the dark around it.
           const weight = (1 + brightness / 60) * opacity;
           sum[0] += pixels[at] * weight;
           sum[1] += pixels[at + 1] * weight;

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { ExampleNote, ExampleRow, ExampleScreen } from "./example-screen";
 
-/* Made-up places, as shares of the map from its top left corner. */
+/** Made-up places, as shares of the map from its top left corner. */
 const farms = [
   [0.086, 0.081],
   [0.158, 0.163],

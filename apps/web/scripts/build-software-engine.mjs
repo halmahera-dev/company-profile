@@ -1,15 +1,19 @@
-// Draws the software engine of the home scroll story: five modules on four corner posts.
-// Run from apps/web: node scripts/build-software-engine.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
 import * as k from "../src/components/iso/iso-kit.ts";
 
+/**
+ * Draws the software engine of the home scroll story: five modules on four corner posts.
+ * Run from apps/web: node scripts/build-software-engine.mjs
+ */
 const viewWidth = 700,
   viewHeight = 730,
   B = { x: -70, y: -70, w: 140, d: 140, r: 9 },
   postSize = 11;
-const spread = 40; // how far each module moves apart, in world units
-const moduleHeights = [37, 31, 31, 25, 0]; // module heights: database, queue, cache, logic, interface
+/** How far each module moves apart, in world units. */
+const spread = 40;
+/** Database, queue, cache, logic, interface. */
+const moduleHeights = [37, 31, 31, 25, 0];
 const Z = [0];
 moduleHeights.slice(0, 4).forEach((h) => Z.push(Z.at(-1) + h));
 const top = Z[4] + 10,
@@ -22,7 +26,8 @@ const S = k.solidSvg,
   D = k.dotsSvg,
   at = (p) => k.iso(p, P);
 const near = (a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P);
-const posts = k.corners(B, postSize).sort(near); // back first, front last
+/** Back first, front last. */
+const posts = k.corners(B, postSize).sort(near);
 const paint = (items) =>
   items
     .sort((a, b) => a.k - b.k)
@@ -30,8 +35,8 @@ const paint = (items) =>
     .join("");
 const put = (x, y, s, bias = 0) => ({ k: k.depthOf([x, y, 0], P) + bias, s });
 
+/** The plate every module sits on. */
 function tray(h, tone = "mid") {
-  // the plate every module sits on
   const o = [S(k.slabOf(B, 0, h, P, 9, 1), { tone })];
   o.push(L(k.planOutline(k.insetPlan(B, 4), h, P), { tone: "lo" }));
   const vents = [];
@@ -46,9 +51,9 @@ function tray(h, tone = "mid") {
         { size: 0.35, tone: "lo" },
       ),
     );
-  const port = [-26, -14, 14, 26]; // connectors on the other visible side
+  const connectors = [-26, -14, 14, 26];
   if (h > 4)
-    for (const y of port)
+    for (const y of connectors)
       o.push(
         L(
           [
@@ -86,7 +91,7 @@ const withPosts = (h, z, items) =>
     ...items,
   ]);
 
-/* 1 database: three platters on a spindle, with a reading arm */
+/** 1 database: three platters on a spindle, with a reading arm that turns at the front right */
 function database() {
   const o = [`<path class="iso-halo" d="${k.haloOf(B, -9, 9, P)}"/>`],
     cx = -6,
@@ -126,7 +131,7 @@ function database() {
     { size: 0.6, tone: "mid" },
   );
   const px = 49,
-    py = 44; // arm pivot, front right
+    py = 44;
   const arm =
     S(k.cylinder(px, py, 9, 9, 12, P, 36), { tone: "mid" }) +
     L(k.knurl(px, py, 9, 10, 20, 44, P), { tone: "lo" }) +
@@ -153,7 +158,7 @@ const armD = (swing) => {
   );
 };
 
-/* 2 queue: a belt that carries slow work, one box after another */
+/** 2 queue: a belt that carries slow work, one box after another */
 function queue() {
   const o = [tray(6)],
     belt = { x: -56, y: -17, w: 112, d: 34, r: 5 };
@@ -220,7 +225,7 @@ function queue() {
   return o.join("");
 }
 
-/* 3 cache: rows of memory sticks, with one answer already waiting */
+/** 3 cache: rows of memory sticks, with one answer already waiting */
 function cache() {
   const o = [tray(6)],
     items = [];
@@ -264,7 +269,7 @@ function cache() {
   return o.join("");
 }
 
-/* 4 logic: one large chip that decides, and everything that feeds it */
+/** 4 logic: one large chip that decides, and everything that feeds it */
 function logic() {
   const o = [tray(5)],
     tr = [];
@@ -399,7 +404,7 @@ function logic() {
   return o.join("");
 }
 
-/* 5 interface: a glass screen in a frame */
+/** 5 interface: a glass screen in a frame, with a sidebar, a list and one button */
 function face() {
   const o = [
     S(k.slabOf(B, 0, 6, P, 9, 0), { tone: "mid" }),
@@ -410,7 +415,6 @@ function face() {
     box = (x, y, w, d, r = 2) => k.planOutline({ x, y, w, d, r }, z, P, 4),
     fillB = (x, y, w, d, r, cls) => `<path class="${cls}" d="${box(x, y, w, d, r)}"/>`;
   o.push(fillB(-60, -60, 120, 120, 4, "e-glass"), L(box(-60, -60, 120, 120, 4), { tone: "lo" }));
-  // read with x to the right and y down: a sidebar, a list and one button
   o.push(
     L(k.lineOnTop([-28, -60], [-28, 60], z, P) + k.lineOnTop([-28, -42], [60, -42], z, P), {
       tone: "faint",
@@ -487,7 +491,7 @@ const css =
 .e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img" aria-label="A software engine that comes apart into five parts: interface, logic, cache, queue and database."><style>${css}</style>${body}</svg>`;
 
-// the few numbers the page needs to move it
+/** the few numbers the page needs to move it */
 const up = at([0, 0, 0])[1] - at([0, 0, 1])[1],
   mv = (x) => {
     const a = at([0, 0, 0]),
@@ -526,6 +530,6 @@ const data = {
   vw: viewWidth,
   vh: viewHeight,
 };
-// Its own class names keep the drawing apart from iso.css, which other pages load.
+/** Its own class names keep the drawing apart from iso.css, which other pages load. */
 const scoped = svg.replaceAll(/(?<=class="|[ .])iso(?=[ "{:-])/g, "engine");
 writeFileSync("public/home/software-engine.json", JSON.stringify({ svg: scoped, data }));

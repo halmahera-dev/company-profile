@@ -24,7 +24,7 @@ function smooth(value: number) {
   return share * share * (3 - 2 * share);
 }
 
-/* The same numbers always give the same result, so a photo keeps its letters when it is resized. */
+/** The same numbers always give the same result, so a photo keeps its letters when it is resized. */
 function chanceAt(a: number, b: number) {
   const value = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
   return value - Math.floor(value);
@@ -43,7 +43,7 @@ function whenLoaded(image: HTMLImageElement, signal: AbortSignal) {
   });
 }
 
-/* A bright version of the colour around a letter, so it blends with its subject and still stands out. */
+/** A bright version of the colour around a letter, so it blends with its subject and still stands out. */
 function tintedColor(color: number[], brightness: number) {
   const grey = color[0] * 0.3 + color[1] * 0.59 + color[2] * 0.11;
   const hue = color.map((channel) => channel - grey);
@@ -56,7 +56,7 @@ function tintedColor(color: number[], brightness: number) {
   return `rgb(${channels})`;
 }
 
-/* Reads the photo once for each size: which cells get a letter, how bright it is and in which colour. */
+/** Reads the photo once for each size: which cells get a letter, how bright it is and in which colour. */
 function placeLetters(
   photo: Photo,
   image: HTMLImageElement,
@@ -99,7 +99,7 @@ function placeLetters(
     return Math.hypot((across - point.x) * ratio, down - point.y);
   }
 
-  /* One cell alone can be almost black, so its neighbours on the same subject count too. */
+  /** One cell alone can be almost black, so its neighbours on the same subject count too. */
   function colorAround(column: number, row: number) {
     const sum = [0, 0, 0];
     for (let y = Math.max(0, row - 2); y <= Math.min(rows - 1, row + 2); y++) {
@@ -146,7 +146,7 @@ function placeLetters(
   return letters;
 }
 
-/* Letters gather on part of a photo when the reader arrives, and slowly change. Returns a function that stops them. */
+/** Letters gather on part of a photo when the reader arrives, and slowly change. Returns a function that stops them. */
 export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, photo: Photo) {
   const frame = canvas.parentElement!;
   const context = canvas.getContext("2d")!;
@@ -200,7 +200,7 @@ export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, 
     draw();
   }
 
-  /* With reduced motion the letters stand still and fully open. */
+  /** With reduced motion the letters stand still and fully open. */
   function update() {
     const shouldPlay = isInView && letters.length > 0 && !reducedMotion.matches;
     if (shouldPlay && !frameId) {

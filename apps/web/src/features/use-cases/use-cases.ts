@@ -8,10 +8,10 @@ import {
   Store01Icon,
 } from "@hugeicons/core-free-icons";
 
-/* Points and sizes are shares of the photo. Distances are shares of its height. */
+/** Points and sizes are shares of the photo. Distances are shares of its height. */
 export interface Photo {
   source: string;
-  /* White where letters may stand. */
+  /** White where letters may stand. */
   letterMask: string;
   width: number;
   height: number;
@@ -19,9 +19,9 @@ export interface Photo {
   brightness: number;
   lettersStart: { x: number; y: number };
   lettersReach: { atRest: number; full: number };
-  /* No letters stand on a face. */
+  /** No letters stand on a face. */
   face?: { x: number; y: number; radius: number };
-  /* No letters stand to the right of this. */
+  /** No letters stand to the right of this. */
   lettersEnd?: number;
 }
 
@@ -33,7 +33,7 @@ export interface UseCase {
   icon: IconSvgElement;
   question: string;
   summary: string;
-  /* Where the small photo in the list is cropped, as a share of its height. */
+  /** Where the small photo in the list is cropped, as a share of its height. */
   thumbnailY: number;
   photo: Photo;
 }

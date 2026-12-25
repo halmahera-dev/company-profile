@@ -3,7 +3,7 @@ import { HomeHeader } from "@/features/home/home-header";
 
 import "./home.css";
 
-/* The header, footer and page width that the home page and the use cases page share. */
+/** The header, footer and page width that the home page and the use cases page share. */
 export function HomeShell({
   currentPage,
   children,

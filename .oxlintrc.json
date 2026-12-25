@@ -1,11 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc"],
-  "jsPlugins": ["@shadcn/lint"],
+  "jsPlugins": ["@shadcn/lint", "./tools/lint/plugin.mjs"],
   "categories": {
     "correctness": "error"
   },
   "rules": {
+    "halmahera/jsdoc-only": "error",
     "id-match": [
       "error",
       "^(.*[a-z].*|_|[A-Z]|JSX)$",
@@ -90,6 +91,14 @@
         "shadcn/require-static-classes": "off",
         "unicorn/no-new-array": "off",
         "no-unused-expressions": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/app/og-source/**"],
+      "rules": {
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-raw-colors": "off",
+        "shadcn/no-inline-styles": "off"
       }
     }
   ],

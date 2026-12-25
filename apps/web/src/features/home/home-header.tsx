@@ -8,7 +8,7 @@ import { languages } from "@/features/home/language";
 import { MainMenu, PhoneMenu } from "@/features/home/main-menu";
 import { Mark } from "@/features/mark/mark";
 
-/* The header leaves only while the reader scrolls down through the story, so it does not cover it. */
+/** The header leaves only while the reader scrolls down through the story, so it does not cover it. */
 function useHiddenInStory() {
   const [isHidden, setIsHidden] = useState(false);
 

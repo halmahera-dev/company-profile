@@ -17,8 +17,10 @@ import { mainLinks } from "@/features/home/links";
 export function MainMenu({ currentPage }: { currentPage?: string }) {
   const [openItem, setOpenItem] = useState<string | null>(null);
 
-  /* UI SDK keeps a panel open while the cursor rests above it, even on another item. */
-  const closePanel = () => setOpenItem(null);
+  /** UI SDK keeps a panel open while the cursor rests above it, even on another item. */
+  function closePanel() {
+    setOpenItem(null);
+  }
 
   return (
     <NavigationMenu

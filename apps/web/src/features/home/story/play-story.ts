@@ -41,7 +41,7 @@ interface Layer {
   height: number;
 }
 
-/* What the dots gather into at each stop, and what they leave from. Only the engine differs: it opens in between. */
+/** What the dots gather into at each stop, and what they leave from. Only the engine differs: it opens in between. Until the pictures are read, their dots wait on the slope. */
 interface Stop {
   arriving: Cloud;
   leaving: Cloud;
@@ -52,16 +52,16 @@ interface Machine {
   aspect: number;
 }
 
-/* Everything one frame derives from the story position. */
+/** Everything one frame derives from the story position. */
 interface Moment {
   stopTime: number;
   fromStop: number;
-  /* 0 at fromStop, 1 at the next stop. */
+  /** 0 at fromStop, 1 at the next stop. */
   change: number;
-  /* The stop that shows now, with the change between stops eased. */
+  /** The stop that shows now, with the change between stops eased. */
   current: number;
   drift: number;
-  /* With reduced motion, a change is a fade through black. */
+  /** With reduced motion, a change is a fade through black. */
   dim: number;
 }
 
@@ -83,18 +83,18 @@ function formatNumber(value: number) {
   return Math.round(value).toLocaleString("en-US");
 }
 
-/* How solid the real thing of a stop is. It appears just before its stop and is gone just after. */
+/** How solid the real thing of a stop is. It appears just before its stop and is gone just after. */
 function solidity(stop: number, current: number) {
   const distance = current - stop;
   return distance < 0 ? smooth((distance + 0.24) / 0.24) : 1 - smooth(distance / 0.2);
 }
 
-/* The empty edge beside the content on a desktop stage. Keep it the same as --home-margin in home.css. */
+/** The empty edge beside the content on a desktop stage. Keep it the same as --home-margin in home.css. */
 function desktopMargin(widthPx: number) {
   return Math.max(80, widthPx / 2 - 544);
 }
 
-/* Where a picture can sit: to the right of the text, up to the edge of the content. */
+/** Where a picture can sit: to the right of the text, up to the edge of the content. */
 function pictureSpace(widthPx: number) {
   if (widthPx <= 1000) return { left: widthPx * 0.385, right: widthPx * 0.955 };
   const margin = desktopMargin(widthPx);
@@ -103,7 +103,7 @@ function pictureSpace(widthPx: number) {
   return { left: margin + textWidth + gap, right: widthPx - margin };
 }
 
-/* Plays the scroll story inside a track. Returns a function that stops it. */
+/** Plays the scroll story inside a track. Returns a function that stops it. */
 export function playStory(track: HTMLElement, isLight: boolean) {
   choosePalette(isLight);
   restartRandom();
@@ -150,7 +150,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   const person = makePersonCloud();
   const slope = makeSlopeCloud();
   const galaxy = makeGalaxyCloud();
-  // Until the pictures are read, their dots wait on the slope.
   const stops: Stop[] = [person, slope, slope, slope, galaxy].map(function toStop(cloud) {
     return { arriving: cloud, leaving: cloud };
   });
@@ -199,10 +198,9 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       (moment.fromStop === 0 && moment.change < 0.5) || moment.current > intelligenceStop - 0.5;
     const zoom = fit * (1 + (isPersonOrGalaxy ? moment.drift * 0.12 : 0));
     const halfWidth = widthPx / zoom / 2;
-    // The galaxy moves aside for its text on wide stages.
-    const asidePx =
+    const galaxyAsidePx =
       widthPx > 1000 ? (widthPx - 2 * desktopMargin(widthPx)) * 0.215 : widthPx * 0.19;
-    const aside = isWide ? (asidePx * smooth(moment.current - businessStop)) / zoom : 0;
+    const aside = isWide ? (galaxyAsidePx * smooth(moment.current - businessStop)) / zoom : 0;
     return {
       widthPx,
       heightPx,
@@ -215,7 +213,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     };
   }
 
-  /* How far down each stop's scene sits, because the stage is taller than the scene. */
+  /** How far down each stop's scene sits, because the stage is taller than the scene. */
   function sceneDrop(stop: number, view: View, drift: number) {
     const spare = view.height - sceneHeight;
     const rise = drift * 46;
@@ -234,7 +232,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     style.visibility = alpha > 0.002 ? "visible" : "hidden";
   }
 
-  /* Design: two pictures at two depths. The nearer one moves more. */
+  /** Design: two pictures at two depths. The nearer one moves more. It starts on its place in the window, then lifts off. */
   function layDesign(view: View, moment: Moment, isStill: boolean) {
     const { widthPx, heightPx, isWide } = view;
     const alpha = solidity(designStop, moment.current) * moment.dim;
@@ -258,7 +256,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     }
 
     placeLayer("window", { width, height }, tilt(0, 0, 0), alpha);
-    // The panel starts on its place in the window, then lifts off.
     const lifted = isStill ? 1 : smooth((moment.stopTime - 0.74) / 0.3);
     const panelWidth = width * 0.43;
     placeLayer(
@@ -273,7 +270,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     );
   }
 
-  /* Software: the engine opens while the reader scrolls through its stop. */
+  /** Software: the engine opens while the reader scrolls through its stop. */
   function layEngine(view: View, moment: Moment, isStill: boolean) {
     if (!machine) return;
     const { widthPx, heightPx, isWide } = view;
@@ -296,7 +293,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     machine.pose(opened, isStill ? 1 : clock);
   }
 
-  /* Business: the slope, one climber, and the numbers that push the star. */
+  /** Business: the slope, one climber, and the numbers that push the star. */
   function drawBusiness(view: View, moment: Moment, isStill: boolean) {
     const { widthPx, heightPx, isWide } = view;
     const alpha = solidity(businessStop, moment.current) * moment.dim;
@@ -332,9 +329,9 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     starTag.querySelector("b")!.textContent = formatNumber(mix(320, 1284, climb));
   }
 
+  /** Light adds up in the dark. On a light page it would turn white. */
   function drawGlow(view: View, x: number, y: number, radius: number, alpha: number) {
     if (alpha < 0.01) return;
-    // Light adds up in the dark. On a light page it would turn white.
     context.globalCompositeOperation = palette.isLight ? "source-over" : "lighter";
     context.globalAlpha = alpha * 0.4;
     for (const { color, shift } of glowColors()) {
@@ -378,7 +375,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     out.y += drop;
   }
 
-  /* Dots are paired left to right, so nothing has to cross the whole screen. */
+  /** Dots are paired left to right, so nothing has to cross the whole screen. */
   function pairDots(key: string, cloud: Cloud, time: number, view: View, drop: number) {
     const known = pairedDots.get(key);
     if (known) return known;
@@ -412,7 +409,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       context.fillRect(Math.round((x + offsetX) * scale), Math.round(y * scale), side, side);
     }
 
-    /* The opening: the camera closes in on one person until the first scene stands in its place. */
     const approach = clamp(position + 1, 0, 1);
     const closeness = isStill ? Number(approach >= 0.5) : smooth(approach);
     const isOpening = closeness < 1;
@@ -429,7 +425,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const shiftX = isOpening ? (chosen.x / zoom - sceneCenter - offsetX) * (1 - closeness) : 0;
     const shiftY = isOpening ? (chosen.y / zoom - 490 - groundLevel) * (1 - closeness) : 0;
 
-    /* The sky */
     const climbed = isStill ? current * 0.2 : current * 0.42 + drift * 0.2 + (closeness - 1) * 0.16;
     const busiest = Math.max(
       solidity(designStop, current),
@@ -439,7 +434,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     context.fillStyle = rgb(palette.ink);
     const textRight = copy.offsetLeft + copy.offsetWidth;
     const textBottom = copy.offsetTop + copy.offsetHeight;
-    // The opening keeps the sky dark at the top and behind its text.
+    /** The opening keeps the sky dark at the top and behind its text. */
     function openingLight(x: number, y: number) {
       const besideText = Math.max(x - textRight, y - textBottom);
       return smooth((y / heightPx - 0.36) / 0.3) * smooth(besideText / 60);
@@ -451,16 +446,15 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       drawDot(x, y, 1 + star.depth * 1.8, star.alpha * light * (1 - 0.75 * busiest));
     }
 
-    /* The hill falls away as the story climbs. */
-    const fall = current * view.height * 0.75;
+    const hillFall = current * view.height * 0.75;
     const from: Placement = { x: 0, y: 0, size: 0, alpha: 0 };
     const to: Placement = { x: 0, y: 0, size: 0, alpha: 0 };
-    if (fall < view.height * 0.5 && arrival > 0) {
+    if (hillFall < view.height * 0.5 && arrival > 0) {
       for (const dot of hillside) {
         context.fillStyle = rgb(dot.color);
         dot.place!(from, 0, view);
         const x = sceneCenter + (from.x - sceneCenter) * spread + shiftX;
-        drawDot(x, from.y + groundDrop + fall + shiftY, 2, dot.alpha * arrival);
+        drawDot(x, from.y + groundDrop + hillFall + shiftY, 2, dot.alpha * arrival);
       }
     }
 
@@ -494,7 +488,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       });
     }
 
-    /* The dots that carry one thing into the next */
     if (arrival > 0) {
       const nextStop = fromStop + 1;
       const { leaving } = stops[fromStop];
@@ -504,7 +497,6 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       const arrivingDrop = sceneDrop(nextStop, view, drift);
       const leavingDots = pairDots(`leave-${fromStop}`, leaving, 1, view, leavingDrop);
       const arrivingDots = pairDots(`arrive-${nextStop}`, arriving, 1, view, arrivingDrop);
-      // The real thing takes over from its dots once it is fully solid.
       const isLeavingSolid = isReplaced(fromStop, current);
       const isArrivingSolid = isReplaced(nextStop, current);
 
@@ -557,6 +549,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     showText(isStill, stopTime, approach, openingAlpha, arrival);
   }
 
+  /** The real thing takes over from its dots once it is fully solid. */
   function isReplaced(stop: number, current: number) {
     return (stop === designStop || stop === softwareStop) && solidity(stop, current) > 0.98;
   }
@@ -591,11 +584,11 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     });
   }
 
+  /** The story follows the scroll closely, but smooths the steps of a mouse wheel. */
   function tick(now: number) {
     const elapsed = clamp((now - lastFrame) / 1000, 0, 0.05);
     lastFrame = now;
     if (!reducedMotion.matches) clock += elapsed;
-    // The story follows the scroll closely, but smooths the steps of a mouse wheel.
     const followSpeed = reducedMotion.matches ? 60 : 13;
     position += (readPosition() - position) * (1 - Math.exp(-elapsed * followSpeed));
     render();

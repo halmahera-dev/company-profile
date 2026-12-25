@@ -3,15 +3,15 @@ import { clamp, mix, random, smooth } from "./math";
 
 const childShape = [".##.", ".##.", "....", "####", ".##.", ".##.", ".##."];
 
-/* One block of a person on the horizon, in pixels. */
+/** One block of a person on the horizon, in pixels. */
 const blockPx = 3.9;
-/* One block of the large person in the next scene, in scene units. */
+/** One block of the large person in the next scene, in scene units. */
 const largeBlock = 30;
 
 interface Person {
   across: number;
   isChild: boolean;
-  /* The camera closes in on this one, who becomes the person of the next scene. */
+  /** The camera closes in on this one, who becomes the person of the next scene. */
   isChosen: boolean;
   wave: number;
   lift: number;
@@ -28,10 +28,10 @@ interface OpeningFrame {
   view: View;
   time: number;
   isStill: boolean;
-  /* 0 on the horizon, 1 when the camera has arrived at the chosen person. */
+  /** 0 on the horizon, 1 when the camera has arrived at the chosen person. */
   closeness: number;
   alpha: number;
-  /* How much of the next scene has arrived. */
+  /** How much of the next scene has arrived. */
   arrival: number;
   landing: { x: number; y: number };
   pointer: { x: number; y: number } | null;
@@ -63,7 +63,7 @@ function makeCrowd() {
   ]);
 }
 
-/* Narrow stages get fewer people, spaced so they do not overlap. */
+/** Narrow stages get fewer people, spaced so they do not overlap. */
 function makeSmallCrowd() {
   return makePeople([
     { across: 0.1 },
@@ -76,12 +76,16 @@ function makeSmallCrowd() {
   ]);
 }
 
-/* The planet leaves open sky under the text, but always stays on the screen. */
+/** The planet leaves open sky under the text, but always stays on the screen. */
 function horizonTop(widthPx: number, heightPx: number, textBottom: number) {
   const usual = heightPx * (widthPx < 1000 ? 0.72 : 0.733);
   return Math.min(Math.max(usual, textBottom + 130), heightPx * 0.85);
 }
 
+/**
+ * The air above the edge is a soft ring of alpha with the ground colours painted into it.
+ * The ground is rings of dots that thin out and darken with depth.
+ */
 function paintHorizon(view: View, textBottom: number): Horizon {
   const { widthPx: width, heightPx: height, pixelRatio } = view;
   const radius = Math.max(1500, width * 2.4);
@@ -93,7 +97,6 @@ function paintHorizon(view: View, textBottom: number): Horizon {
   picture.height = Math.round(height * pixelRatio);
   const context = picture.getContext("2d")!;
 
-  // The air above the edge: a soft ring of alpha, then the ground colours painted into it.
   const air = Math.max(height * 0.2, 90);
   const ring = context.createRadialGradient(
     centerX * pixelRatio,
@@ -129,7 +132,6 @@ function paintHorizon(view: View, textBottom: number): Horizon {
   context.fillRect(0, 0, picture.width, picture.height);
   context.globalCompositeOperation = "source-over";
 
-  // The ground: rings of dots that thin out and darken with depth.
   let ringRadius = radius;
   let gap = 2.4;
   for (let line = 0; ringRadius > radius - (height - top) * 1.5 && line < 90; line++) {
@@ -161,7 +163,7 @@ function paintHorizon(view: View, textBottom: number): Horizon {
   return { centerX, centerY, radius, picture };
 }
 
-/* One person at any size. Up close, every block opens into nine dots. */
+/** One person at any size. Up close, every block opens into nine dots. */
 function drawPerson(
   context: CanvasRenderingContext2D,
   pixelRatio: number,
@@ -223,7 +225,7 @@ function drawPerson(
   }
 }
 
-/* People on a horizon. As the reader scrolls, the camera closes in on one of them. */
+/** People on a horizon. As the reader scrolls, the camera closes in on one of them. */
 export function createOpening() {
   const crowd = makeCrowd();
   const smallCrowd = makeSmallCrowd();
@@ -247,7 +249,7 @@ export function createOpening() {
     horizon = paintHorizon(view, textBottom);
   }
 
-  /* Where the chosen person stands on the horizon, in pixels. */
+  /** Where the chosen person stands on the horizon, in pixels. */
   function chosenSpot(view: View) {
     const chosen = peopleFor(view.widthPx).find((person) => person.isChosen)!;
     const x = chosen.across * view.widthPx;
@@ -322,8 +324,8 @@ export function createOpening() {
       person.wave = person.lift > 0.1 ? person.wave + elapsed * 11 : 0;
       if (x < -9 * blockPx * zoom || x > widthPx + 6 * blockPx * zoom) return;
 
-      // The chosen person raises the arm to where the next scene starts its wave.
       const ownAngle = waveRestAngle + Math.sin(person.wave) * 0.34;
+      const nextSceneAngle = waveAngle(0.38);
       drawPerson(context, pixelRatio, {
         x,
         y,
@@ -332,7 +334,7 @@ export function createOpening() {
         lift: person.isChosen
           ? Math.max(person.lift, smooth((closeness - 0.5) / 0.35))
           : person.lift,
-        angle: person.isChosen ? mix(ownAngle, waveAngle(0.38), smooth(closeness * 2)) : ownAngle,
+        angle: person.isChosen ? mix(ownAngle, nextSceneAngle, smooth(closeness * 2)) : ownAngle,
       });
     });
     context.globalAlpha = 1;
