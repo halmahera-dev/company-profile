@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { bookingLink, thingLinks } from "@/features/home/links";
 
 import { StoryPlayer } from "./story-player";
-import { screensToStop, TRACK_SCREENS } from "./timeline";
+import { screensToStop, trackScreens } from "./timeline";
 import "./scroll-story.css";
 
 const things = [
@@ -33,7 +33,7 @@ export function ScrollStory() {
     <StoryPlayer
       aria-label="Opening, then the four things we focus on"
       className="story-track"
-      style={{ "--track-screens": TRACK_SCREENS } as React.CSSProperties}
+      style={{ "--track-screens": trackScreens } as React.CSSProperties}
     >
       {thingLinks.map(function renderAnchor(link, index) {
         return (

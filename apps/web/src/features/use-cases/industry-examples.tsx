@@ -112,19 +112,19 @@ const visitNotes: Record<VisitStep, string> = {
   sent: "Your office has the order.",
 };
 
-const STOCK = 48;
-const ORDER_STEP = 4;
-const FIRST_ORDER = 20;
+const stock = 48;
+const orderStep = 4;
+const firstOrder = 20;
 
 export function VisitExample() {
   const [step, setStep] = useState<VisitStep>("unpaid");
-  const [sacks, setSacks] = useState(FIRST_ORDER);
+  const [sacks, setSacks] = useState(firstOrder);
   const isPaid = step !== "unpaid";
   const isSent = step === "sent";
 
   function startAgain() {
     setStep("unpaid");
-    setSacks(FIRST_ORDER);
+    setSacks(firstOrder);
   }
 
   const actions = {
@@ -140,7 +140,7 @@ export function VisitExample() {
       announcement={isPaid ? visitNotes[step] : ""}
       action={actions[step]}
     >
-      <ExampleRow label="Rice in stock">{isSent ? STOCK - sacks : STOCK} sacks</ExampleRow>
+      <ExampleRow label="Rice in stock">{isSent ? stock - sacks : stock} sacks</ExampleRow>
       <ExampleRow label="New order" className="py-1">
         {isSent ? (
           `${sacks} sacks`
@@ -150,9 +150,9 @@ export function VisitExample() {
               variant="secondary"
               size="icon-sm"
               aria-label="Order four fewer"
-              disabled={sacks <= ORDER_STEP}
+              disabled={sacks <= orderStep}
               focusableWhenDisabled
-              onClick={() => setSacks(sacks - ORDER_STEP)}
+              onClick={() => setSacks(sacks - orderStep)}
             >
               −
             </Button>
@@ -161,9 +161,9 @@ export function VisitExample() {
               variant="secondary"
               size="icon-sm"
               aria-label="Order four more"
-              disabled={sacks >= STOCK}
+              disabled={sacks >= stock}
               focusableWhenDisabled
-              onClick={() => setSacks(sacks + ORDER_STEP)}
+              onClick={() => setSacks(sacks + orderStep)}
             >
               +
             </Button>

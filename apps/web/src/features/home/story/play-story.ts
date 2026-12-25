@@ -6,7 +6,7 @@ import {
   type Placement,
   type View,
   choosePalette,
-  DOT_COUNT,
+  dotCount,
   glowColors,
   makeGalaxyCloud,
   makeGroundDot,
@@ -15,9 +15,9 @@ import {
   mixColor,
   palette,
   rgb,
-  SCENE_CENTER,
-  SCENE_HEIGHT,
-  SCENE_WIDTH,
+  sceneCenter,
+  sceneHeight,
+  sceneWidth,
 } from "./dots";
 import { clamp, mix, random, restartRandom, smooth } from "./math";
 import { createOpening } from "./opening";
@@ -33,7 +33,7 @@ import {
   starHeight,
 } from "./slope";
 import { createEnginePoser, type EngineData } from "./software-engine";
-import { positionAt, REST_EDGE } from "./timeline";
+import { positionAt, restEdge } from "./timeline";
 
 interface Layer {
   matrix: DOMMatrix;
@@ -65,13 +65,13 @@ interface Moment {
   dim: number;
 }
 
-const DESIGN = 1;
-const SOFTWARE = 2;
-const BUSINESS = 3;
-const INTELLIGENCE = 4;
+const designStop = 1;
+const softwareStop = 2;
+const businessStop = 3;
+const intelligenceStop = 4;
 
-const PANEL_ASPECT = 552 / 968;
-const WINDOW_ASPECT = 9 / 16;
+const panelAspect = 552 / 968;
+const windowAspect = 9 / 16;
 
 function loadImage(source: string) {
   const image = new Image();
@@ -143,7 +143,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     };
   });
   const hillside = Array.from({ length: 700 }, makeGroundDot);
-  const flights = Array.from({ length: DOT_COUNT }, function makeFlight() {
+  const flights = Array.from({ length: dotCount }, function makeFlight() {
     return { delay: random(), bendX: random() * 2 - 1, bendY: random() };
   });
 
@@ -173,9 +173,9 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   }
 
   function readMoment(isStill: boolean): Moment {
-    const stopTime = clamp(position, 0, INTELLIGENCE);
-    const fromStop = Math.min(BUSINESS, Math.floor(stopTime));
-    const eased = smooth((stopTime - fromStop - REST_EDGE) / (1 - 2 * REST_EDGE));
+    const stopTime = clamp(position, 0, intelligenceStop);
+    const fromStop = Math.min(businessStop, Math.floor(stopTime));
+    const eased = smooth((stopTime - fromStop - restEdge) / (1 - 2 * restEdge));
     const change = isStill ? Number(eased >= 0.5) : eased;
     const current = fromStop + change;
     return {
@@ -196,13 +196,13 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       ? Math.min(heightPx / 620, (widthPx * 0.62) / 620)
       : Math.min(heightPx / 680, widthPx / 540);
     const isPersonOrGalaxy =
-      (moment.fromStop === 0 && moment.change < 0.5) || moment.current > INTELLIGENCE - 0.5;
+      (moment.fromStop === 0 && moment.change < 0.5) || moment.current > intelligenceStop - 0.5;
     const zoom = fit * (1 + (isPersonOrGalaxy ? moment.drift * 0.12 : 0));
     const halfWidth = widthPx / zoom / 2;
     // The galaxy moves aside for its text on wide stages.
     const asidePx =
       widthPx > 1000 ? (widthPx - 2 * desktopMargin(widthPx)) * 0.215 : widthPx * 0.19;
-    const aside = isWide ? (asidePx * smooth(moment.current - BUSINESS)) / zoom : 0;
+    const aside = isWide ? (asidePx * smooth(moment.current - businessStop)) / zoom : 0;
     return {
       widthPx,
       heightPx,
@@ -211,16 +211,16 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       zoom,
       halfWidth,
       height: heightPx / zoom,
-      offsetX: halfWidth - SCENE_CENTER + aside,
+      offsetX: halfWidth - sceneCenter + aside,
     };
   }
 
   /* How far down each stop's scene sits, because the stage is taller than the scene. */
   function sceneDrop(stop: number, view: View, drift: number) {
-    const spare = view.height - SCENE_HEIGHT;
+    const spare = view.height - sceneHeight;
     const rise = drift * 46;
     if (stop === 0) return (view.isWide ? spare : spare * 0.3) - rise;
-    if (stop === INTELLIGENCE) return (view.isWide ? spare / 2 : spare * 0.22) - rise;
+    if (stop === intelligenceStop) return (view.isWide ? spare / 2 : spare * 0.22) - rise;
     return 0;
   }
 
@@ -237,13 +237,13 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   /* Design: two pictures at two depths. The nearer one moves more. */
   function layDesign(view: View, moment: Moment, isStill: boolean) {
     const { widthPx, heightPx, isWide } = view;
-    const alpha = solidity(DESIGN, moment.current) * moment.dim;
-    const drift = isStill ? 0 : clamp(moment.stopTime - DESIGN, -0.6, 0.6);
+    const alpha = solidity(designStop, moment.current) * moment.dim;
+    const drift = isStill ? 0 : clamp(moment.stopTime - designStop, -0.6, 0.6);
     const space = pictureSpace(widthPx);
     const width = isWide
       ? Math.min(space.right - space.left, widthPx * 0.58, heightPx * 1.12)
       : widthPx * 0.88;
-    const height = width * WINDOW_ASPECT;
+    const height = width * windowAspect;
     const left = isWide ? space.right - width : widthPx * 0.05;
     const top = (isWide ? (heightPx - height) / 2 : heightPx * 0.17) - drift * 30;
     const tiltX = (5 - drift * 8).toFixed(2);
@@ -263,7 +263,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const panelWidth = width * 0.43;
     placeLayer(
       "panel",
-      { width: panelWidth, height: panelWidth * PANEL_ASPECT },
+      { width: panelWidth, height: panelWidth * panelAspect },
       tilt(
         mix(0.575, 0.56, lifted),
         mix(0.57, 0.55, lifted) - drift * 0.1,
@@ -288,7 +288,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     if (isWide) left = Math.min(widthPx * 0.63 - width * 0.38, widthPx - width - 4);
     if (isDesktop) left = space.right - width;
     const top = isWide ? (heightPx - height) / 2 : heightPx * 0.06;
-    const alpha = solidity(SOFTWARE, moment.current) * moment.dim;
+    const alpha = solidity(softwareStop, moment.current) * moment.dim;
     const css = `translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;
     placeLayer("engine", { width, height }, css, alpha);
     if (alpha <= 0.002) return;
@@ -299,8 +299,8 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   /* Business: the slope, one climber, and the numbers that push the star. */
   function drawBusiness(view: View, moment: Moment, isStill: boolean) {
     const { widthPx, heightPx, isWide } = view;
-    const alpha = solidity(BUSINESS, moment.current) * moment.dim;
-    const drift = isStill ? 0.2 : clamp(moment.stopTime - BUSINESS, -0.24, 0.24);
+    const alpha = solidity(businessStop, moment.current) * moment.dim;
+    const drift = isStill ? 0.2 : clamp(moment.stopTime - businessStop, -0.24, 0.24);
     const climb = isStill ? 1 : smooth((drift + 0.2) / 0.36);
     if (alpha > 0.002 && slopePicture) {
       context.globalAlpha = alpha;
@@ -426,15 +426,15 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const groundLevel = sceneDrop(0, view, 0);
     const chosen = opening.chosenSpot(view);
     const spread = isOpening ? 1.5 - 0.5 * closeness : 1;
-    const shiftX = isOpening ? (chosen.x / zoom - SCENE_CENTER - offsetX) * (1 - closeness) : 0;
+    const shiftX = isOpening ? (chosen.x / zoom - sceneCenter - offsetX) * (1 - closeness) : 0;
     const shiftY = isOpening ? (chosen.y / zoom - 490 - groundLevel) * (1 - closeness) : 0;
 
     /* The sky */
     const climbed = isStill ? current * 0.2 : current * 0.42 + drift * 0.2 + (closeness - 1) * 0.16;
     const busiest = Math.max(
-      solidity(DESIGN, current),
-      solidity(SOFTWARE, current),
-      solidity(BUSINESS, current) * 0.8,
+      solidity(designStop, current),
+      solidity(softwareStop, current),
+      solidity(businessStop, current) * 0.8,
     );
     context.fillStyle = rgb(palette.ink);
     const textRight = copy.offsetLeft + copy.offsetWidth;
@@ -459,7 +459,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       for (const dot of hillside) {
         context.fillStyle = rgb(dot.color);
         dot.place!(from, 0, view);
-        const x = SCENE_CENTER + (from.x - SCENE_CENTER) * spread + shiftX;
+        const x = sceneCenter + (from.x - sceneCenter) * spread + shiftX;
         drawDot(x, from.y + groundDrop + fall + shiftY, 2, dot.alpha * arrival);
       }
     }
@@ -472,14 +472,14 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       groupSpots(view.isWide)[2] * widthPx,
       starHeight(view.isWide) * view.heightPx,
       starBlockPx(view.isWide) * 20,
-      solidity(BUSINESS, current) * dim * 0.75,
+      solidity(businessStop, current) * dim * 0.75,
     );
     drawGlow(
       view,
-      (SCENE_WIDTH / 2 + offsetX) * zoom,
-      (SCENE_HEIGHT / 2 + sceneDrop(INTELLIGENCE, view, drift)) * zoom,
+      (sceneWidth / 2 + offsetX) * zoom,
+      (sceneHeight / 2 + sceneDrop(intelligenceStop, view, drift)) * zoom,
       92 * zoom,
-      solidity(INTELLIGENCE, current) * dim,
+      solidity(intelligenceStop, current) * dim,
     );
     if (isOpening) {
       opening.draw(context, {
@@ -489,7 +489,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
         closeness,
         alpha: openingAlpha,
         arrival,
-        landing: { x: (SCENE_CENTER + offsetX) * zoom, y: (490 + groundLevel) * zoom },
+        landing: { x: (sceneCenter + offsetX) * zoom, y: (490 + groundLevel) * zoom },
         pointer,
       });
     }
@@ -508,7 +508,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       const isLeavingSolid = isReplaced(fromStop, current);
       const isArrivingSolid = isReplaced(nextStop, current);
 
-      for (let index = 0; index < DOT_COUNT; index++) {
+      for (let index = 0; index < dotCount; index++) {
         const leavingDot = leavingDots[index];
         const arrivingDot = arrivingDots[index];
         const flight = flights[index];
@@ -522,7 +522,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
           from.alpha *= isLeavingSolid ? 0 : dim * arrival;
           if (isOpening) {
             if (leavingDot.isPerson) continue;
-            from.x = SCENE_CENTER + (from.x - SCENE_CENTER) * spread + shiftX;
+            from.x = sceneCenter + (from.x - sceneCenter) * spread + shiftX;
             from.y += shiftY;
           }
         }
@@ -558,7 +558,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   }
 
   function isReplaced(stop: number, current: number) {
-    return (stop === DESIGN || stop === SOFTWARE) && solidity(stop, current) > 0.98;
+    return (stop === designStop || stop === softwareStop) && solidity(stop, current) > 0.98;
   }
 
   function showText(
@@ -577,7 +577,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
 
     beats.forEach(function showBeat(beat, stop) {
       let distance = stopTime - stop;
-      if (stop === INTELLIGENCE) distance = Math.min(0, distance);
+      if (stop === intelligenceStop) distance = Math.min(0, distance);
       let alpha = 1 - smooth((Math.abs(distance) - 0.22) / 0.18);
       if (stop === 0) alpha *= isStill ? arrival : smooth((approach - 0.74) / 0.24);
       beat.style.opacity = String(alpha);
@@ -631,7 +631,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const picture = await loadImage(find<HTMLImageElement>("window-image").src);
     if (cleanup.signal.aborted) return;
     const cloud = makePictureCloud(picture, "window", 66, 37);
-    stops[DESIGN] = { arriving: cloud, leaving: cloud };
+    stops[designStop] = { arriving: cloud, leaving: cloud };
     pairedDots = new Map();
   }
 
@@ -664,7 +664,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const closed = await readPose(0);
     const opened = await readPose(1);
     if (cleanup.signal.aborted) return;
-    stops[SOFTWARE] = { arriving: closed, leaving: opened };
+    stops[softwareStop] = { arriving: closed, leaving: opened };
     pairedDots = new Map();
   }
 

@@ -10,8 +10,8 @@ interface Letter {
   pace: number;
 }
 
-const LETTERS = "+xxX00888SS##@@";
-const FRAME_MS = 33;
+const letterRamp = "+xxX00888SS##@@";
+const frameMs = 33;
 
 const letterSize = { width: 8, height: 13, fontPx: 10 };
 
@@ -186,14 +186,14 @@ export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, 
         presence * (0.52 + 0.22 * flicker) * fade * (0.85 + 0.15 * letter.light);
       context.fillStyle = letter.color;
       const step = Math.floor(letter.light * 15 + (flicker - 0.5) * 2.4);
-      context.fillText(LETTERS[Math.min(14, Math.max(0, step))], letter.x, letter.y);
+      context.fillText(letterRamp[Math.min(14, Math.max(0, step))], letter.x, letter.y);
     }
   }
 
   function tick(now: number) {
     frameId = requestAnimationFrame(tick);
     const elapsed = now - lastFrame;
-    if (elapsed < FRAME_MS) return;
+    if (elapsed < frameMs) return;
     lastFrame = now;
     clock += Math.min(60, elapsed);
     openness += (targetOpenness - openness) * (1 - Math.exp(-Math.min(60, elapsed) / 650));

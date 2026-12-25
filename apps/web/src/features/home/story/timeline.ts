@@ -1,13 +1,13 @@
 import { clamp, mix } from "./math";
 
 /* The story runs from -1 (the opening) through 0 (the headline) to 1, 2, 3, 4: one stop for each thing we do. */
-const LAST_STOP = 4;
+const lastStop = 4;
 
 /* The story is this many screens tall. The stage is pinned while the reader scrolls through them. */
-export const TRACK_SCREENS = 9.1;
+export const trackScreens = 9.1;
 
 /* How far from a stop the story still counts as resting there. */
-export const REST_EDGE = 0.24;
+export const restEdge = 0.24;
 
 interface Keyframe {
   progress: number;
@@ -27,12 +27,12 @@ function buildKeyframes(): Keyframe[] {
 
   let distance = openingEnd;
   restLengths.forEach(function addStop(restLength, stop) {
-    const isLast = stop === LAST_STOP;
+    const isLast = stop === lastStop;
     distance += restLength;
-    keyframes.push({ progress: distance, position: isLast ? stop + 0.2 : stop + REST_EDGE });
+    keyframes.push({ progress: distance, position: isLast ? stop + 0.2 : stop + restEdge });
     if (isLast) return;
     distance += travelLength;
-    keyframes.push({ progress: distance, position: stop + 1 - REST_EDGE });
+    keyframes.push({ progress: distance, position: stop + 1 - restEdge });
   });
 
   return keyframes.map(function normalize(keyframe) {
@@ -57,5 +57,5 @@ export function positionAt(progress: number) {
 
 /* How far down the track a link to a stop must land, in screens. Just past the stop, where it is settled. */
 export function screensToStop(stop: number) {
-  return interpolate(stop + 0.06, "position", "progress") * (TRACK_SCREENS - 1);
+  return interpolate(stop + 0.06, "position", "progress") * (trackScreens - 1);
 }

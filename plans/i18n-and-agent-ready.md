@@ -182,9 +182,9 @@ Baseline from `next build` at `571bc57`, gzip, all script files that the HTML na
 
 ## PR 3. Rename constants to `camelCase`
 
-- [ ] Write a codemod with the TypeScript rename API, so imports change too. Stop when a new name already exists in the scope. `WIDTH` to `width` can collide.
-- [ ] Run it, then set `id-match` to `error`.
-- [ ] Do not commit the codemod. Put it in the PR description.
+- [x] Write a codemod with the TypeScript rename API, so imports change too. Stop when a new name already exists in the scope. `WIDTH` to `width` can collide.
+- [x] Run it, then set `id-match` to `error`.
+- [x] Do not commit the codemod. It lives only in the working notes.
 
 **Live:** the home scroll story, the 404 figure, and the mark look the same in screenshots before and after. These files hold most of the names.
 

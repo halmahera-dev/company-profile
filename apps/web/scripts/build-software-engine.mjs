@@ -4,25 +4,25 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 import * as k from "../src/components/iso/iso-kit.ts";
 
-const VW = 700,
-  VH = 730,
+const viewWidth = 700,
+  viewHeight = 730,
   B = { x: -70, y: -70, w: 140, d: 140, r: 9 },
-  POST = 11;
-const SPREAD = 40; // how far each module moves apart, in world units
-const HS = [37, 31, 31, 25, 0]; // module heights: database, queue, cache, logic, interface
+  postSize = 11;
+const spread = 40; // how far each module moves apart, in world units
+const moduleHeights = [37, 31, 31, 25, 0]; // module heights: database, queue, cache, logic, interface
 const Z = [0];
-HS.slice(0, 4).forEach((h) => Z.push(Z.at(-1) + h));
+moduleHeights.slice(0, 4).forEach((h) => Z.push(Z.at(-1) + h));
 const top = Z[4] + 10,
   mid = 2;
-const lo = -9 - SPREAD * mid,
-  hi = top + SPREAD * (4 - mid);
-const P = k.fitProjection(k.boxCorners(B, lo, hi), 480, VH, { pad: 16 });
+const lo = -9 - spread * mid,
+  hi = top + spread * (4 - mid);
+const P = k.fitProjection(k.boxCorners(B, lo, hi), 480, viewHeight, { pad: 16 });
 const S = k.solidSvg,
   L = k.lineSvg,
   D = k.dotsSvg,
   at = (p) => k.iso(p, P);
 const near = (a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P);
-const posts = k.corners(B, POST).sort(near); // back first, front last
+const posts = k.corners(B, postSize).sort(near); // back first, front last
 const paint = (items) =>
   items
     .sort((a, b) => a.k - b.k)
@@ -134,7 +134,7 @@ function database() {
     `<g data-e="arm"></g>` +
     S(k.cylinder(px, py, 4.4, 31.6, 2, P, 24, 0.4), { tone: "hi", crease: "lo" }) +
     D([at([px, py, 33.6])], { size: 0.7, tone: "hi" });
-  o.push(withPosts(HS[0], 9, [put(cx, cy, d), put(px, py, arm, 8)]));
+  o.push(withPosts(moduleHeights[0], 9, [put(cx, cy, d), put(px, py, arm, 8)]));
   return o.join("");
 }
 const armD = (swing) => {
@@ -210,7 +210,7 @@ function queue() {
     )
     .join("");
   o.push(
-    withPosts(HS[1], 6, [
+    withPosts(moduleHeights[1], 6, [
       put(0, -44, buf, -20),
       put(0, 0, d),
       put(26, 42, motor, 6),
@@ -260,7 +260,7 @@ function cache() {
     items.push(put(x, 0, s));
   }
   items.sort((a, b) => a.k - b.k);
-  o.push(withPosts(HS[2], 6, [put(0, 0, items.map((i) => i.s).join(""))]));
+  o.push(withPosts(moduleHeights[2], 6, [put(0, 0, items.map((i) => i.s).join(""))]));
   return o.join("");
 }
 
@@ -395,7 +395,7 @@ function logic() {
           D([at([x + 4, y + 4, 9])], { size: 0.6, tone: "mid" }),
       ),
     );
-  o.push(withPosts(HS[3], 5, [put(0, 0, c), ...caps, ...small]));
+  o.push(withPosts(moduleHeights[3], 5, [put(0, 0, c), ...caps, ...small]));
   return o.join("");
 }
 
@@ -485,7 +485,7 @@ const css =
 .iso{--anatomy-paper:#08090A;--anatomy-face:#1E1F20;--anatomy-top:#26282A;--anatomy-shade-0:#101112;--anatomy-shade-1:#141516;--anatomy-shade-2:#191A1B;--anatomy-shade-3:#1E1F20;--anatomy-lit-top:#67232C;--anatomy-lit-shade:#39232E;--anatomy-hi:#D9DBDD;--anatomy-mid:#8A8F98;--anatomy-lo:#595C62;--anatomy-faint:#2C2F30;--anatomy-lit:#FF2357;--anatomy-halo:#000;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-weight:.8px}
 .e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}.e-pulse{fill:#FF667F}
 .e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}`;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="A software engine that comes apart into five parts: interface, logic, cache, queue and database."><style>${css}</style>${body}</svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img" aria-label="A software engine that comes apart into five parts: interface, logic, cache, queue and database."><style>${css}</style>${body}</svg>`;
 
 // the few numbers the page needs to move it
 const up = at([0, 0, 0])[1] - at([0, 0, 1])[1],
@@ -513,9 +513,9 @@ for (let i = 0; i < 14; i++) taps.push(k.ring(41, 44, 3 + i * 1.5, 9.5, P, 36));
 const data = {
   up,
   mid,
-  spread: SPREAD,
+  spread: spread,
   z: Z,
-  hs: HS,
+  hs: moduleHeights,
   posts: posts.map((p) => at([...p, 0])),
   slot: mv(24),
   right: at([right[0], right[1], 0]),
@@ -523,8 +523,8 @@ const data = {
   arms,
   marks,
   taps,
-  vw: VW,
-  vh: VH,
+  vw: viewWidth,
+  vh: viewHeight,
 };
 // Its own class names keep the drawing apart from iso.css, which other pages load.
 const scoped = svg.replaceAll(/(?<=class="|[ .])iso(?=[ "{:-])/g, "engine");

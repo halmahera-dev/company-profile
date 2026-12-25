@@ -13,11 +13,11 @@ export function smooth(share: number) {
 }
 
 /* A seeded generator, so the dots land in the same places on every visit. */
-const FIRST_SEED = 7;
-let seed = FIRST_SEED;
+const firstSeed = 7;
+let seed = firstSeed;
 
 export function restartRandom() {
-  seed = FIRST_SEED;
+  seed = firstSeed;
 }
 
 export function random() {

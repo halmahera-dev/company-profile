@@ -2,18 +2,18 @@
 
 import * as React from "react";
 
-const STILLNESS = "(prefers-reduced-motion: reduce)";
-const MARGIN = "120px 0px";
-const LONGEST_FRAME = 1 / 30;
+const stillness = "(prefers-reduced-motion: reduce)";
+const margin = "120px 0px";
+const longestFrame = 1 / 30;
 
 export function asksForStillness() {
-  return typeof window !== "undefined" && window.matchMedia(STILLNESS).matches;
+  return typeof window !== "undefined" && window.matchMedia(stillness).matches;
 }
 
 export function useStillness() {
   return React.useSyncExternalStore(
     (changed) => {
-      const query = window.matchMedia(STILLNESS);
+      const query = window.matchMedia(stillness);
       query.addEventListener("change", changed);
       return () => query.removeEventListener("change", changed);
     },
@@ -39,7 +39,7 @@ export function useInView<T extends Element>(ref: React.RefObject<T | null>) {
         if (watched.current === node && observer.current === binding)
           setInView(Boolean(entries.at(-1)?.isIntersecting));
       },
-      { rootMargin: MARGIN },
+      { rootMargin: margin },
     );
     observer.current = binding;
     binding.observe(node);
@@ -83,7 +83,7 @@ export function useLoop(tick: (dt: number, calm: boolean) => boolean, running: b
     if (frame.current) return;
     last.current = 0;
     const step = (now: number) => {
-      const dt = last.current ? Math.min((now - last.current) / 1000, LONGEST_FRAME) : 1 / 60;
+      const dt = last.current ? Math.min((now - last.current) / 1000, longestFrame) : 1 / 60;
       last.current = now;
       const more = latest.current(dt, asksForStillness());
       frame.current = more ? requestAnimationFrame(step) : 0;

@@ -2,24 +2,24 @@ import { depthOf, iso, type Plane, type Point3, type SolidPaths } from "@/compon
 import * as G from "@/components/iso/lathe.mjs";
 
 import {
-  BAR_H,
-  LETTER_H,
-  LETTER_W,
+  barH,
+  letterH,
+  letterW,
   N,
   onMark,
   P,
-  PLANET_R,
-  RING_BAND,
-  RING_R,
-  STEM_W,
-  THICK,
+  planetR,
+  ringBand,
+  ringR,
+  stemW,
+  thick,
   U,
-  UP,
+  up,
 } from "./view";
 
-const FRAME = G.frameOf([0, 0, 0], N, U, UP);
-const S0 = -THICK / 2;
-const S1 = THICK / 2;
+const frame = G.frameOf([0, 0, 0], N, U, up);
+const sideStart = -thick / 2;
+const sideEnd = thick / 2;
 
 function rect(x: number, y: number, w: number, h: number): Plane[] {
   return [
@@ -32,40 +32,40 @@ function rect(x: number, y: number, w: number, h: number): Plane[] {
 
 function letter(x: number, y: number, w: number, h: number, at: Point3) {
   return {
-    paths: G.prismOf(FRAME, rect(x, y, w, h), S0, S1, P) as SolidPaths,
+    paths: G.prismOf(frame, rect(x, y, w, h), sideStart, sideEnd, P) as SolidPaths,
     depth: depthOf(at, P),
   };
 }
 
-const halfW = LETTER_W / 2;
-const halfH = LETTER_H / 2;
-const barW = LETTER_W - STEM_W * 2;
+const halfW = letterW / 2;
+const halfH = letterH / 2;
+const barW = letterW - stemW * 2;
 
-export const LETTERS = [
-  letter(-halfW, -halfH, STEM_W, LETTER_H, onMark(-halfW + STEM_W / 2, 0)),
-  letter(-halfW + STEM_W, -BAR_H / 2, barW, BAR_H, onMark(0, 0)),
-  letter(halfW - STEM_W, -halfH, STEM_W, LETTER_H, onMark(halfW - STEM_W / 2, 0)),
+export const letters = [
+  letter(-halfW, -halfH, stemW, letterH, onMark(-halfW + stemW / 2, 0)),
+  letter(-halfW + stemW, -barH / 2, barW, barH, onMark(0, 0)),
+  letter(halfW - stemW, -halfH, stemW, letterH, onMark(halfW - stemW / 2, 0)),
 ].sort(function farFirst(a, b) {
   return a.depth - b.depth;
 });
 
-export const RING = G.ringBand(S0, S1, RING_R - RING_BAND, RING_R + RING_BAND, FRAME, P, {
-  hole: [S1, RING_R - RING_BAND],
+export const ring = G.ringBand(sideStart, sideEnd, ringR - ringBand, ringR + ringBand, frame, P, {
+  hole: [sideEnd, ringR - ringBand],
 }) as SolidPaths;
 
 const planetAngle = Math.atan2(22.9, 16.1);
 
-const planetRadius = RING_R + RING_BAND * 0.35;
+const planetRadius = ringR + ringBand * 0.35;
 
-export const PLANET = G.sphereOf(
-  onMark(Math.cos(planetAngle) * planetRadius, Math.sin(planetAngle) * planetRadius, THICK * 0.12),
-  PLANET_R,
+export const planet = G.sphereOf(
+  onMark(Math.cos(planetAngle) * planetRadius, Math.sin(planetAngle) * planetRadius, thick * 0.12),
+  planetR,
   P,
   { steps: 56 },
 ) as SolidPaths;
 
 const du = depthOf(U, P);
-const dv = depthOf(UP, P);
+const dv = depthOf(up, P);
 const near = Math.atan2(dv, du);
 
 function at(angle: number, radius: number) {
@@ -90,7 +90,7 @@ const close = at(near, 90);
 const overlapA = nudge(seamA, far, 42);
 const overlapB = nudge(seamB, far, 42);
 
-export const NEAR_CLIP = [
+export const nearClip = [
   overlapA,
   overlapB,
   nudge(overlapB, close, 900),

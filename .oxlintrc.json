@@ -6,6 +6,14 @@
     "correctness": "error"
   },
   "rules": {
+    "id-match": [
+      "error",
+      "^(.*[a-z].*|_|[A-Z]|JSX)$",
+      {
+        "onlyDeclarations": true,
+        "properties": false
+      }
+    ],
     "shadcn/no-restyle": [
       "error",
       {
@@ -70,10 +78,23 @@
       "rules": {
         "shadcn/no-unknown-classes": "off"
       }
+    },
+    {
+      "files": ["apps/web/src/components/iso/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-raw-colors": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-inline-styles": "off",
+        "shadcn/no-unknown-classes": "off",
+        "shadcn/require-static-classes": "off",
+        "unicorn/no-new-array": "off",
+        "no-unused-expressions": "off"
+      }
     }
   ],
   "env": {
     "builtin": true
   },
-  "ignorePatterns": [".agents/**", ".claude/**", "apps/web/src/components/iso/**"]
+  "ignorePatterns": [".agents/**", ".claude/**"]
 }

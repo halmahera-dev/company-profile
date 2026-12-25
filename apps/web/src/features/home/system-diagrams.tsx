@@ -239,7 +239,7 @@ function DistributorDiagram() {
   );
 }
 
-const FARMS_PER_COLLECTOR = 6;
+const farmsPerCollector = 6;
 
 function Collector({ name, tracedFarm }: { name: string; tracedFarm?: string }) {
   return (
@@ -248,7 +248,7 @@ function Collector({ name, tracedFarm }: { name: string; tracedFarm?: string }) 
         <p className="collector-name">{name}</p>
         <div aria-hidden className="farms">
           {tracedFarm && <span className="farm-trace" />}
-          {Array.from({ length: FARMS_PER_COLLECTOR }, (_, index) => (
+          {Array.from({ length: farmsPerCollector }, (_, index) => (
             <span key={index} className="farm" />
           ))}
         </div>

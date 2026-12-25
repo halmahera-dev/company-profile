@@ -1,12 +1,12 @@
-import { type View, groundColor, palette, PERSON, rgb, WAVE_REST_ANGLE, waveAngle } from "./dots";
+import { type View, groundColor, palette, adultShape, rgb, waveRestAngle, waveAngle } from "./dots";
 import { clamp, mix, random, smooth } from "./math";
 
-const CHILD = [".##.", ".##.", "....", "####", ".##.", ".##.", ".##."];
+const childShape = [".##.", ".##.", "....", "####", ".##.", ".##.", ".##."];
 
 /* One block of a person on the horizon, in pixels. */
-const BLOCK_PX = 3.9;
+const blockPx = 3.9;
 /* One block of the large person in the next scene, in scene units. */
-const LARGE_BLOCK = 30;
+const largeBlock = 30;
 
 interface Person {
   across: number;
@@ -168,7 +168,7 @@ function drawPerson(
   person: { x: number; y: number; block: number; isChild: boolean; lift: number; angle: number },
 ) {
   const { block, isChild, lift, angle } = person;
-  const rows = isChild ? CHILD : PERSON;
+  const rows = isChild ? childShape : adultShape;
   const columns = rows[0].length;
   const left = person.x - (columns * block) / 2;
   const top = person.y - rows.length * block;
@@ -264,7 +264,7 @@ export function createOpening() {
     lastTime = frame.time;
 
     const start = chosenSpot(view);
-    const zoom = ((LARGE_BLOCK * view.zoom) / BLOCK_PX) ** closeness;
+    const zoom = ((largeBlock * view.zoom) / blockPx) ** closeness;
     const focusX = mix(start.x, landing.x, closeness);
     const focusY = mix(start.y, landing.y, closeness) + (1 - appear) * heightPx * 0.16;
     const planetAlpha = appear * frame.alpha * (1 - smooth((closeness - 0.16) / 0.34));
@@ -320,14 +320,14 @@ export function createOpening() {
         person.lift += (target - person.lift) * (1 - Math.exp(-elapsed * (target ? 16 : 9)));
       }
       person.wave = person.lift > 0.1 ? person.wave + elapsed * 11 : 0;
-      if (x < -9 * BLOCK_PX * zoom || x > widthPx + 6 * BLOCK_PX * zoom) return;
+      if (x < -9 * blockPx * zoom || x > widthPx + 6 * blockPx * zoom) return;
 
       // The chosen person raises the arm to where the next scene starts its wave.
-      const ownAngle = WAVE_REST_ANGLE + Math.sin(person.wave) * 0.34;
+      const ownAngle = waveRestAngle + Math.sin(person.wave) * 0.34;
       drawPerson(context, pixelRatio, {
         x,
         y,
-        block: BLOCK_PX * zoom,
+        block: blockPx * zoom,
         isChild: person.isChild,
         lift: person.isChosen
           ? Math.max(person.lift, smooth((closeness - 0.5) / 0.35))

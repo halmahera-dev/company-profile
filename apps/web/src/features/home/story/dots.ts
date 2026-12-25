@@ -1,17 +1,17 @@
 import { clamp, mix, random, randomSpread, smooth } from "./math";
 
 /* Every scene is drawn in this space, then scaled to fit the stage. */
-export const SCENE_WIDTH = 720;
-export const SCENE_HEIGHT = 600;
-export const SCENE_CENTER = SCENE_WIDTH / 2;
+export const sceneWidth = 720;
+export const sceneHeight = 600;
+export const sceneCenter = sceneWidth / 2;
 
 /* One set of dots is shared by every scene, so each thing can turn into the next. */
-export const DOT_COUNT = 2600;
+export const dotCount = 2600;
 
 export type Color = [number, number, number];
 
-const ROSE: Color = [255, 35, 87];
-const INDIGO: Color = [97, 95, 255];
+const rose: Color = [255, 35, 87];
+const indigo: Color = [97, 95, 255];
 
 interface Palette {
   ink: Color;
@@ -78,7 +78,7 @@ export function mixColor(from: Color, to: Color, share: number): Color {
 
 /* Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
 function litColor(shadow: number) {
-  return mixColor(ROSE, INDIGO, clamp(shadow, 0, 1));
+  return mixColor(rose, indigo, clamp(shadow, 0, 1));
 }
 
 export function litBall(x: number, y: number, shadowStrength = 1): Color {
@@ -95,18 +95,18 @@ export function groundColor(across: number) {
 
 export function glowColors() {
   return [
-    { color: ROSE, shift: 0.3 },
-    { color: INDIGO, shift: -0.3 },
+    { color: rose, shift: 0.3 },
+    { color: indigo, shift: -0.3 },
   ];
 }
 
 export function fillCloud(dots: Dot[], makeDot: () => Dot, cell = 0): Cloud {
-  const filled = dots.slice(0, DOT_COUNT);
-  while (filled.length < DOT_COUNT) filled.push(makeDot());
+  const filled = dots.slice(0, dotCount);
+  while (filled.length < dotCount) filled.push(makeDot());
   return { dots: filled, cell };
 }
 
-const HORIZON_Y = 488;
+const horizonY = 488;
 
 export function makeGroundDot(): Dot {
   const across = random() * 2 - 1;
@@ -118,8 +118,8 @@ export function makeGroundDot(): Dot {
     color: groundColor(across),
     alpha: (0.95 * (1 - depth) ** 2 + 0.05) * (1 - 0.6 * across * across),
     place(out, _time, view) {
-      out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
-      out.y = HORIZON_Y + 58 * across * across + depth * 110;
+      out.x = sceneCenter + across * view.halfWidth * 1.28;
+      out.y = horizonY + 58 * across * across + depth * 110;
     },
   };
 }
@@ -134,14 +134,14 @@ function makeSkyDot(): Dot {
     color: palette.ink,
     alpha: 0.05 + 0.25 * random() ** 2,
     place(out, _time, view) {
-      out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
-      out.y = SCENE_HEIGHT / 2 + (down - 0.5) * view.height;
+      out.x = sceneCenter + across * view.halfWidth * 1.28;
+      out.y = sceneHeight / 2 + (down - 0.5) * view.height;
     },
   };
 }
 
 /* The person of the first scene. Each block of the figure is nine dots. */
-export const PERSON = [
+export const adultShape = [
   ".###.",
   ".###.",
   ".....",
@@ -155,23 +155,23 @@ export const PERSON = [
   ".#.#.",
 ];
 
-export const WAVE_REST_ANGLE = -1.02;
+export const waveRestAngle = -1.02;
 
 /* The arm waves around the shoulder, and the wave settles after 2.6 seconds. */
 export function waveAngle(time: number) {
   const settled = Math.min(1, time / 2.6);
-  return WAVE_REST_ANGLE + Math.sin(time * 7) * 0.34 * (1 - settled * settled);
+  return waveRestAngle + Math.sin(time * 7) * 0.34 * (1 - settled * settled);
 }
 
 export function makePersonCloud(): Cloud {
   const pitch = 10;
   const block = pitch * 3;
-  const left = SCENE_CENTER - (5 * block) / 2;
-  const top = HORIZON_Y - PERSON.length * block + 2;
+  const left = sceneCenter - (5 * block) / 2;
+  const top = horizonY - adultShape.length * block + 2;
   const dots: Dot[] = [];
   const base = { size: 8, color: palette.ink, alpha: 1, isPerson: true };
 
-  PERSON.forEach(function addRow(row, rowIndex) {
+  adultShape.forEach(function addRow(row, rowIndex) {
     [...row].forEach(function addBlock(cell, columnIndex) {
       if (cell !== "#") return;
       for (let a = 0; a < 3; a++) {
@@ -208,7 +208,7 @@ export function makePersonCloud(): Cloud {
 
 /* A slow galaxy with one lit heart. */
 export function makeGalaxyCloud(): Cloud {
-  const centerY = SCENE_HEIGHT / 2;
+  const centerY = sceneHeight / 2;
   const pitch = 8;
   const armDots = 1070;
   const tiltCos = Math.cos(-0.2);
@@ -219,7 +219,7 @@ export function makeGalaxyCloud(): Cloud {
     for (let row = -3; row <= 3; row++) {
       if (column * column + row * row > 10) continue;
       dots.push({
-        x: SCENE_CENTER + column * pitch,
+        x: sceneCenter + column * pitch,
         y: centerY + row * pitch,
         size: 7,
         color: litBall((column * pitch) / 28, (row * pitch) / 28),
@@ -247,7 +247,7 @@ export function makeGalaxyCloud(): Cloud {
         const angle = startAngle + time * 0.2;
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle) * 0.42;
-        out.x = SCENE_CENTER + x * tiltCos - y * tiltSin;
+        out.x = sceneCenter + x * tiltCos - y * tiltSin;
         out.y = centerY + x * tiltSin + y * tiltCos;
       },
     });
@@ -308,7 +308,7 @@ export function makePictureCloud(
     }
   }
 
-  if (cells.length > DOT_COUNT) cells.sort((a, b) => b.light - a.light);
+  if (cells.length > dotCount) cells.sort((a, b) => b.light - a.light);
   return fillCloud(
     cells.map((cell) => cell.dot),
     makeSkyDot,
