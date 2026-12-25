@@ -6,13 +6,17 @@ The app is Next.js 16 on Bun, with React 19, Tailwind 4, and a shared UI package
 
 ## Pages
 
-| Route            | File                                      |
-| ---------------- | ----------------------------------------- |
-| `/`              | `apps/web/src/app/page.tsx`               |
-| `/team`          | `apps/web/src/app/team/page.tsx`          |
-| `/design-system` | `apps/web/src/app/design-system/page.tsx` |
+| Route             | File                                       |
+| ----------------- | ------------------------------------------ |
+| `/`               | `apps/web/src/app/page.tsx`                |
+| `/use-cases`      | `apps/web/src/app/use-cases/page.tsx`      |
+| `/use-cases/[id]` | `apps/web/src/app/use-cases/[id]/page.tsx` |
+| `/mark`           | `apps/web/src/app/mark/page.tsx`           |
+| `/id`             | `apps/web/src/app/id/page.tsx`             |
+| `/design-system`  | `apps/web/src/app/design-system/page.tsx`  |
+| `/og-source`      | `apps/web/src/app/og-source/page.tsx`      |
 
-The design-system page sets `robots` to `noindex`.
+`/id` is an Indonesian draft. `/og-source` is the source of the share picture. Search engines skip `/id`, `/design-system`, and `/og-source`. `/team` redirects to `/#about`.
 
 ## Setup
 
@@ -52,8 +56,7 @@ halmahera/
 ├── packages/
 │   ├── ui/           # Shared components and styles
 │   └── config/       # Shared TypeScript config
-├── docs/             # Site outline and hero spec
-└── patches/          # OpenNext 1.20.10 patch
+└── plans/            # Plans for work in progress
 ```
 
 | Path                                 | Purpose                                                                        |
@@ -100,27 +103,9 @@ Web deploys to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudf
 - CI auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 - Deploy: `bun run deploy`
 
-## OpenNext patch
-
-**Symptom.** Every server-rendered page on the Worker returns error 1101.
-
-**Cause.** Next.js 16.4 writes `.next/server/preview-props.json`. `@opennextjs/cloudflare` 1.20.10 leaves that file out of the Worker.
-
-**What this repo does.** `patches/@opennextjs%2Fcloudflare@1.20.10.patch` adds `preview-props` to the copy list. `patchedDependencies` in the root `package.json` applies it. The lockfile installs 1.20.10. Bun applies the patch only to that exact version.
-
-`@opennextjs/cloudflare` 1.20.12 includes the same fix. To drop the local patch:
-
-1. Bump `@opennextjs/cloudflare` in `apps/web/package.json` to 1.20.12 or newer.
-2. Delete the `patchedDependencies` entry in the root `package.json` and the file in `patches/`.
-3. Run `bun install`.
-4. In `apps/web`, run `bunx opennextjs-cloudflare build`, then `bunx wrangler dev`. The home page must return 200.
-
-A version bump that skips step 2 leaves a stale `patchedDependencies` entry.
-
 ## Related docs
 
-- [docs/site-outline.md](docs/site-outline.md)
-- [docs/hero-spec.md](docs/hero-spec.md)
-- [design.md](design.md)
+- [design.md](design.md): design language
+- [plans/i18n-and-agent-ready.md](plans/i18n-and-agent-ready.md): plan for the Indonesian site
 
-Last reviewed: 21 October 2026.
+Last reviewed: 26 December 2026.
