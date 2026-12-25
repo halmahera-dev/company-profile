@@ -11,9 +11,9 @@ Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
 Logo kami
-Logo Halmahera adalah huruf H. Cincin tipis mengelilinginya. Sebuah planet kecil ada di cincin itu.
-aria-label: Logo Halmahera. Huruf H berdiri di dalam cincin. Sebuah planet kecil ada di cincin itu.
-aria-label: Kaki halaman
+Logo Halmahera adalah huruf H. Cincin tipis mengelilinginya. Sebuah planet kecil berada di cincin itu.
+aria-label: Logo Halmahera. Huruf H berdiri di dalam cincin. Sebuah planet kecil berada di cincin itu.
+aria-label: Bagian bawah halaman
 Desain
 Software
 Bisnis

@@ -13,7 +13,7 @@ export const awards = {
 export const members = [
   {
     name: "Nadya",
-    title: { en: "Product & Business Lead", id: "Pemimpin Produk dan Bisnis" },
+    title: { en: "Product & Business Lead", id: "Kepala Produk dan Bisnis" },
     photo: nadyaPhoto,
     bio: "Turns a vague problem into a product someone will pay for. Owns the pitch, the plan, and the numbers.",
     awards: [awards.lidm, awards.llama],
@@ -27,7 +27,7 @@ export const members = [
   },
   {
     name: "Zaki",
-    title: { en: "Research Lead", id: "Pemimpin Riset" },
+    title: { en: "Research Lead", id: "Kepala Riset" },
     photo: zakiPhoto,
     bio: "Reads the papers, then checks that the model does what we said.",
     awards: [awards.gemastik],

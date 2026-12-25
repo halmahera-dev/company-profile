@@ -11,10 +11,10 @@ Jadwalkan diskusi
 aria-label: Utama
 aria-label: Menu
 Temukan pertanyaan yang Anda dengar setiap hari.
-Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan kisah klien kami.
+Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan cerita klien kami.
 Pemerintah
 “Kapan jalan ini diperbaiki?”
-Selesaikan seratus laporan tentang satu jalan rusak sekaligus.
+Urus seratus laporan tentang satu jalan rusak sekaligus.
 Baca
 Rumah sakit
 “Kenapa klaim kita dikembalikan?”
@@ -35,7 +35,7 @@ Baca
 Ceritakan pertanyaan Anda.
 Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
-aria-label: Kaki halaman
+aria-label: Bagian bawah halaman
 Desain
 Software
 Bisnis

@@ -16,7 +16,7 @@ export function NotFoundContent() {
           may have a typo.
         </p>
         <p lang="id" className="max-w-md text-muted-foreground">
-          Halaman ini tidak ditemukan. Tautannya mungkin sudah lama, atau ada salah ketik di
+          Halaman ini tidak ditemukan. Tautannya mungkin sudah usang atau ada salah ketik di
           alamatnya.
         </p>
         <div className="flex flex-wrap items-center gap-2">

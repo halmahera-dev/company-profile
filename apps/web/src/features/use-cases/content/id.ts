@@ -7,7 +7,7 @@ export const id: typeof en = {
   list: {
     title: "Temukan pertanyaan yang Anda dengar setiap hari.",
     intro:
-      "Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan kisah klien kami.",
+      "Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan cerita klien kami.",
     read: "Baca",
   },
   story: {
@@ -23,7 +23,7 @@ export const id: typeof en = {
     government: {
       industry: "Pemerintah",
       question: "Kapan jalan ini diperbaiki?",
-      summary: "Selesaikan seratus laporan tentang satu jalan rusak sekaligus.",
+      summary: "Urus seratus laporan tentang satu jalan rusak sekaligus.",
     },
     hospitals: {
       industry: "Rumah sakit",
@@ -67,7 +67,7 @@ export const id: typeof en = {
     hospitals: {
       title: "Sistem rumah sakit",
       system: "Sistem rumah sakit Anda",
-      systemDetail: "Menyimpan 19 rekam medis untuk hari ini",
+      systemDetail: "Ada 19 rekam medis untuk hari ini",
       check: "Pemeriksaan",
       checkDetail: "Adakah yang kurang di rekam medis ini?",
       unsigned: "Belum ditandatangani",
@@ -88,14 +88,14 @@ export const id: typeof en = {
       oldDay: "Kamis",
       newDay: "Jumat",
       team: "Tim Anda",
-      teamDetail: "Mencatat keterlambatan sekali, lalu semua perhentian berikutnya ikut berubah",
+      teamDetail: "Mencatat keterlambatan sekali, lalu semua jadwal berikutnya ikut berubah",
       customer: "Yang dilihat pelanggan",
-      message: "“Kapal terlambat satu hari. Kontainer Anda sekarang tiba hari Jumat.”",
+      message: "“Kapal terlambat satu hari. Jadwal tiba kontainer Anda mundur ke hari Jumat.”",
     },
     distributors: {
       title: "Sistem distributor",
       shop: "Di toko",
-      steps: ["Periksa stok dan tagihan yang belum dibayar", "Terima pembayaran", "Kirim pesanan"],
+      steps: ["Periksa stok dan tagihan yang belum dibayar", "Tagih pembayaran", "Kirim pesanan"],
       stock: "Stok beras",
       stockAmount: "48 karung",
       invoice: "Tagihan terakhir",
@@ -115,7 +115,7 @@ export const id: typeof en = {
       batch: "Lot kopi 0412",
       batchDetail: "Anda mengirim lokasi kebun bersama kopinya",
       buyer: "Pembeli Anda",
-      buyerDetail: "Bisa membuka lokasi 24 kebun itu",
+      buyerDetail: "Bisa melihat lokasi 24 kebun itu",
       collector: "Pengepul {number}",
       farm: "Kebun 07, 4,62°\u00a0LU,\u00a096,84°\u00a0BT",
       note: "Pengepul mencatat setiap pembelian di ponsel, dengan atau tanpa sinyal",
@@ -136,12 +136,13 @@ export const id: typeof en = {
       more: "Masih ada 97 laporan lagi.",
       groupedTitle: "Jalan rusak dekat sekolah",
       groupedStatus: "100 laporan",
-      groupedAnnouncement: "Laporan sudah dikelompokkan. Saran dinas: Dinas PU.",
+      groupedAnnouncement: "Laporan sudah dikelompokkan. Saran instansi: Dinas PU.",
       confirm: "Setujui",
       showReports: "Lihat laporan",
-      suggestedOffice: "Saran dinas",
+      suggestedOffice: "Saran instansi",
       office: "Dinas PU",
-      groupedNote: "Semua 100 laporan membahas jalan yang sama, dan Dinas PU yang memperbaikinya.",
+      groupedNote:
+        "Semua 100 laporan itu tentang jalan yang sama, dan Dinas PU yang memperbaikinya.",
       officer: "Petugas Anda",
       confirmed: "Sudah menyetujui",
       hasReport: "Sudah menerima laporan",
@@ -182,8 +183,8 @@ export const id: typeof en = {
       late: {
         status: "Tiba Jumat",
         customsDay: "Jumat pagi",
-        note: "Kapal terlambat satu hari. Kontainer Anda sekarang tiba hari Jumat.",
-        announcement: "Pelanggan Anda sekarang melihat hari Jumat.",
+        note: "Kapal terlambat satu hari. Jadwal tiba kontainer Anda mundur ke hari Jumat.",
+        announcement: "Pelanggan Anda sekarang melihat jadwal tiba hari Jumat.",
       },
     },
     distributors: {
@@ -198,7 +199,7 @@ export const id: typeof en = {
       paidToday: "Dibayar hari ini",
       steps: {
         unpaid: {
-          note: "Terima pembayaran tagihan terakhir sebelum mengirim barang lagi.",
+          note: "Minta pembayaran tagihan terakhir sebelum mengirim barang lagi.",
           action: "Catat pembayaran",
         },
         paid: { note: "Toko sudah membayar. Anda bisa mengirim pesanan.", action: "Kirim pesanan" },
@@ -213,7 +214,7 @@ export const id: typeof en = {
       send: "Kirim lokasi kebun",
       farm: "Kebun {number}",
       place: "{north}° LU, {east}° BT",
-      sentNote: "Pembeli Anda bisa membuka lokasi 24 kebun itu.",
+      sentNote: "Pembeli Anda bisa melihat lokasi 24 kebun itu.",
     },
   },
 };

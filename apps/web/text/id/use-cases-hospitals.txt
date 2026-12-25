@@ -13,9 +13,9 @@ aria-label: Menu
 Kembali ke contoh kasus
 Rumah sakit
 “Kenapa klaim kita dikembalikan?”
-Sebagian besar rumah sakit di Indonesia merawat pasien yang dijamin BPJS Kesehatan. Rumah sakit merawat pasien lebih dulu, lalu mengirim klaim untuk dibayar. BPJS memeriksa setiap klaim dan mengembalikannya jika ada yang kurang atau salah. Rumah sakit harus memperbaiki klaim itu dan mengirimnya lagi, sehingga uangnya datang lebih lambat.
+Sebagian besar rumah sakit di Indonesia merawat pasien yang dijamin BPJS Kesehatan. Rumah sakit merawat pasien lebih dulu, lalu mengirim klaim untuk dibayar. BPJS memeriksa setiap klaim dan mengembalikannya jika ada yang kurang atau salah. Rumah sakit harus memperbaiki klaim itu dan mengirimnya lagi, sehingga pembayarannya cair lebih lambat.
 Meskipun pasien sudah dirawat, klaim tetap bisa dikembalikan karena rekam medisnya. Sebuah studi di rumah sakit umum di Klaten memeriksa 361 klaim dari akhir 2024, dan 75 di antaranya tertunda. Pada 46 dari 75 klaim itu, penyebabnya adalah resume medis yang tidak lengkap [1]. Hasil pemeriksaan yang hilang atau kode yang salah juga bisa menahan klaim. Kesulitan utamanya, rumah sakit sering baru tahu setelah pasien pulang, saat dokter sudah sibuk dengan pasien lain.
-Supaya lebih jelas, berikut contoh yang kami buat. Sebuah rumah sakit punya 19 rekam medis yang harus dikirim hari ini, dan 18 di antaranya lengkap. Rekam medis 2043 belum ditandatangani dokter. Jika tidak ada yang melihatnya hari ini, klaimnya bisa dikembalikan nanti. Lalu seseorang harus mencari rekam medis dan dokternya lagi. Jika ada yang melihatnya sekarang, cukup satu tanda tangan.
+Supaya lebih jelas, berikut contoh yang kami buat. Sebuah rumah sakit punya 19 rekam medis yang harus dikirim hari ini, dan 18 di antaranya lengkap. Rekam medis 2043 belum ditandatangani dokter. Jika tidak ada yang mengetahuinya hari ini, klaimnya bisa dikembalikan nanti. Lalu seseorang harus mencari rekam medis dan dokternya lagi. Jika ada yang mengetahuinya sekarang, cukup satu tanda tangan.
 aria-label: Contoh: Rekam medis hari ini
 Rekam medis hari ini
 18 dari 19 terkirim
@@ -29,11 +29,11 @@ Terkirim
 Terkirim
 Minta tanda tangan dokter
 Agar ini tidak terjadi, rekam medis harus diperiksa sebelum keluar dari rumah sakit. Studi di Klaten menyarankan hal yang sama, yaitu memeriksanya sebelum pasien pulang [1]. Pemerintah juga sedang mengubah cara klaim dikirim. Sampai Mei 2026, sekitar 2.400 rumah sakit sudah mengirim rekam medis elektronik ke SATUSEHAT, platform data kesehatan nasional. Sejak Agustus 2026, rumah sakit menguji klaim yang memakai rekam medis elektronik ini, bukan dokumen hasil pindai. Pemerintah berencana mewajibkannya pada 2027 jika rumah sakit sudah siap [2]. Namun, rekam medis elektronik pun bisa tidak lengkap, jadi rumah sakit tetap harus menemukan apa yang kurang.
-Karena kekurangannya harus ditemukan lebih awal, kami akan membuat pemeriksaan di antara sistem rumah sakit Anda dan SATUSEHAT. Sistem yang sudah Anda pakai tetap dipakai. Pemeriksaan ini membaca setiap rekam medis, menunjukkan apa yang kurang, dan memberi tahu siapa yang perlu melengkapinya. Dokter membaca rekam medis dan menandatanganinya, lalu sistem memeriksanya lagi. SATUSEHAT hanya menerima rekam medis yang lengkap, dan tim Anda tahu ada masalah pada hari yang sama.
+Karena kekurangannya harus ditemukan lebih awal, kami akan menambahkan pemeriksaan di antara sistem rumah sakit Anda dan SATUSEHAT. Anda tetap memakai sistem yang ada sekarang. Pemeriksaan ini membaca setiap rekam medis, menunjukkan apa yang kurang, dan memberi tahu siapa yang perlu melengkapinya. Dokter membaca rekam medis dan menandatanganinya, lalu sistem memeriksanya lagi. SATUSEHAT hanya menerima rekam medis yang lengkap, dan tim Anda tahu ada masalah pada hari yang sama.
 Sistem rumah sakit
 Tim Anda yang memutuskan
 Sistem rumah sakit Anda
-Menyimpan 19 rekam medis untuk hari ini
+Ada 19 rekam medis untuk hari ini
 Pemeriksaan
 Adakah yang kurang di rekam medis ini?
 Belum ditandatangani
@@ -55,7 +55,7 @@ Baca
 Ceritakan pertanyaan Anda.
 Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
-aria-label: Kaki halaman
+aria-label: Bagian bawah halaman
 Desain
 Software
 Bisnis

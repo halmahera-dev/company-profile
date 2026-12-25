@@ -7,7 +7,7 @@ const intro: IntroPart[] = [
   { icon: "bolt", besideIcon: "cepat", text: "" },
   { text: ", dan mengarahkannya ke " },
   { icon: "star", besideIcon: "satu", text: " angka" },
-  { text: " yang menentukan bisnis Anda." },
+  { text: " yang paling penting bagi bisnis Anda." },
 ];
 
 export const id: typeof en = {
@@ -23,7 +23,7 @@ export const id: typeof en = {
     things: {
       design: {
         name: "Desain",
-        body: "Kami memperhatikan setiap detail, karena orang bisa merasakannya.",
+        body: "Kami memperhatikan setiap detail karena orang bisa merasakannya.",
         note: "",
       },
       software: {
@@ -38,7 +38,7 @@ export const id: typeof en = {
       },
       intelligence: {
         name: "Kecerdasan",
-        body: "Kami menyediakan AI terdepan dengan biaya yang jauh lebih kecil.",
+        body: "Kami menyediakan AI terdepan dengan biaya yang jauh lebih rendah.",
         note: "",
       },
     },
@@ -48,14 +48,14 @@ export const id: typeof en = {
       floors: [
         { name: "Basis data", detail: "Menyimpan setiap pesanan dengan aman." },
         { name: "Antrean", detail: "Mengerjakan tugas lambat di belakang layar." },
-        { name: "Cache", detail: "Mengingat jawaban terakhir." },
+        { name: "Cache", detail: "Mengingat jawaban terbaru." },
         { name: "Logika", detail: "Menentukan langkah selanjutnya." },
         { name: "Antarmuka", detail: "Langsung menanggapi sentuhan Anda." },
       ],
     },
     windowPicture: {
       source: "/home/id/freight-window.webp",
-      alt: "Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perhentian",
+      alt: "Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan",
     },
     panelPicture: {
       source: "/home/id/freight-panel.webp",
@@ -74,7 +74,7 @@ export const id: typeof en = {
     industries: "Industri",
   },
   ending: {
-    title: "Ceritakan untuk siapa Anda membuatnya.",
+    title: "Ceritakan untuk siapa Anda membuat produk.",
     body: "Orang yang Anda temui adalah orang yang mengerjakannya. Kami berlima, satu orang untuk setiap bagian pekerjaan.",
     crew: {
       product: "Produk dan bisnis",

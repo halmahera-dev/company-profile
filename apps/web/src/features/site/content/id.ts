@@ -3,7 +3,7 @@ import type { en } from "./en";
 export const id: typeof en = {
   title: "Halmahera · Software yang nyaman dipakai",
   description:
-    "Halmahera adalah studio software di Indonesia. Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang menentukan bisnis Anda.",
+    "Halmahera adalah studio software di Indonesia. Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang paling penting bagi bisnis Anda.",
   shareImage: {
     source: "/share/id.png",
     line: "Studio software di Indonesia.",
@@ -11,7 +11,7 @@ export const id: typeof en = {
   },
   menu: "Menu",
   mainMenu: "Utama",
-  footer: "Kaki halaman",
+  footer: "Bagian bawah halaman",
   services: {
     label: "Layanan",
     links: [
@@ -21,7 +21,7 @@ export const id: typeof en = {
       {
         stop: "intelligence",
         label: "Kecerdasan",
-        description: "AI terdepan dengan biaya jauh lebih kecil.",
+        description: "AI terdepan dengan biaya jauh lebih rendah.",
       },
     ],
   },

@@ -48,13 +48,13 @@ Kebun 07
 Kirim lokasi kebun
 Kebun 07, 4,62° LU, 96,84° BT
 Untuk menjawab pembeli, lokasi harus disimpan saat kopi dibeli. Pemerintah sudah mendaftarkan kebun kecil dan lokasinya. Namun, sampai Desember 2024 baru 10.985 petani kopi yang terdaftar, atau kurang dari 1% dari semuanya. Eksportir besar tidak menunggu dan membuat sistem sendiri untuk memetakan kebun mereka. Laporan yang sama menyebutkan bahwa eksportir yang lebih kecil mungkin belum sesiap itu, meskipun mereka mengenal petaninya dengan baik [1]. Bagi mereka, langkah ini masih perlu dikerjakan.
-Karena itu, kami akan membuat buku catatan digital yang sederhana untuk pengepul Anda. Mereka menyimpan setiap pembelian di ponsel, dengan atau tanpa sinyal, dan setiap pembelian menyimpan lokasi kebunnya. Saat Anda membuat lot, sistem tahu kebun mana saja yang ada di dalamnya. Anda memeriksa lot itu dan mengirim lokasi kebun bersama kopinya. Pembeli lalu bisa membuka ke-24 lokasinya. Ini tidak membuktikan bahwa tidak ada hutan yang ditebang, tetapi pembeli jadi tahu tempat mana yang perlu diperiksa.
+Karena itu, kami akan membuat buku catatan digital yang sederhana untuk pengepul Anda. Mereka mencatat setiap pembelian di ponsel, dengan atau tanpa sinyal, dan setiap pembelian menyimpan lokasi kebunnya. Saat Anda membuat lot, sistem tahu kebun mana saja yang ada di dalamnya. Anda memeriksa lot itu dan mengirim lokasi kebun bersama kopinya. Pembeli lalu bisa melihat ke-24 lokasinya. Ini tidak membuktikan bahwa tidak ada hutan yang ditebang, tetapi pembeli jadi tahu tempat mana yang perlu diperiksa.
 Sistem eksportir
 Tim Anda yang memutuskan
 Lot kopi 0412
 Anda mengirim lokasi kebun bersama kopinya
 Pembeli Anda
-Bisa membuka lokasi 24 kebun itu
+Bisa melihat lokasi 24 kebun itu
 Pengepul 1
 Pengepul 2
 Kebun 07, 4,62° LU, 96,84° BT
@@ -68,12 +68,12 @@ Sumber
 Baca berikutnya
 Pemerintah
 “Kapan jalan ini diperbaiki?”
-Selesaikan seratus laporan tentang satu jalan rusak sekaligus.
+Urus seratus laporan tentang satu jalan rusak sekaligus.
 Baca
 Ceritakan pertanyaan Anda.
 Kami akan menunjukkan apa yang akan kami buat lebih dulu.
 Jadwalkan diskusi
-aria-label: Kaki halaman
+aria-label: Bagian bawah halaman
 Desain
 Software
 Bisnis
