@@ -91,7 +91,7 @@
 
 .story-thing {
   top: 50%;
-  left: var(--home-margin);
+  left: var(--site-margin);
   width: 270px;
   margin-top: -66px;
 }
@@ -145,7 +145,7 @@
 .story-stops {
   position: absolute;
   top: 50%;
-  right: max(28px, calc(var(--home-margin) - 88px));
+  right: max(28px, calc(var(--site-margin) - 88px));
   display: flex;
   flex-direction: column;
   translate: 0 -50%;
@@ -195,7 +195,7 @@
 .story-copy {
   position: absolute;
   top: clamp(96px, 19%, 190px);
-  left: var(--home-margin);
+  left: var(--site-margin);
   z-index: 2;
   max-width: 640px;
   will-change: transform, opacity;
@@ -318,7 +318,7 @@
   .story-stage {
     display: grid;
     gap: 64px;
-    padding: 112px var(--home-margin) 0;
+    padding: 112px var(--site-margin) 0;
   }
 
   .story-anchor {

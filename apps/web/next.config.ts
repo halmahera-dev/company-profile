@@ -8,9 +8,16 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     agentUpgrade: "security",
+    globalNotFound: true,
   },
   async redirects() {
-    return [{ source: "/team", destination: "/#about", permanent: true }];
+    return [
+      { source: "/team", destination: "/#about", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [{ source: "/:path((?!en/|en$|id/|id$|_next/).*)", destination: "/en/:path" }];
   },
   images: {
     qualities: [75, 90],

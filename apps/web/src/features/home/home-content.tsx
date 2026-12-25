@@ -1,14 +1,15 @@
 import { Ending } from "@/features/home/ending";
-import { HomeShell } from "@/features/home/home-shell";
 import { ScrollStory } from "@/features/home/story/scroll-story";
 import { UseCases } from "@/features/home/use-cases";
+import { type Locale } from "@/i18n/locales";
+import { localizePath } from "@/i18n/paths";
 
-export function HomeContent() {
+export function HomeContent({ locale }: { locale: Locale }) {
   return (
-    <HomeShell>
-      <ScrollStory />
-      <UseCases />
-      <Ending />
-    </HomeShell>
+    <>
+      <ScrollStory locale={locale} />
+      <UseCases useCasesLink={localizePath("/use-cases", locale)} />
+      <Ending locale={locale} />
+    </>
   );
 }

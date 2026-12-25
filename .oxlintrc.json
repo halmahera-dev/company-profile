@@ -75,7 +75,11 @@
       }
     },
     {
-      "files": ["apps/web/src/features/home/**", "apps/web/src/features/use-cases/**"],
+      "files": [
+        "apps/web/src/features/home/**",
+        "apps/web/src/features/use-cases/**",
+        "apps/web/src/features/site/**"
+      ],
       "rules": {
         "shadcn/no-unknown-classes": "off"
       }
@@ -94,11 +98,96 @@
       }
     },
     {
-      "files": ["apps/web/src/app/og-source/**"],
+      "files": ["apps/web/src/app/*/og-source/**"],
       "rules": {
         "shadcn/no-arbitrary-values": "off",
         "shadcn/no-raw-colors": "off",
         "shadcn/no-inline-styles": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/{components,i18n,lib}/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*/**", "../*/**"],
+                "message": "Imports go one way: app, then site and home, then use-cases and mark, then components, i18n and lib."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/features/{use-cases,mark,not-found}/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/home/**",
+                  "../home/**",
+                  "@/features/site/**",
+                  "../site/**",
+                  "@/features/design-system/**",
+                  "../design-system/**"
+                ],
+                "message": "Imports go one way: app, then site and home, then use-cases and mark, then components, i18n and lib."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/features/home/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/site/**",
+                  "../site/**",
+                  "@/features/not-found/**",
+                  "../not-found/**",
+                  "@/features/design-system/**",
+                  "../design-system/**"
+                ],
+                "message": "Imports go one way: app, then site and home, then use-cases and mark, then components, i18n and lib."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/features/site/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/home/**",
+                  "../home/**",
+                  "@/features/not-found/**",
+                  "../not-found/**",
+                  "@/features/design-system/**",
+                  "../design-system/**"
+                ],
+                "message": "Imports go one way: app, then site and home, then use-cases and mark, then components, i18n and lib."
+              }
+            ]
+          }
+        ]
       }
     }
   ],

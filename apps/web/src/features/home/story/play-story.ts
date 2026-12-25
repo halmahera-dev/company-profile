@@ -89,7 +89,7 @@ function solidity(stop: number, current: number) {
   return distance < 0 ? smooth((distance + 0.24) / 0.24) : 1 - smooth(distance / 0.2);
 }
 
-/** The empty edge beside the content on a desktop stage. Keep it the same as --home-margin in home.css. */
+/** The empty edge beside the content on a desktop stage. Keep it the same as --site-margin in site.css. */
 function desktopMargin(widthPx: number) {
   return Math.max(80, widthPx / 2 - 544);
 }

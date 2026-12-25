@@ -1,21 +1,28 @@
 import { Button } from "@halmahera/ui/components/button";
 import { Fragment } from "react";
 
-import { bookingLink, thingLinks } from "@/features/home/links";
+import { BookingButton } from "@/components/booking-button";
+import { type Locale } from "@/i18n/locales";
 
 import { StoryPlayer } from "./story-player";
 import { screensToStop, trackScreens } from "./timeline";
 import "./scroll-story.css";
 
 const things = [
-  { name: "Design", body: "We care about every detail, because people can feel it." },
-  { name: "Software", body: "We build with top\u2011notch craft and optimize everything." },
+  { id: "design", name: "Design", body: "We care about every detail, because people can feel it." },
   {
+    id: "software",
+    name: "Software",
+    body: "We build with top\u2011notch craft and optimize everything.",
+  },
+  {
+    id: "business",
     name: "Business",
     body: "We point every screen at your north star metric.",
     note: "These numbers are an example.",
   },
   {
+    id: "intelligence",
     name: "Intelligence",
     body: "We deliver frontier intelligence at a fraction of the cost.",
   },
@@ -28,14 +35,14 @@ const metrics = [
 ];
 
 /** The opening and the four things, as one scene that the reader scrolls through. */
-export function ScrollStory() {
+export function ScrollStory({ locale }: { locale: Locale }) {
   return (
     <StoryPlayer
       aria-label="Opening, then the four things we focus on"
       className="story-track"
       style={{ "--track-screens": trackScreens } as React.CSSProperties}
     >
-      {thingLinks.map(function renderAnchor(link, index) {
+      {things.map(function renderAnchor(link, index) {
         return (
           <span
             key={link.id}
@@ -48,7 +55,7 @@ export function ScrollStory() {
 
       <div data-story="stage" className="story-stage">
         <canvas data-story="canvas" aria-hidden="true" className="story-canvas" />
-        <OpeningCopy />
+        <OpeningCopy locale={locale} />
 
         <div data-story="window" className="story-layer story-window">
           <img
@@ -81,13 +88,13 @@ export function ScrollStory() {
           repeat orders a week
         </div>
 
-        <h2 data-story="beat" className="story-beat story-headline home-headline">
+        <h2 data-story="beat" className="story-beat story-headline site-headline">
           We focus on four things.
         </h2>
         {things.map(function renderThing(thing) {
           return (
             <div key={thing.name} data-story="beat" className="story-beat story-thing">
-              <h3 className="home-headline">{thing.name}</h3>
+              <h3 className="site-headline">{thing.name}</h3>
               <p className="story-body">{thing.body}</p>
               {thing.note ? <p className="story-note">{thing.note}</p> : null}
             </div>
@@ -95,13 +102,13 @@ export function ScrollStory() {
         })}
 
         <nav data-story="stops" aria-label="Four things" className="story-stops">
-          {thingLinks.map(function renderStop(link) {
+          {things.map(function renderStop(link) {
             return (
               <a
                 key={link.id}
                 data-story="stop-link"
                 href={`#${link.id}`}
-                aria-label={link.label}
+                aria-label={link.name}
                 className="story-stop"
               />
             );
@@ -112,12 +119,12 @@ export function ScrollStory() {
   );
 }
 
-function OpeningCopy() {
+function OpeningCopy({ locale }: { locale: Locale }) {
   const headline = "We make software that feels good to use.";
 
   return (
     <div data-story="copy" className="story-copy">
-      <h1 className="home-display">
+      <h1 className="site-display">
         {headline.split(" ").map(function renderWord(word, index) {
           return (
             <Fragment key={word}>
@@ -151,9 +158,7 @@ function OpeningCopy() {
         your business lives by.
       </p>
       <div className="mt-8 flex rise-in flex-wrap items-center gap-2">
-        <Button size="lg" nativeButton={false} render={<a href={bookingLink} />}>
-          Book a call
-        </Button>
+        <BookingButton locale={locale} size="lg" />
         <Button size="lg" variant="link" nativeButton={false} render={<a href="#work" />}>
           See use cases
         </Button>

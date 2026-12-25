@@ -49,7 +49,10 @@ async function waitForSite(url) {
 
 async function readRoutes(url) {
   const sitemap = await (await fetch(new URL("/sitemap.xml", url))).text();
-  return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, link]) => new URL(link).pathname);
+  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, link]) => new URL(link).pathname,
+  );
+  return routes.flatMap((route) => [route, route === "/" ? "/id" : `/id${route}`]);
 }
 
 /** The visible text of a page, one block on each line, with the text for screen readers. */
@@ -84,8 +87,17 @@ function toRoute(name) {
   return name.startsWith("/") ? name : `/${name}`;
 }
 
+function localeOf(route) {
+  return /^\/id(\/|$)/.test(route) ? "id" : "en";
+}
+
+function isHome(route) {
+  return route === "/" || route === "/id";
+}
+
 function fileNameOf(route) {
-  return route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
+  const name = route.replace(/^\/id(?=\/|$)/, "").slice(1);
+  return name === "" ? "home" : name.replaceAll("/", "-");
 }
 
 async function checkHtml(browser, url, route) {
@@ -101,12 +113,15 @@ async function checkHtml(browser, url, route) {
     language: document.documentElement.lang,
     headings: document.querySelectorAll("h1").length,
     canonical: document.querySelector("link[rel=canonical]")?.href,
+    shareImage: document.querySelector("meta[property='og:image']")?.content,
   }));
-  if (head.language !== "en") report(route, `lang is "${head.language}"`);
+  if (head.language !== localeOf(route)) report(route, `lang is "${head.language}"`);
   if (head.headings !== 1) report(route, `the page has ${head.headings} h1 headings`);
   if (!head.canonical || new URL(head.canonical).pathname !== route) {
     report(route, `canonical is ${head.canonical}`);
   }
+
+  await checkFile(url, new URL(head.shareImage ?? "/no-share-image", url).pathname);
 
   await checkText(route, await page.evaluate(readPageText));
   if (!options.url) await checkScripts(url, route, await response.text());
@@ -114,7 +129,7 @@ async function checkHtml(browser, url, route) {
 }
 
 async function checkText(route, text) {
-  const file = path.join(textFolder, "en", `${fileNameOf(route)}.txt`);
+  const file = path.join(textFolder, localeOf(route), `${fileNameOf(route)}.txt`);
   if (options.update) {
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, text);
@@ -168,12 +183,12 @@ async function checkOnScreen(browser, url, route, [screenName, viewport]) {
 
   function takePicture(name, fullPage = false) {
     const file = `${fileNameOf(route)}-${screenName}${name}.png`;
-    return page.screenshot({ path: path.join(pictureFolder, file), fullPage });
+    return page.screenshot({ path: path.join(pictureFolder, localeOf(route), file), fullPage });
   }
 
   await scrollThrough(page);
   await takePicture("", true);
-  if (route === "/") {
+  if (isHome(route)) {
     for (const stop of storyStops) {
       await page.goto(new URL(`${route}#${stop}`, url).href);
       await page.waitForTimeout(600);
@@ -192,11 +207,25 @@ async function checkOnScreen(browser, url, route, [screenName, viewport]) {
   await context.close();
 }
 
-async function checkMissingPage(url) {
-  const response = await fetch(new URL("/missing-page", url));
+async function checkMissingPage(url, route) {
+  const response = await fetch(new URL(route, url));
   const html = await response.text();
-  if (response.status !== 404) report("/missing-page", `status is ${response.status}`);
-  if (!html.includes("</h1>")) report("/missing-page", "the HTML has no heading");
+  if (response.status !== 404) report(route, `status is ${response.status}`);
+  if (!html.includes("</h1>")) report(route, "the HTML has no heading");
+}
+
+/** The English pages have one address, without a prefix. */
+async function checkRedirect(url, from, to) {
+  const response = await fetch(new URL(from, url), { redirect: "manual" });
+  const target = new URL(response.headers.get("location") ?? "/no-redirect", url).pathname;
+  if (response.status !== 308 || target !== to) {
+    report(from, `status is ${response.status} and it leads to ${target}, not to ${to}`);
+  }
+}
+
+async function checkFile(url, file) {
+  const { status } = await fetch(new URL(file, url));
+  if (status !== 200) report(file, `status is ${status}`);
 }
 
 const site = options.url ? undefined : await startSite();
@@ -213,7 +242,11 @@ try {
       await checkOnScreen(browser, siteUrl, route, screen);
     }
   }
-  await checkMissingPage(siteUrl);
+  await checkMissingPage(siteUrl, "/missing-page");
+  await checkMissingPage(siteUrl, "/id/missing-page");
+  await checkRedirect(siteUrl, "/en/mark", "/mark");
+  await checkRedirect(siteUrl, "/team", "/");
+  for (const file of ["/mark.svg", "/robots.txt", "/design-system"]) await checkFile(siteUrl, file);
   await browser.close();
   console.log(`Checked ${routes.length} pages. Pictures are in ${pictureFolder}`);
 } finally {

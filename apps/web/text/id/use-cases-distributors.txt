@@ -1,0 +1,77 @@
+title: Does this shop still owe us? · Halmahera
+description: Know who still owes you before you send more stock.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Back to use case
+Distributors
+“Does this shop still owe us?”
+Many people in Indonesia buy rice, soap and snacks from a small shop near their home. In early 2025, small shops and markets made 67% of the sales of everyday goods in the country [1]. Distributors bring the goods to these shops, and they often let a shop pay later. This helps the shop to keep its shelves full, and it helps the distributor to sell more.
+Although selling on credit brings more orders, the money can come back slowly. A study of a distributor in Padang shows how slowly. Its customers had to pay within 14 days, but in 2019 they took about 71 days on average. At the end of that year, 18% of the money they owed had not been paid [2]. The main difficulty is that the salesperson meets the shop, but the list of unpaid invoices is in the office.
+To show this difficulty more clearly, here is an example we made. A salesperson visits Toko Melati, the sixth of 14 shops that day. The shop wants 20 more sacks of rice, and there are 48 sacks in stock. The last invoice is 14 days late. If the salesperson does not know this, the shop gets more rice and owes even more. If they know it, they can ask for the payment while they are still in the shop.
+aria-label: Example: Toko Melati
+Toko Melati
+Visit 6 of 14
+Rice in stock
+48 sacks
+New order
+aria-label: Order four fewer
+−
+20 sacks
+aria-label: Order four more
++
+Last invoice
+14 days late
+Collect the last invoice before you send more.
+Record the payment
+To prevent this, some distributors stop new orders from a shop that has not paid. The distributor in Padang already had this rule. Its office blocked new invoices for a customer who still owed money, and opened them again after the payment. However, the sales team first collected the payments and then gave a report to the office, and the office typed it into the accounting program [2]. The amount that customers owed still grew from 2.5 billion rupiah in 2016 to 4.6 billion in 2019, while sales also grew. A rule in the office is not enough when the order is made at the shop.
+Because the order is made at the shop, we would give the salesperson and the office the same record. At the shop, your salesperson checks the stock and the unpaid invoice, collects the payment, and then sends the order. The office sees the same numbers at the same time, so nobody types a report again. The system starts from your stock list and your unpaid invoices. Your salesperson still decides how to talk to the shop, but they know who owes you before more stock goes out.
+Distributor system
+Your team is in control
+At the shop
+Check the stock and the unpaid invoice
+Collect the payment
+Send the order
+Toko Melati
+Rice in stock
+48 sacks
+Last invoice
+14 days late
+New order
+20 sacks
+At the office
+Sees the same numbers at the same time
+Knows who still owes you before more stock goes out
+What you have today
+Stock list, unpaid invoices
+To start, we need your stock list, your unpaid invoices, and a day on the road with one salesperson.
+Sources
+[1] Databoks, “Indonesia’s FMCG Product Sales Channel Landscape in Early 2025”, with data from Kantar, 23 June 2025.
+[2] Yunus and R. S. Wijaya, “Analisis Efektivitas Pengelolaan dan Sistem Pengendalian Piutang Pada PT. Gunung Naga Distribusi”, Jurnal Ekonomi dan Bisnis Dharma Andalas, vol. 23, no. 2, July 2021.
+Read next
+Exporters
+“Which farms is this batch from?”
+Show your buyer the farms behind each batch.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Jadwalkan diskusi
+aria-label: Kaki halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

@@ -34,7 +34,7 @@ I built this in a throwaway clone. With `next start`, all pages return 200 with 
 - `typedRoutes` no longer accepts `"/"`. All links must go through one helper, `localizePath(path, locale)`, which is the only place that casts to `Route`.
 - `app/[lang]/not-found.tsx` gives an empty HTML shell for unknown URLs. Use `global-not-found.tsx` with `experimental.globalNotFound`. It is static and cannot know the language, so it shows both languages.
 - `use-cases/[id]` needs `dynamicParams = false`.
-- `metadataBase` is lost for images at the `app/` root. Move `opengraph-image` into `[lang]`.
+- An `opengraph-image` file in `[lang]` gets an address that the rewrite breaks. Keep the share pictures in `public/share`.
 
 **Not proven:** the rewrite on the Cloudflare Worker. The OpenNext build does not run on this Windows machine. PR 2 adds a Worker test to CI, and PR 5 must pass it. If the rewrite fails there, use two root layouts, `(en)` and `(id)/id`, with one thin page file for each language. The content files do not change in that case.
 
@@ -62,10 +62,10 @@ export const id: typeof en = { title: "…", stock: "{count} karung" };
 ### Folders: imports go one way
 
 ```
-app  →  features/{home,use-cases,mark,not-found,design-system}  →  features/site  →  i18n, components
+app  →  features/{site,home,not-found}  →  features/{use-cases,mark}  →  components, i18n, lib
 ```
 
-`home` may import `use-cases`. Nothing imports `home`. `system-diagrams` moves from `home` to `use-cases`, and `contactEmail` moves from a header component to `site`. `no-restricted-imports` checks these directions.
+The pages in `app` put `SiteShell` around the content, so no feature imports the header. The menu lists the use cases, so `site` may import `use-cases`. `system-diagrams` moves from `home` to `use-cases`. `no-restricted-imports` checks these directions.
 
 ### Agent-ready: strongest guard first
 
@@ -198,10 +198,10 @@ Baseline from `next build` at `571bc57`, gzip, all script files that the HTML na
 
 ## PR 5. Add the `[lang]` routes
 
-- [ ] Add `src/i18n/locales.ts`, `src/i18n/paths.ts`, and `src/i18n/metadata.ts`.
-- [ ] Move the pages as shown in "Routing". Keep the draft at `/id` until PR 7.
-- [ ] Add the rewrite, the `/en` redirect, and `global-not-found.tsx`.
-- [ ] Set `lang`, `og:locale`, canonical, and `noindex` for `/id`.
+- [x] Add `src/i18n/locales.ts`, `src/i18n/paths.ts`, and `src/i18n/metadata.ts`.
+- [x] Move the pages as shown in "Routing". Remove the draft at `/id`.
+- [x] Add the rewrite, the `/en` redirect, and `global-not-found.tsx`.
+- [x] Set `lang`, `og:locale`, canonical, and `noindex` for `/id`.
 
 **Result:** English pages do not change. Each `/id` route exists.
 **Live, on the Worker in CI:** `/`, `/mark`, and `/use-cases/hospitals` return 200 with `lang="en"`. The same paths under `/id` return 200 with `lang="id"`. `/en/mark` returns 308 to `/mark`. `/nope` and `/id/nope` return 404 with real HTML. `/mark.svg` and `/sitemap.xml` return 200.
@@ -210,11 +210,11 @@ If the rewrite fails, stop and use the two root layouts.
 
 ## PR 6. One header, one footer, one-way imports
 
-- [ ] Create `features/site` from `home-shell`, `home-header`, `home-footer`, `main-menu`, `links`, and `contactEmail`.
-- [ ] Use it on mark and 404. Delete `site-header`, `site-footer`, and `mode-toggle` when nothing imports them. The old footer still promises "A clickable demo in 14 days".
-- [ ] Move `system-diagrams` to `use-cases`, and `team.ts` to `home`. Then `features/profile` is empty, so delete it.
-- [ ] Add the `no-restricted-imports` rules.
-- [ ] Make the language link open the same page in the other language.
+- [x] Create `features/site` from `home-shell`, `home-header`, `home-footer`, `main-menu`, `links`, and `contactEmail`.
+- [x] Use it on mark and 404. Delete `site-header`, `site-footer`, and `mode-toggle` when nothing imports them. The old footer still promises "A clickable demo in 14 days".
+- [x] Move `system-diagrams` to `use-cases`, and `team.ts` to `home`. Then `features/profile` is empty, so delete it.
+- [x] Add the `no-restricted-imports` rules.
+- [x] Make the language link open the same page in the other language.
 
 **Live:** open and close the menu quickly by mouse, keyboard, and at 390 px. Compare mark and 404 with today.
 

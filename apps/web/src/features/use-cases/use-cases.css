@@ -76,7 +76,7 @@
 }
 
 .story-column {
-  width: min(672px, 100% - 2 * var(--home-margin));
+  width: min(672px, 100% - 2 * var(--site-margin));
   margin-inline: auto;
 }
 

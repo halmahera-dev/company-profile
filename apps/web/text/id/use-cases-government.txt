@@ -1,0 +1,68 @@
+title: When will someone fix this road? · Halmahera
+description: Handle a hundred reports about one broken road together.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Back to use case
+Government
+“When will someone fix this road?”
+People in Indonesia can tell the government about a problem from their phone. They can report a broken road or a dark street without visiting an office. One service for this is SP4N-LAPOR!, which connects 718 ministries, local governments and state companies. By September 2026, it had received more than 1.1 million reports [1]. Each report helps the government to see what needs to be fixed.
+Although it is now easy to send a report, it is still slow to handle one. A 2026 study of SP4N-LAPOR! says that officers still sort reports by hand, and that some reports are incomplete or go to the wrong office [2]. People also write in their own words, so two reports about the same problem can look like two different problems. The main difficulty is that a person must read and compare every report, which takes time and care.
+To show this difficulty more clearly, here is an example we made. A road near a school is broken, and 100 people report it in one week. Three of their reports are below. None of them gives the name of the road, and only two of them mention the school. An officer who reads them one by one has 100 reports to answer. For the people who repair roads, there is only one job.
+aria-label: Example: Reports this week
+Reports this week
+100 new
+“There is a big hole near the school.”
+Monday
+“My motorbike fell on the broken road.”
+Monday
+“The road by the school is broken again.”
+Tuesday
+There are 97 more.
+Group the reports
+To save the officer this work, reports must be sorted before anyone reads them. Bangkok already does part of this. Its service, Traffy Fondue, uses AI to read each report and send it to the right office. It has handled more than 1.33 million reports, and the average time to solve a problem fell from about a month to two working days [2]. The same study suggests that SP4N-LAPOR! should also find reports that repeat each other, and that a person should check the important ones. However, the study is a plan and not a working system, so this step is still open.
+Because this step is still open, we would build a system that groups the reports first. AI reads each report, puts reports about the same problem together, and suggests which office should handle them. Your officer checks the group and confirms it before anything is sent. This gives the officer less to sort, but the decision stays with them. Public Works then gets one report and not 100, and everyone who reported the road can follow the repair.
+Government system
+Your team is in control
+“There is a big hole near the school.”
+“My motorbike fell on the broken road.”
+“The road by the school is broken again.”
+97 more reports98 more reports
+One problem
+AI groups the 100 reports and suggests who should handle them
+Your officer
+Confirms before anything is sent
+Public Works
+Gets one report and repairs the road
+Everyone who reported it can follow the repair
+To start, we need one month of old reports with the names removed, and a list of which office handles what.
+Sources
+[1] InfoPublik, “Kanal SP4N-LAPOR! Sarana Informasi untuk Perbaikan Kebijakan dan Layanan Publik”, 29 September 2026.
+[2] M. H. Anwar, S. Ratnawati and D. Rahmawati, “Pengembangan Artificial Intelligence pada Website SP4N LAPOR dalam Mempermudah Pengaduan”, JoGaPA, vol. 3, no. 3, June 2026.
+Read next
+Hospitals
+“Why did our claim come back?”
+Stop sending claims with missing records.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Jadwalkan diskusi
+aria-label: Kaki halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

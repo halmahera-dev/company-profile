@@ -1,0 +1,69 @@
+title: Why did our claim come back? · Halmahera
+description: Stop sending claims with missing records.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Back to use case
+Hospitals
+“Why did our claim come back?”
+Most hospitals in Indonesia treat patients who are covered by BPJS Kesehatan, the national health insurance. The hospital gives the care first and then sends a claim to be paid. BPJS checks each claim, and it sends a claim back when something in it is missing or wrong. The hospital must correct the claim and send it again, so the money arrives later.
+Although the care was given, the claim can still come back because of the record. A study of a public hospital in Klaten looked at 361 claims from late 2024, and 75 of them were put on hold. In 46 of those 75, the reason was an incomplete medical summary [1]. A missing test result or a wrong code can also stop a claim. The main difficulty is that the hospital often learns about the gap after the patient has gone home, when the doctor is already busy with other patients.
+To show this difficulty more clearly, here is an example we made. A hospital has 19 records to send today, and 18 of them are complete. Record 2043 has no signature from the doctor. If nobody sees this today, the claim can come back later, and someone must find the record and the doctor again. If someone sees it now, it takes one signature.
+aria-label: Example: Records for today
+Records for today
+18 of 19 sent
+Record 2042
+Sent
+Record 2043
+Needs a signature
+Record 2044
+Sent
+16 more records
+Sent
+Ask the doctor to sign
+To stop this from happening, a record must be checked before it leaves the hospital. The study in Klaten suggests the same thing, and it says that the check should happen before the patient goes home [1]. The government is also changing how claims are sent. By May 2026, about 2,400 hospitals had sent electronic records to SATUSEHAT, the national health data platform. Since August 2026, hospitals have been testing claims that use these records and not scanned documents, and the government plans to require this in 2027 if hospitals are ready [2]. However, an electronic record can still be incomplete, so the hospital must still find what is missing.
+Because the gap must be found early, we would build a check between your hospital system and SATUSEHAT. You keep the system that you already use. The check looks at each record, shows your team what is missing, and tells them who needs to fix it. The doctor reads the record and signs it, and then the system checks it again. SATUSEHAT gets only complete records, and your team knows about a problem on the same day.
+Hospital system
+Your team is in control
+Your hospital system
+Holds 19 patient records for today
+Check
+Is anything missing in the record?
+No signature
+Signed, so we check again
+The doctor
+Sees what is missing and signs the record
+Complete
+SATUSEHAT
+Gets only complete records
+To start, we need a test login for your hospital system and a few returned claims with the patients’ names removed.
+Sources
+[1] A. Jayanti, D. Y. Waskito and S. Sugiarsi, “Analisis Kelengkapan Rekam Medis Dengan Kelayakan Klaim BPJS Pasien Rawat Inap”, J-REMI, vol. 6, no. 4, September 2025.
+[2] Liputan6, “Mulai Agustus 2026, Rumah Sakit Didorong Terapkan Klaim Elektronik JKN untuk Cegah Fraud”, 31 July 2026.
+Read next
+Freight
+“Where is my container?”
+Let your customers track their container without calling you.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Jadwalkan diskusi
+aria-label: Kaki halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

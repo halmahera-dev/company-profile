@@ -1,0 +1,87 @@
+title: Which farms is this batch from? · Halmahera
+description: Show your buyer the farms behind each batch.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Back to use case
+Exporters
+“Which farms is this batch from?”
+Indonesia is the third-largest coffee producer in the world, and most of its coffee comes from small farms. Between 1.7 and 1.9 million people grow it, and most of them have less than one hectare [1]. Much of this coffee passes through local collectors and traders before it reaches an exporter. One bag can therefore hold coffee from many farms.
+Although this way of buying has worked for a long time, buyers in Europe now need to know more. A new European law requires coffee to come from land where no forest was cut after 2020. It applies to large and medium-sized companies from 30 December 2026, and to smaller ones from 30 June 2027 [2]. The buyer must have the location of every farm behind the coffee, and coffee without these locations cannot be sold there [1]. The main difficulty is that the coffee is mixed on the way, and the names of the farms can get lost.
+To show this difficulty more clearly, here is an example we made. Coffee batch 0412 comes from 24 farms, and four collectors bought it. Your buyer asks where the coffee was grown. If each collector has a paper notebook, someone must call all four of them and compare their notes. If each purchase was saved with its farm, the answer is already there.
+aria-label: Example: Coffee batch 0412
+Coffee batch 0412
+24 farms
+aria-label: Farm 1
+aria-label: Farm 2
+aria-label: Farm 3
+aria-label: Farm 4
+aria-label: Farm 5
+aria-label: Farm 6
+aria-label: Farm 7
+aria-label: Farm 8
+aria-label: Farm 9
+aria-label: Farm 10
+aria-label: Farm 11
+aria-label: Farm 12
+aria-label: Farm 13
+aria-label: Farm 14
+aria-label: Farm 15
+aria-label: Farm 16
+aria-label: Farm 17
+aria-label: Farm 18
+aria-label: Farm 19
+aria-label: Farm 20
+aria-label: Farm 21
+aria-label: Farm 22
+aria-label: Farm 23
+aria-label: Farm 24
+Farm 07
+4.62° N, 96.84° E
+Send the farm locations
+Farm 07, 4.62° N, 96.84° E
+To answer the buyer, the location must be saved when the coffee is bought. The government already registers small farms and their locations. However, by December 2024 only 10,985 coffee farmers had this registration, which is less than 1% of them. Large exporters did not wait, and they built their own systems to map their farms. The same report says that smaller exporters may be less ready, even when they know their farmers well [1]. For them, this step is still open.
+Because this step is still open, we would build a simple log for your collectors. They save each purchase on their phones, with or without a signal, and each purchase keeps the location of its farm. When you make a batch, the system knows which farms are in it. You check the batch and send the farm locations with the coffee. Your buyer can then open all 24 locations. This does not prove that no forest was cut, but it gives your buyer the places that they need to check.
+Exporter system
+Your team is in control
+Coffee batch 0412
+You send the farm locations with the coffee
+Your buyer
+Can open all 24 farm locations
+Collector 1
+Collector 2
+Farm 07, 4.62° N, 96.84° E
+Collector 3
+Collector 4
+Collectors log each purchase on their phones, with or without a signal
+To start, we need one collector’s purchase notes and a morning at the place where they buy.
+Sources
+[1] European Forest Institute, “Preparedness check for the coffee and cocoa sectors in Indonesia”, November 2026.
+[2] European Commission, “Regulation on Deforestation-free Products”, read on 25 December 2026.
+Read next
+Government
+“When will someone fix this road?”
+Handle a hundred reports about one broken road together.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Jadwalkan diskusi
+aria-label: Kaki halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

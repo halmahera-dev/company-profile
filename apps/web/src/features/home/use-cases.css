@@ -4,10 +4,10 @@
   grid-auto-columns: max-content;
   justify-content: start;
   gap: 4px;
-  margin: -4px calc(-1 * var(--home-margin)) -4px;
-  padding: 4px var(--home-margin);
+  margin: -4px calc(-1 * var(--site-margin)) -4px;
+  padding: 4px var(--site-margin);
   overflow-x: auto;
-  scroll-padding-inline: var(--home-margin);
+  scroll-padding-inline: var(--site-margin);
   scrollbar-width: none;
 }
 

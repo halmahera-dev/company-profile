@@ -1,7 +1,8 @@
-import { Button } from "@halmahera/ui/components/button";
-
 import { BlurInHeading } from "@/components/blur-in-heading";
-import { bookingLink } from "@/features/home/links";
+import { BookingButton } from "@/components/booking-button";
+import { type Locale } from "@/i18n/locales";
+
+import "./ending.css";
 
 const crew = [
   { role: "Product and business", picture: "/home/person-product.webp" },
@@ -11,11 +12,11 @@ const crew = [
   { role: "Data", picture: "/home/person-data.webp" },
 ];
 
-export function Ending() {
+export function Ending({ locale }: { locale: Locale }) {
   return (
     <section id="contact" className="pt-24 lg:pt-40">
-      <div className="home-column flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <BlurInHeading className="home-headline max-w-lg">
+      <div className="site-column flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <BlurInHeading className="site-headline max-w-lg">
           Tell us who you’re building for.
         </BlurInHeading>
         <div className="grid justify-items-start gap-6 lg:w-90">
@@ -23,9 +24,7 @@ export function Ending() {
             The people you meet are the people who build it. There are five of us, one for each part
             of the job.
           </p>
-          <Button size="lg" nativeButton={false} render={<a href={bookingLink} />}>
-            Book a call
-          </Button>
+          <BookingButton locale={locale} size="lg" />
         </div>
       </div>
 

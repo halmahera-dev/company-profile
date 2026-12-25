@@ -1,0 +1,90 @@
+.crew {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-top: 101px;
+  padding-inline: var(--site-margin);
+}
+
+.crew-horizon {
+  position: absolute;
+  top: 296px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+.crew-member {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.crew-member img {
+  width: 96px;
+  height: 200px;
+  translate: 0 var(--drop);
+}
+
+html:not(.dark) .crew-member img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.crew-member p {
+  margin-top: 99px;
+}
+
+.crew {
+  --outer-drop: clamp(4px, 34px - 1.4vw, 17px);
+}
+
+.crew-member:nth-of-type(1),
+.crew-member:nth-of-type(5) {
+  --drop: var(--outer-drop);
+}
+
+.crew-member:nth-of-type(2),
+.crew-member:nth-of-type(4) {
+  --drop: calc(var(--outer-drop) / 4);
+}
+
+@media (max-width: 1000px) {
+  .crew {
+    padding-inline: 0;
+  }
+
+  .crew-horizon {
+    object-fit: cover;
+  }
+
+  .crew-member:nth-of-type(1),
+  .crew-member:nth-of-type(5) {
+    --drop: 4px;
+  }
+
+  .crew-member:nth-of-type(2),
+  .crew-member:nth-of-type(4) {
+    --drop: 1px;
+  }
+}
+
+@media (max-width: 639px) {
+  .crew {
+    padding-top: 64px;
+    padding-inline: 8px;
+  }
+
+  .crew-horizon {
+    top: 180px;
+  }
+
+  .crew-member img {
+    width: 58px;
+    height: 121px;
+  }
+
+  .crew-member p {
+    margin-top: 48px;
+  }
+}

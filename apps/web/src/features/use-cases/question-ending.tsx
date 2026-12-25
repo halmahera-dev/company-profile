@@ -1,19 +1,16 @@
-import { Button } from "@halmahera/ui/components/button";
-
 import { BlurInHeading } from "@/components/blur-in-heading";
-import { bookingLink } from "@/features/home/links";
+import { BookingButton } from "@/components/booking-button";
+import { type Locale } from "@/i18n/locales";
 
-export function QuestionEnding() {
+export function QuestionEnding({ locale }: { locale: Locale }) {
   return (
     <section id="contact" className="pt-20 text-center lg:pt-30">
-      <div className="home-column grid justify-items-center">
-        <BlurInHeading className="home-headline">Tell us your question.</BlurInHeading>
+      <div className="site-column grid justify-items-center">
+        <BlurInHeading className="site-headline">Tell us your question.</BlurInHeading>
         <p className="mt-3.5 mb-7 text-muted-foreground">
           We’ll show you what we would build first.
         </p>
-        <Button nativeButton={false} render={<a href={bookingLink} />}>
-          Book a call
-        </Button>
+        <BookingButton locale={locale} />
       </div>
       <img
         src="/home/horizon.webp"

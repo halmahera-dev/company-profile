@@ -1,5 +1,7 @@
 "use client";
 
+import type { Route } from "next";
+
 import { Button } from "@halmahera/ui/components/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
@@ -8,9 +10,9 @@ import { flushSync } from "react-dom";
 
 import { BlurInHeading } from "@/components/blur-in-heading";
 import { LetterPhoto } from "@/features/use-cases/letter-photo";
+import { SystemTitle, systems } from "@/features/use-cases/system-diagrams";
 import { type Photo, useCases } from "@/features/use-cases/use-cases";
 
-import { SystemTitle, systems } from "./system-diagrams";
 import "./use-cases.css";
 
 const industries = Object.values(useCases);
@@ -90,7 +92,7 @@ function IndustryTabs({
 }
 
 /** The old photo stays below the new one until the new one is fully visible. */
-export function UseCases() {
+export function UseCases({ useCasesLink }: { useCasesLink: Route }) {
   const [view, setView] = useState<{ selected: number; previous?: number; isAnimated: boolean }>({
     selected: 0,
     isAnimated: false,
@@ -107,11 +109,11 @@ export function UseCases() {
   }
 
   return (
-    <section id="work" className="home-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:py-32">
+    <section id="work" className="site-column grid gap-6 pt-20 pb-24 sm:gap-8 lg:py-32">
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-        <BlurInHeading className="home-headline">See what we can build for you.</BlurInHeading>
+        <BlurInHeading className="site-headline">See what we can build for you.</BlurInHeading>
         <div className="-ml-3.5 sm:ml-0">
-          <Button variant="link" nativeButton={false} render={<Link href="/use-cases" />}>
+          <Button variant="link" nativeButton={false} render={<Link href={useCasesLink} />}>
             Read use cases
           </Button>
         </div>

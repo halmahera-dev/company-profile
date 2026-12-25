@@ -277,7 +277,7 @@ Rules:
 
 Build these from tokens and components only.
 
-- **Floating navbar.** `rounded-full glass`. Ghost links. One ink CTA on the end. An item with a panel opens on hover, and the open panel moves to the next item when the cursor does. The home page navbar is in `apps/web/src/features/home/home-header.tsx`.
+- **Floating navbar.** `rounded-full glass`. Ghost links. One ink CTA on the end. An item with a panel opens on hover, and the open panel moves to the next item when the cursor does. The home page navbar is in `apps/web/src/features/site/site-header.tsx`.
 - **Pricing card.** `Card`, a `type-headline` price, a destructive badge for a short offer, a feature list with rose check icons, a full-width primary button, and a full-width secondary button.
 - **Testimonials.** A two-tone `type-headline` (ink line, then `text-muted-foreground`). One `bg-card` card and one `bg-primary` card. Five rose stars, the quote, then an avatar and a name.
 - **Sunken panel with media cards.** `rounded-4xl bg-surface-raised shadow-inset`, then the media card pattern from section 4. Horizontal scroll on small screens.

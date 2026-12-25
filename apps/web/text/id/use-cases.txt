@@ -1,0 +1,49 @@
+title: Use cases · Halmahera
+description: Questions that government, hospitals, freight, distributors and exporters hear every day, and how we would solve each one.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Find the question you hear every day.
+Choose a question to read how we would solve it. We made these examples to show what we can build. They are not our clients’ stories.
+Government
+“When will someone fix this road?”
+Handle a hundred reports about one broken road together.
+Read
+Hospitals
+“Why did our claim come back?”
+Stop sending claims with missing records.
+Read
+Freight
+“Where is my container?”
+Let your customers track their container without calling you.
+Read
+Distributors
+“Does this shop still owe us?”
+Know who still owes you before you send more stock.
+Read
+Exporters
+“Which farms is this batch from?”
+Show your buyer the farms behind each batch.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Jadwalkan diskusi
+aria-label: Kaki halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap
