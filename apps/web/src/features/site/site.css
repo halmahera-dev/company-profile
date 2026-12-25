@@ -92,6 +92,16 @@
   }
 }
 
+@media (max-width: 359px) {
+  .site-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 .menu-lines {
   position: relative;
   width: 14px;

@@ -68,7 +68,7 @@ export function SiteHeader({
         className="flex items-center gap-2 px-3 text-sm font-semibold"
       >
         <Mark className="size-5" />
-        Halmahera
+        <span className="site-name">Halmahera</span>
       </Link>
       <MainMenu items={items} label={labels.mainMenu} />
       <div className="flex items-center gap-1 border-l pl-1 max-md:hidden">

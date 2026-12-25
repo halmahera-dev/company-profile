@@ -2,12 +2,12 @@ import type { en, IntroPart } from "./en";
 
 const intro: IntroPart[] = [
   { text: "Kami menggarap setiap detail untuk " },
-  { icon: "person", besideIcon: "orang", text: " yang memakainya" },
+  { icon: "person", besideIcon: "pemakainya", text: "" },
   { text: ", membuatnya " },
   { icon: "bolt", besideIcon: "cepat", text: "" },
   { text: ", dan mengarahkannya ke " },
   { icon: "star", besideIcon: "satu", text: " angka" },
-  { text: " yang paling penting bagi bisnis Anda." },
+  { text: " terpenting bisnis Anda." },
 ];
 
 export const id: typeof en = {
@@ -23,22 +23,22 @@ export const id: typeof en = {
     things: {
       design: {
         name: "Desain",
-        body: "Kami memperhatikan setiap detail karena orang bisa merasakannya.",
+        body: "Kami peduli pada setiap detail karena orang merasakannya.",
         note: "",
       },
       software: {
         name: "Software",
-        body: "Kami membangunnya dengan teliti dan membuat semuanya berjalan cepat.",
+        body: "Kami membangun dengan teliti dan mengoptimalkan semuanya.",
         note: "",
       },
       business: {
         name: "Bisnis",
-        body: "Kami mengarahkan setiap layar ke angka yang paling penting bagi Anda.",
+        body: "Kami mengarahkan setiap layar ke angka terpenting Anda.",
         note: "Angka-angka ini hanya contoh.",
       },
       intelligence: {
         name: "Kecerdasan",
-        body: "Kami menyediakan AI terdepan dengan biaya yang jauh lebih rendah.",
+        body: "Kami sediakan AI terdepan dengan biaya jauh lebih rendah.",
         note: "",
       },
     },

@@ -244,15 +244,40 @@ async function checkOnScreen(browser, url, route, [screenName, viewport]) {
     }
   }
 
+  if (isHome(route)) await checkStoryLines(page, route);
   if (screenName === "phone") {
     await page.setViewportSize({ width: narrowestWidth, height: viewport.height });
+    if (isHome(route)) await checkStoryLines(page, route);
     const extraWidth = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
+    const isHeaderFull = await page.evaluate(() => {
+      const header = document.querySelector(".site-header");
+      return header.scrollWidth > header.clientWidth;
+    });
+    if (isHeaderFull) report(route, `the header is too narrow at ${narrowestWidth} px`);
     if (extraWidth > 0)
       report(route, `scrolls sideways by ${extraWidth} px at ${narrowestWidth} px`);
   }
   await context.close();
+}
+
+/** The hero title and the descriptions have two lines at most. On phones the hero description may be longer. */
+async function checkStoryLines(page, route) {
+  const longTexts = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        innerWidth < 640
+          ? ".story-copy h1, .story-body"
+          : ".story-copy h1, .story-body, .story-intro",
+      ),
+    ]
+      .filter((text) => text.offsetHeight > 2.5 * parseFloat(getComputedStyle(text).lineHeight))
+      .map((text) => text.textContent),
+  );
+  for (const text of longTexts) {
+    report(route, `"${text}" has more than two lines at ${page.viewportSize().width} px`);
+  }
 }
 
 async function checkMissingPage(url, route) {

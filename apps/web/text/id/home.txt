@@ -12,7 +12,7 @@ aria-label: Utama
 aria-label: Menu
 aria-label: Pembuka, lalu empat hal yang menjadi fokus kami
 Kami membuat software yang nyaman dipakai.
-Kami menggarap setiap detail untuk orang yang memakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang paling penting bagi bisnis Anda.
+Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka terpenting bisnis Anda.
 Jadwalkan diskusi
 Lihat contoh kasus
 alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan
@@ -23,14 +23,14 @@ alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehar
 Angka terpenting1.284pesanan ulang per minggu
 Kami fokus pada empat hal.
 Desain
-Kami memperhatikan setiap detail karena orang bisa merasakannya.
+Kami peduli pada setiap detail karena orang merasakannya.
 Software
-Kami membangunnya dengan teliti dan membuat semuanya berjalan cepat.
+Kami membangun dengan teliti dan mengoptimalkan semuanya.
 Bisnis
-Kami mengarahkan setiap layar ke angka yang paling penting bagi Anda.
+Kami mengarahkan setiap layar ke angka terpenting Anda.
 Angka-angka ini hanya contoh.
 Kecerdasan
-Kami menyediakan AI terdepan dengan biaya yang jauh lebih rendah.
+Kami sediakan AI terdepan dengan biaya jauh lebih rendah.
 aria-label: Empat hal
 aria-label: Desain
 aria-label: Software
