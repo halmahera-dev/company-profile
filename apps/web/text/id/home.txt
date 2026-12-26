@@ -1,0 +1,81 @@
+title: Halmahera · Software yang nyaman dipakai
+description: Halmahera adalah studio software di Indonesia. Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka yang paling penting bagi bisnis Anda.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+aria-label: Pembuka, lalu empat hal yang menjadi fokus kami
+Kami membuat software yang nyaman dipakai.
+Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkannya ke satu angka terpenting bisnis Anda.
+Jadwalkan diskusi
+Lihat contoh kasus
+alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan
+alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan
+alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal
+alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal
+9.200orang berkunjung
+1.150memesan pertama kali
+96%menerima tepat waktu
+Angka terpenting1.284pesanan ulang per minggu
+Kami fokus pada empat hal.
+Desain
+Kami peduli pada setiap detail karena orang merasakannya.
+Software
+Kami membangun dengan teliti dan mengoptimalkan semuanya.
+Bisnis
+Kami mengarahkan setiap layar ke angka terpenting Anda.
+Angka-angka ini hanya contoh.
+Kecerdasan
+Kami sediakan AI terdepan dengan biaya jauh lebih rendah.
+aria-label: Empat hal
+aria-label: Desain
+aria-label: Software
+aria-label: Bisnis
+aria-label: Kecerdasan
+Lihat apa yang bisa kami buat untuk Anda.
+Baca contoh kasus
+aria-label: Industri
+Pemerintah
+Rumah sakit
+Logistik
+Distributor
+Eksportir
+Sistem pemerintah
+Tim Anda yang memutuskan
+“Ada lubang besar dekat sekolah.”
+“Motor saya jatuh di jalan rusak itu.”
+“Jalan di samping sekolah rusak lagi.”
+97 laporan lagi98 laporan lagi
+Satu masalah
+AI mengelompokkan 100 laporan dan menyarankan siapa yang mengerjakannya
+Petugas Anda
+Menyetujui sebelum laporan dikirim
+Dinas PU
+Menerima satu laporan dan memperbaiki jalan
+Semua pelapor bisa memantau perbaikannya
+Ceritakan untuk siapa Anda membuat produk.
+Orang yang Anda temui adalah orang yang mengerjakannya. Kami berlima, satu orang untuk setiap bagian pekerjaan.
+Jadwalkan diskusi
+Produk dan bisnis
+Desain dan kode
+Riset
+AI dan software
+Data
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

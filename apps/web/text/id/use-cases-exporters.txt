@@ -1,0 +1,87 @@
+title: Lot ini dari kebun mana? · Halmahera
+description: Tunjukkan kebun asal setiap lot kepada pembeli Anda.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Kembali ke contoh kasus
+Eksportir
+“Lot ini dari kebun mana?”
+Indonesia adalah produsen kopi terbesar ketiga di dunia, dan sebagian besar kopinya berasal dari kebun kecil. Antara 1,7 dan 1,9 juta orang menanamnya, dan sebagian besar punya lahan kurang dari satu hektare [1]. Banyak kopi ini melewati pengepul dan pedagang setempat sebelum sampai ke eksportir. Karena itu, satu karung bisa berisi kopi dari banyak kebun.
+Cara membeli seperti ini sudah lama berjalan, tetapi pembeli di Eropa sekarang perlu tahu lebih banyak. Aturan baru Uni Eropa mewajibkan kopi berasal dari lahan yang hutannya tidak ditebang setelah 2020. Aturan ini berlaku untuk perusahaan besar dan menengah mulai 30 Desember 2026, dan untuk perusahaan yang lebih kecil mulai 30 Juni 2027 [2]. Pembeli harus punya lokasi setiap kebun asal kopi, dan kopi tanpa lokasi itu tidak boleh dijual di sana [1]. Kesulitan utamanya, kopi tercampur di perjalanan, dan nama kebunnya bisa hilang.
+Supaya lebih jelas, berikut contoh yang kami buat. Lot kopi 0412 berasal dari 24 kebun dan dibeli oleh empat pengepul. Pembeli Anda bertanya di mana kopi itu ditanam. Jika setiap pengepul memakai buku catatan, seseorang harus menelepon keempatnya dan mencocokkan catatan mereka. Jika setiap pembelian disimpan bersama nama kebunnya, jawabannya sudah ada.
+aria-label: Contoh: Lot kopi 0412
+Lot kopi 0412
+24 kebun
+aria-label: Kebun 1
+aria-label: Kebun 2
+aria-label: Kebun 3
+aria-label: Kebun 4
+aria-label: Kebun 5
+aria-label: Kebun 6
+aria-label: Kebun 7
+aria-label: Kebun 8
+aria-label: Kebun 9
+aria-label: Kebun 10
+aria-label: Kebun 11
+aria-label: Kebun 12
+aria-label: Kebun 13
+aria-label: Kebun 14
+aria-label: Kebun 15
+aria-label: Kebun 16
+aria-label: Kebun 17
+aria-label: Kebun 18
+aria-label: Kebun 19
+aria-label: Kebun 20
+aria-label: Kebun 21
+aria-label: Kebun 22
+aria-label: Kebun 23
+aria-label: Kebun 24
+Kebun 07
+4,62° LU, 96,84° BT
+Kirim lokasi kebun
+Kebun 07, 4,62° LU, 96,84° BT
+Untuk menjawab pembeli, lokasi harus disimpan saat kopi dibeli. Pemerintah sudah mendaftarkan kebun kecil dan lokasinya. Namun, sampai Desember 2024 baru 10.985 petani kopi yang terdaftar, atau kurang dari 1% dari semuanya. Eksportir besar tidak menunggu dan membuat sistem sendiri untuk memetakan kebun mereka. Laporan yang sama menyebutkan bahwa eksportir yang lebih kecil mungkin belum sesiap itu, meskipun mereka mengenal petaninya dengan baik [1]. Bagi mereka, langkah ini masih perlu dikerjakan.
+Karena itu, kami akan membuat buku catatan digital yang sederhana untuk pengepul Anda. Mereka mencatat setiap pembelian di ponsel, dengan atau tanpa sinyal, dan setiap pembelian menyimpan lokasi kebunnya. Saat Anda membuat lot, sistem tahu kebun mana saja yang ada di dalamnya. Anda memeriksa lot itu dan mengirim lokasi kebun bersama kopinya. Pembeli lalu bisa melihat ke-24 lokasinya. Ini tidak membuktikan bahwa tidak ada hutan yang ditebang, tetapi pembeli jadi tahu tempat mana yang perlu diperiksa.
+Sistem eksportir
+Tim Anda yang memutuskan
+Lot kopi 0412
+Anda mengirim lokasi kebun bersama kopinya
+Pembeli Anda
+Bisa melihat lokasi 24 kebun itu
+Pengepul 1
+Pengepul 2
+Kebun 07, 4,62° LU, 96,84° BT
+Pengepul 3
+Pengepul 4
+Pengepul mencatat setiap pembelian di ponsel, dengan atau tanpa sinyal
+Untuk mulai, kami membutuhkan catatan pembelian satu pengepul dan satu pagi di tempat mereka membeli kopi.
+Sumber
+[1] European Forest Institute, “Preparedness check for the coffee and cocoa sectors in Indonesia”, November 2026.
+[2] Komisi Eropa, “Regulation on Deforestation-free Products”, dibaca pada 25 Desember 2026.
+Baca berikutnya
+Pemerintah
+“Kapan jalan ini diperbaiki?”
+Urus seratus laporan tentang satu jalan rusak sekaligus.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
+Jadwalkan diskusi
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

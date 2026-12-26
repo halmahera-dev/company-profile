@@ -6,13 +6,16 @@ The app is Next.js 16 on Bun, with React 19, Tailwind 4, and a shared UI package
 
 ## Pages
 
-| Route            | File                                      |
-| ---------------- | ----------------------------------------- |
-| `/`              | `apps/web/src/app/page.tsx`               |
-| `/team`          | `apps/web/src/app/team/page.tsx`          |
-| `/design-system` | `apps/web/src/app/design-system/page.tsx` |
+| Route             | File in `apps/web/src/app`          |
+| ----------------- | ----------------------------------- |
+| `/`               | `[lang]/page.tsx`                   |
+| `/use-cases`      | `[lang]/use-cases/page.tsx`         |
+| `/use-cases/[id]` | `[lang]/use-cases/[id]/page.tsx`    |
+| `/mark`           | `[lang]/mark/page.tsx`              |
+| `/design-system`  | `(internal)/design-system/page.tsx` |
+| `/og-source`      | `(internal)/og-source/page.tsx`     |
 
-The design-system page sets `robots` to `noindex`.
+The first four pages are in English, and in Indonesian under `/id`. `next.config.ts` leads an address without a prefix to the English page. `/og-source` is the source of the share pictures. Search engines skip `/design-system` and `/og-source`. `/team` redirects to `/#about`.
 
 ## Setup
 
@@ -27,19 +30,25 @@ Open [http://localhost:3001](http://localhost:3001).
 
 ## Scripts
 
-| Command                    | What it does                                                      |
-| -------------------------- | ----------------------------------------------------------------- |
-| `bun run dev`              | Start every package dev task. Today that is the site on port 3001 |
-| `bun run dev:web`          | Start the web package on port 3001                                |
-| `bun run build`            | Next.js production build                                          |
-| `bun run build:cloudflare` | OpenNext build for the Worker                                     |
-| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`               |
-| `bun run check-types`      | Typecheck every package                                           |
-| `bun run lint`             | Run Oxlint                                                        |
-| `bun run format:check`     | Report format issues and leave files unchanged                    |
-| `bun run check`            | Run Oxlint, then write formatting with Oxfmt                      |
+| Command                    | What it does                                                          |
+| -------------------------- | --------------------------------------------------------------------- |
+| `bun run dev`              | Start every package dev task. Today that is the site on port 3001     |
+| `bun run dev:web`          | Start the web package on port 3001                                    |
+| `bun run build`            | Next.js production build                                              |
+| `bun run build:cloudflare` | OpenNext build for the Worker                                         |
+| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`                   |
+| `bun run check-types`      | Typecheck every package                                               |
+| `bun run lint`             | Run Oxlint                                                            |
+| `bun run format:check`     | Report format issues and leave files unchanged                        |
+| `bun run check`            | Run Oxlint, then write formatting with Oxfmt                          |
+| `bun run test`             | Compare the numbers and sources of the English and Indonesian stories |
+| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`       |
 
 Run `bun run check` before you commit.
+
+Two scripts in `apps/web/scripts` draw pictures that contain words. Run `node scripts/build-pictures.mjs http://localhost:3001` from `apps/web` while the site runs, after a change to the share line or the freight pictures. `build-software-engine.mjs` builds the engine drawing of the home story.
+
+`bun run verify` fails when a page has an error, a wrong heading or language link, sideways scroll, too many scripts, Indonesian text that is still English, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
 
 The pre-commit hook runs `bunx lint-staged`. On staged JavaScript and TypeScript it writes formatting and runs Oxlint. On staged JSON, CSS, HTML, Markdown, and YAML it writes formatting.
 
@@ -52,8 +61,7 @@ halmahera/
 ├── packages/
 │   ├── ui/           # Shared components and styles
 │   └── config/       # Shared TypeScript config
-├── docs/             # Site outline and hero spec
-└── patches/          # OpenNext 1.20.10 patch
+└── plans/            # Plans for work in progress
 ```
 
 | Path                                 | Purpose                                                                        |
@@ -100,27 +108,9 @@ Web deploys to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudf
 - CI auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 - Deploy: `bun run deploy`
 
-## OpenNext patch
-
-**Symptom.** Every server-rendered page on the Worker returns error 1101.
-
-**Cause.** Next.js 16.4 writes `.next/server/preview-props.json`. `@opennextjs/cloudflare` 1.20.10 leaves that file out of the Worker.
-
-**What this repo does.** `patches/@opennextjs%2Fcloudflare@1.20.10.patch` adds `preview-props` to the copy list. `patchedDependencies` in the root `package.json` applies it. The lockfile installs 1.20.10. Bun applies the patch only to that exact version.
-
-`@opennextjs/cloudflare` 1.20.12 includes the same fix. To drop the local patch:
-
-1. Bump `@opennextjs/cloudflare` in `apps/web/package.json` to 1.20.12 or newer.
-2. Delete the `patchedDependencies` entry in the root `package.json` and the file in `patches/`.
-3. Run `bun install`.
-4. In `apps/web`, run `bunx opennextjs-cloudflare build`, then `bunx wrangler dev`. The home page must return 200.
-
-A version bump that skips step 2 leaves a stale `patchedDependencies` entry.
-
 ## Related docs
 
-- [docs/site-outline.md](docs/site-outline.md)
-- [docs/hero-spec.md](docs/hero-spec.md)
-- [design.md](design.md)
+- [design.md](design.md): design language
+- [plans/i18n-and-agent-ready.md](plans/i18n-and-agent-ready.md): plan for the Indonesian site
 
-Last reviewed: 21 October 2026.
+Last reviewed: 26 December 2026.

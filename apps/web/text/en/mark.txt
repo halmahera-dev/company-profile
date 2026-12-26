@@ -1,0 +1,27 @@
+title: Mark · Halmahera
+description: The Halmahera mark. A letter H, one ring, and a small planet.
+Halmahera
+aria-label: Main
+Services
+Use cases
+About
+aria-label: ID, baca dalam Bahasa Indonesia
+ID
+Book a call
+aria-label: Main
+aria-label: Menu
+The mark
+The Halmahera mark is a letter H. A thin ring goes around it. A small planet sits on the ring.
+aria-label: The Halmahera mark. A letter H stands in a ring. A small planet sits on the ring.
+aria-label: Footer
+Design
+Software
+Business
+Intelligence
+Use cases
+GitHub
+support@halmahera.site
+aria-label: Theme
+aria-label: System theme
+aria-label: Light theme
+aria-label: Dark theme

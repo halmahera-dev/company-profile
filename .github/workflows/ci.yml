@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -17,7 +20,21 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run check-types
+      - run: bun run test
       - run: bun run build:cloudflare
+      - run: bunx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Verify the Worker
+        working-directory: apps/web
+        run: |
+          bunx wrangler dev --port 8787 &
+          bun run verify --url http://localhost:8787
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-pictures
+          path: apps/web/.verify
+          include-hidden-files: true
 
   deploy:
     needs: check

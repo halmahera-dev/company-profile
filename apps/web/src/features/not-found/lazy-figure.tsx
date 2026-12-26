@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-/*
+/**
  * Next.js sends the not-found page inside every page. Loading the drawing lazily keeps it out of them.
  * It is drawn only in the browser, because browsers round its shapes differently from the server.
  * The empty box has the size of the drawing in view.ts. Importing that file would load drawing code on every page.

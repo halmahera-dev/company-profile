@@ -1,8 +1,8 @@
 import { cameraOf, iso, pathOf } from "./iso-kit";
 
-const TAU = Math.PI * 2;
-const LIGHT_UP = 1.2;
-const BANDS = [0, 0.2, 0.42, 0.62];
+const tau = Math.PI * 2;
+const lightUp = 1.2;
+const bands = [0, 0.2, 0.42, 0.62];
 
 export function dot3(a, b) {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -37,7 +37,7 @@ export function viewOf(P) {
 
 export function lightOf(P) {
   const { sinA, cosA } = cameraOf(P);
-  return unit3([-sinA, cosA, LIGHT_UP]);
+  return unit3([-sinA, cosA, lightUp]);
 }
 
 export function scaleOf(P) {
@@ -46,7 +46,7 @@ export function scaleOf(P) {
 
 export function bandOf(score) {
   let tone = 0;
-  while (tone < BANDS.length && score >= BANDS[tone]) tone++;
+  while (tone < bands.length && score >= bands[tone]) tone++;
   return tone;
 }
 
@@ -177,7 +177,7 @@ export function stepsFor(radius, least = 16, most = 112, scale = 0) {
     least,
     Math.min(
       most,
-      scale ? Math.ceil((TAU * radius * scale) / 3) : Math.round((radius * 1.3) / 4) * 4,
+      scale ? Math.ceil((tau * radius * scale) / 3) : Math.round((radius * 1.3) / 4) * 4,
     ),
   );
 }
@@ -212,7 +212,7 @@ function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
     }
   }
   if (Math.abs(nr) > 1e-9) {
-    for (const threshold of BANDS) {
+    for (const threshold of bands) {
       const c = (threshold - na * light.a) / (nr * light.flat);
       if (c > -1 && c < 1) {
         const d = Math.acos(c);
@@ -221,7 +221,7 @@ function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
     }
   }
   function wrap(angle) {
-    return ((angle % TAU) + TAU) % TAU;
+    return ((angle % tau) + tau) % tau;
   }
   const sorted = [...new Set(cuts.map((angle) => Math.round(wrap(angle) * 1e9) / 1e9))].sort(
     (a, b) => a - b,
@@ -233,10 +233,10 @@ function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
   }
   if (!sorted.length) {
     const tone = label(0);
-    return tone < 0 ? [] : [{ tone, from: 0, to: TAU, full: true }];
+    return tone < 0 ? [] : [{ tone, from: 0, to: tau, full: true }];
   }
   const arcs = sorted.map((from, index) => {
-    const to = index + 1 < sorted.length ? sorted[index + 1] : sorted[0] + TAU;
+    const to = index + 1 < sorted.length ? sorted[index + 1] : sorted[0] + tau;
     return { tone: label((from + to) / 2), from, to };
   });
   const merged = [];
@@ -248,10 +248,10 @@ function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
   if (
     merged.length > 1 &&
     merged[0].tone === merged[merged.length - 1].tone &&
-    Math.abs(merged[merged.length - 1].to - TAU - merged[0].from) < 1e-9
+    Math.abs(merged[merged.length - 1].to - tau - merged[0].from) < 1e-9
   ) {
     const last = merged.pop();
-    merged[0].from = last.from - TAU;
+    merged[0].from = last.from - tau;
   }
   return merged.filter((arc) => arc.tone >= 0);
 }
@@ -429,7 +429,7 @@ function smoothRows(
     );
   }
   const buckets = [[], [], [], [], []];
-  const fine = TAU / Math.max(24, Math.min(192, steps * 1.5));
+  const fine = tau / Math.max(24, Math.min(192, steps * 1.5));
   function arcPoints(i, u, from, to) {
     const count = Math.max(1, Math.ceil((to - from) / fine));
     return Array.from({ length: count + 1 }, (_, index) =>
@@ -438,7 +438,7 @@ function smoothRows(
   }
   function centreOf(arc, reference) {
     let mid = (arc.from + arc.to) / 2 - reference;
-    mid = ((mid % TAU) + TAU) % TAU;
+    mid = ((mid % tau) + tau) % tau;
     return mid;
   }
   function levelOf(i, u) {
@@ -462,12 +462,12 @@ function smoothRows(
     const out = { ...arc };
     const centre = (reference.from + reference.to) / 2;
     while ((out.from + out.to) / 2 - centre > Math.PI) {
-      out.from -= TAU;
-      out.to -= TAU;
+      out.from -= tau;
+      out.to -= tau;
     }
     while (centre - (out.from + out.to) / 2 > Math.PI) {
-      out.from += TAU;
-      out.to += TAU;
+      out.from += tau;
+      out.to += tau;
     }
     return out;
   }
@@ -621,14 +621,14 @@ function surfaceOf(side, F, P, rims, { samples = 96, slope = null } = {}) {
     return angleToward(F, sub3(point, add3(F.o, mul3(F.a, dot3(sub3(point, F.o), F.a)))));
   }
   function wrap(angle) {
-    return ((angle % TAU) + TAU) % TAU;
+    return ((angle % tau) + tau) % tau;
   }
   function arc(s, r, from, to, through) {
     let sweep = wrap(to - from);
-    if (wrap(through - from) > sweep) sweep -= TAU;
+    if (wrap(through - from) > sweep) sweep -= tau;
     const count = Math.max(
       4,
-      Math.ceil(Math.abs(sweep) / (TAU / 96)),
+      Math.ceil(Math.abs(sweep) / (tau / 96)),
       Math.ceil((Math.abs(sweep) * r * scaleOf(P)) / 1.5),
     );
     return Array.from({ length: count + 1 }, (_, index) =>
@@ -653,8 +653,8 @@ function surfaceOf(side, F, P, rims, { samples = 96, slope = null } = {}) {
     keepFirst ? pathOf(bottomArc) : "",
   ].join("");
   const hull = hullOf([
-    ...arc(s0, r0, 0, TAU - 1e-6, Math.PI),
-    ...arc(s1, r1, 0, TAU - 1e-6, Math.PI),
+    ...arc(s0, r0, 0, tau - 1e-6, Math.PI),
+    ...arc(s1, r1, 0, tau - 1e-6, Math.PI),
     ...L,
     ...R,
   ]);
@@ -707,12 +707,12 @@ export function lathe(
   const n = steps;
   const m = meridian.length;
   const rings = meridian.map(([s, r]) =>
-    Array.from({ length: n }, (_, j) => iso(pointOf(F, s, r, (j / n) * TAU), P)),
+    Array.from({ length: n }, (_, j) => iso(pointOf(F, s, r, (j / n) * tau), P)),
   );
   const midC = [];
   const midS = [];
   for (let j = 0; j < n; j++) {
-    const t = ((j + 0.5) / n) * TAU;
+    const t = ((j + 0.5) / n) * tau;
     midC.push(Math.cos(t));
     midS.push(Math.sin(t));
   }
@@ -773,9 +773,9 @@ export function lathe(
     if (lo >= hi - 1e-9) return [];
     const near = Math.acos(Math.min(1, hi));
     const far = Math.acos(Math.max(-1, lo));
-    if (hi >= 1 && lo <= -1) return [[phi, phi + TAU]];
+    if (hi >= 1 && lo <= -1) return [[phi, phi + tau]];
     if (hi >= 1) return [[phi - far, phi + far]];
-    if (lo <= -1) return [[phi + near, phi + TAU - near]];
+    if (lo <= -1) return [[phi + near, phi + tau - near]];
     return [
       [phi + near, phi + far],
       [phi - far, phi - near],
@@ -873,12 +873,12 @@ export function outlineOf(
     outline = surface.outline;
   } else if (fill === "hull" || fill === "auto" || fill === "surface") {
     const most = Math.max(...shape.map(([, r]) => r));
-    const around = Math.min(320, Math.max(n, Math.ceil((TAU * most * scaleOf(P)) / 1.5)));
+    const around = Math.min(320, Math.max(n, Math.ceil((tau * most * scaleOf(P)) / 1.5)));
     const tagged = [];
     shape.forEach(([s, r], index) => {
       for (let j = 0; j < around; j++)
         tagged.push({
-          p: iso(pointOf(F, s, r, (j / around) * TAU), P),
+          p: iso(pointOf(F, s, r, (j / around) * tau), P),
           ring: index,
         });
     });
@@ -886,7 +886,7 @@ export function outlineOf(
     const holePath = hole
       ? pathOf(
           Array.from({ length: around }, (_, j) =>
-            iso(pointOf(F, hole[0], hole[1], (j / around) * TAU), P),
+            iso(pointOf(F, hole[0], hole[1], (j / around) * tau), P),
           ),
           true,
         )
@@ -961,7 +961,7 @@ export function saddleOf(F, a, start, s1, P, { steps = stepsFor(a, 24) } = {}) {
   const L = lightOf(P);
   const n = steps;
   function angle(j) {
-    return (j / n) * TAU;
+    return (j / n) * tau;
   }
   function fromRadius(t) {
     return saddleStart(start, a, t);
@@ -1077,8 +1077,8 @@ export function prismOf(F, polygon, s0, s1, P) {
 export function stadium(r0, r1, offset, steps = 32) {
   function circle(cx, r) {
     return Array.from({ length: steps }, (_, index) => [
-      cx + r * Math.cos((index / steps) * TAU),
-      r * Math.sin((index / steps) * TAU),
+      cx + r * Math.cos((index / steps) * tau),
+      r * Math.sin((index / steps) * tau),
     ]);
   }
   return hullOf([...circle(0, r0), ...circle(offset, r1)]);
@@ -1091,21 +1091,21 @@ export function sphereOf(centre, r, P, { steps = 48 } = {}) {
   function flat(p) {
     return iso(p, P);
   }
-  const rim = Array.from({ length: steps }, (_, index) => pointOf(F, 0, r, (index / steps) * TAU));
+  const rim = Array.from({ length: steps }, (_, index) => pointOf(F, 0, r, (index / steps) * tau));
   const outline = pathOf(rim.map(flat), true);
   function capOf(threshold) {
     const points = rim.filter((p) => dot3(sub3(p, centre), L) / r >= threshold).map(flat);
     const c = dot3(L, V);
-    const LF = frameAlong(add3(centre, mul3(L, r * threshold)), L);
+    const lightFrame = frameAlong(add3(centre, mul3(L, r * threshold)), L);
     const radius = r * Math.sqrt(Math.max(0, 1 - threshold * threshold));
     for (let index = 0; index < steps; index++) {
-      const p = pointOf(LF, 0, radius, (index / steps) * TAU);
+      const p = pointOf(lightFrame, 0, radius, (index / steps) * tau);
       if (dot3(sub3(p, centre), V) >= -1e-9) points.push(flat(p));
     }
     if (c > threshold) points.push(flat(add3(centre, mul3(V, r))));
     return points.length > 2 ? pathOf(hullOf(points), true) : "";
   }
-  const shades = [outline, capOf(BANDS[1]), capOf(BANDS[2]), capOf(BANDS[3])];
+  const shades = [outline, capOf(bands[1]), capOf(bands[2]), capOf(bands[3])];
   return {
     fill: outline,
     outline,
@@ -1339,7 +1339,7 @@ export function arcOf(
   s,
   r,
   P,
-  { slope = 0, steps = 0, least = 0.02, inward = false, from = 0, to = TAU, trim = 0.3 } = {},
+  { slope = 0, steps = 0, least = 0.02, inward = false, from = 0, to = tau, trim = 0.3 } = {},
 ) {
   const V = viewOf(P);
   const aV = dot3(F.a, V);
@@ -1348,20 +1348,20 @@ export function arcOf(
   const flat = Math.hypot(uV, vV);
   const phi = Math.atan2(vV, uV);
   const norm = Math.hypot(1, slope);
-  const full = Math.abs(to - from - TAU) < 1e-9;
+  const full = Math.abs(to - from - tau) < 1e-9;
   let visible;
   if (flat < 1e-9)
     visible = (inward ? (slope * aV) / norm > least : (-slope * aV) / norm > least)
-      ? [[phi, phi + TAU]]
+      ? [[phi, phi + tau]]
       : [];
   else if (inward) {
     const c = (slope * aV - least * norm) / flat;
     visible =
-      c <= -1 ? [] : c >= 1 ? [[phi, phi + TAU]] : [[phi + Math.acos(c), phi + TAU - Math.acos(c)]];
+      c <= -1 ? [] : c >= 1 ? [[phi, phi + tau]] : [[phi + Math.acos(c), phi + tau - Math.acos(c)]];
   } else {
     const c = (least * norm + slope * aV) / flat;
     visible =
-      c >= 1 ? [] : c <= -1 ? [[phi, phi + TAU]] : [[phi - Math.acos(c), phi + Math.acos(c)]];
+      c >= 1 ? [] : c <= -1 ? [[phi, phi + tau]] : [[phi - Math.acos(c), phi + Math.acos(c)]];
   }
   function at(t) {
     return iso(pointOf(F, s, r, t), P);
@@ -1374,17 +1374,17 @@ export function arcOf(
   function count(span) {
     return Math.max(
       2,
-      Math.ceil(((steps || stepsFor(r, 24, 112)) * span) / TAU),
+      Math.ceil(((steps || stepsFor(r, 24, 112)) * span) / tau),
       Math.ceil((span * r * scaleOf(P)) / 1.5),
     );
   }
   const out = [];
   for (const [a, b] of visible) {
-    if (b - a >= TAU - 1e-9 && full) {
-      const n = count(TAU);
+    if (b - a >= tau - 1e-9 && full) {
+      const n = count(tau);
       out.push(
         pathOf(
-          Array.from({ length: n }, (_, j) => at(from + (j / n) * TAU)),
+          Array.from({ length: n }, (_, j) => at(from + (j / n) * tau)),
           true,
         ),
       );
@@ -1393,8 +1393,8 @@ export function arcOf(
     const pieces = full ? [[a, b, true, true]] : [];
     if (!full)
       for (let turn = -2; turn <= 2; turn++) {
-        const lo = Math.max(a + turn * TAU, from);
-        const hi = Math.min(b + turn * TAU, to);
+        const lo = Math.max(a + turn * tau, from);
+        const hi = Math.min(b + turn * tau, to);
         if (hi - lo > 1e-6) pieces.push([lo, hi, lo > from + 1e-9, hi < to - 1e-9]);
       }
     for (const [lo, hi, limb0, limb1] of pieces) {
@@ -1413,7 +1413,7 @@ export function arcOf(
 export function circleOf(F, s, r, P, steps = 0) {
   const count = steps || stepsFor(r, 24, 112);
   return pathOf(
-    Array.from({ length: count }, (_, j) => iso(pointOf(F, s, r, (j / count) * TAU), P)),
+    Array.from({ length: count }, (_, j) => iso(pointOf(F, s, r, (j / count) * tau), P)),
     true,
   );
 }
@@ -1425,7 +1425,7 @@ export function spokesOf(
   r1,
   count,
   P,
-  { phase = 0, sweep = 0, from = 0, to = TAU } = {},
+  { phase = 0, sweep = 0, from = 0, to = tau } = {},
 ) {
   const lines = [];
   for (let index = 0; index < count; index++) {
@@ -1453,7 +1453,7 @@ export function ribsOf(
   const lines = [];
   const slope = (r1 - r) / (s1 - s0 || 1);
   for (let index = 0; index < count; index++) {
-    const t = phase + (index / count) * TAU;
+    const t = phase + (index / count) * tau;
     const radial = radialOf(F, t + twist / 2);
     const normal = unit3([
       radial[0] - slope * F.a[0],
@@ -1484,7 +1484,7 @@ export function rodOut(F, from, to, r, P, { stroke = 0, ...options } = {}) {
   const pad = 0.35 / scaleOf(P);
   function ring(s) {
     return Array.from({ length: 48 }, (_, index) =>
-      iso(pointOf(F, s, r + pad, (index / 48) * TAU), P),
+      iso(pointOf(F, s, r + pad, (index / 48) * tau), P),
     );
   }
   return {
@@ -1508,7 +1508,7 @@ export function dotsOf(
   const V = viewOf(P);
   const out = [];
   for (let index = 0; index < count; index++) {
-    const t = phase + (index / count) * TAU;
+    const t = phase + (index / count) * tau;
     let alpha = 1;
     if (!all) {
       const radial = radialOf(F, t);

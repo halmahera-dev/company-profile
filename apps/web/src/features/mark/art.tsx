@@ -1,30 +1,26 @@
 import "@/components/iso/iso.css";
 import { IsoFigure, Solid } from "@/components/iso/react/draw";
 
-import { LETTERS, NEAR_CLIP, PLANET, RING } from "./geometry";
-import { HEIGHT, WIDTH } from "./view";
+import { letters, nearClip, planet, ring } from "./geometry";
+import { height, width } from "./view";
 
-export function MarkFigure() {
+export function MarkFigure({ label }: { label: string }) {
   return (
     <div className="iso">
-      <IsoFigure
-        width={WIDTH}
-        height={HEIGHT}
-        label="The Halmahera mark. A letter H stands in a ring. A small planet sits on the ring."
-      >
+      <IsoFigure width={width} height={height} label={label}>
         <defs>
           <clipPath id="mark-near">
-            <polygon points={NEAR_CLIP} />
+            <polygon points={nearClip} />
           </clipPath>
         </defs>
-        <Solid paths={RING} tone="mid" />
-        {LETTERS.map(function renderLetter(part, index) {
+        <Solid paths={ring} tone="mid" />
+        {letters.map(function renderLetter(part, index) {
           return <Solid key={index} paths={part.paths} tone="hi" lit />;
         })}
         <g clipPath="url(#mark-near)">
-          <Solid paths={RING} tone="mid" />
+          <Solid paths={ring} tone="mid" />
         </g>
-        <Solid paths={PLANET} tone="hi" />
+        <Solid paths={planet} tone="hi" />
       </IsoFigure>
     </div>
   );

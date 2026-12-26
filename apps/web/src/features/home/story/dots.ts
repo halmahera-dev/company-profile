@@ -1,17 +1,17 @@
 import { clamp, mix, random, randomSpread, smooth } from "./math";
 
-/* Every scene is drawn in this space, then scaled to fit the stage. */
-export const SCENE_WIDTH = 720;
-export const SCENE_HEIGHT = 600;
-export const SCENE_CENTER = SCENE_WIDTH / 2;
+/** Every scene is drawn in this space, then scaled to fit the stage. */
+export const sceneWidth = 720;
+export const sceneHeight = 600;
+export const sceneCenter = sceneWidth / 2;
 
-/* One set of dots is shared by every scene, so each thing can turn into the next. */
-export const DOT_COUNT = 2600;
+/** One set of dots is shared by every scene, so each thing can turn into the next. */
+export const dotCount = 2600;
 
 export type Color = [number, number, number];
 
-const ROSE: Color = [255, 35, 87];
-const INDIGO: Color = [97, 95, 255];
+const rose: Color = [255, 35, 87];
+const indigo: Color = [97, 95, 255];
 
 interface Palette {
   ink: Color;
@@ -23,10 +23,10 @@ interface Palette {
 const nightPalette: Palette = {
   ink: [247, 248, 248],
   line: [208, 211, 217],
-  ramp: [INDIGO, ROSE],
+  ramp: [indigo, rose],
   isLight: false,
 };
-/* The ramp goes from --brand-far to --brand of the light theme, through purple, so the middle stays strong. */
+/** The ramp goes from --brand-far to --brand of the light theme, through purple, so the middle stays strong. */
 const dayPalette: Palette = {
   ink: [38, 37, 30],
   line: [107, 103, 93],
@@ -40,14 +40,14 @@ const dayPalette: Palette = {
   isLight: true,
 };
 
-/* Dots keep the colour they are made with, so choose the palette before making them. */
+/** Dots keep the colour they are made with, so choose the palette before making them. */
 export let palette = nightPalette;
 
 export function choosePalette(isLight: boolean) {
   palette = isLight ? dayPalette : nightPalette;
 }
 
-/* What a frame needs to know about the stage. Lengths ending in "px" are screen pixels, the rest are scene units. */
+/** What a frame needs to know about the stage. Lengths ending in "px" are screen pixels, the rest are scene units. */
 export interface View {
   widthPx: number;
   heightPx: number;
@@ -75,14 +75,14 @@ export interface Dot {
   color: Color;
   alpha: number;
   place?: (out: Placement, time: number, view: View) => void;
-  /* A dot of a picture stands where that picture stands. x and y are shares of its size. */
+  /** A dot of a picture stands where that picture stands. x and y are shares of its size. */
   layer?: LayerName;
   isPerson?: boolean;
 }
 
 export interface Cloud {
   dots: Dot[];
-  /* For pictures: the size of one dot, as a share of the picture's width. */
+  /** For pictures: the size of one dot, as a share of the picture's width. */
   cell: number;
 }
 
@@ -94,7 +94,7 @@ export function mixColor(from: Color, to: Color, share: number): Color {
   return [mix(from[0], to[0], share), mix(from[1], to[1], share), mix(from[2], to[2], share)];
 }
 
-/* 0 is the indigo end, 1 is the rose end. */
+/** 0 is the indigo end, 1 is the rose end. */
 export function rampColor(share: number): Color {
   const { ramp } = palette;
   const position = clamp(share, 0, 1) * (ramp.length - 1);
@@ -102,7 +102,7 @@ export function rampColor(share: number): Color {
   return mixColor(ramp[start], ramp[start + 1], position - start);
 }
 
-/* Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
+/** Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
 function litColor(shadow: number) {
   return rampColor(1 - shadow);
 }
@@ -118,26 +118,27 @@ export function litBall(x: number, y: number, shadowStrength = 1): Color {
   return mixColor(color, [255, 255, 255], shine).map((channel) => channel * shade) as Color;
 }
 
-/* The ground turns from indigo to rose, from left (-1) to right (1). */
+/** The ground turns from indigo to rose, from left (-1) to right (1). */
 export function groundColor(across: number) {
   return litColor(0.9 * smooth((-across - 0.12) / 1.05));
 }
 
 export function glowColors() {
   return [
-    { color: ROSE, shift: 0.3 },
-    { color: INDIGO, shift: -0.3 },
+    { color: rose, shift: 0.3 },
+    { color: indigo, shift: -0.3 },
   ];
 }
 
 export function fillCloud(dots: Dot[], makeDot: () => Dot, cell = 0): Cloud {
-  const filled = dots.slice(0, DOT_COUNT);
-  while (filled.length < DOT_COUNT) filled.push(makeDot());
+  const filled = dots.slice(0, dotCount);
+  while (filled.length < dotCount) filled.push(makeDot());
   return { dots: filled, cell };
 }
 
-export const HORIZON_Y = 488;
+export const horizonY = 488;
 
+/** On a light page the ground is made of blocks instead, so these dots stay hidden. */
 export function makeGroundDot(): Dot {
   const across = random() * 2 - 1;
   const depth = random() ** 1.9;
@@ -146,15 +147,15 @@ export function makeGroundDot(): Dot {
     y: 0,
     size: 2,
     color: groundColor(across),
-    // On a light page the ground is made of blocks instead.
     alpha: palette.isLight ? 0 : (0.95 * (1 - depth) ** 2 + 0.05) * (1 - 0.6 * across * across),
     place(out, _time, view) {
-      out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
-      out.y = HORIZON_Y + 58 * across * across + depth * 110;
+      out.x = sceneCenter + across * view.halfWidth * 1.28;
+      out.y = horizonY + 58 * across * across + depth * 110;
     },
   };
 }
 
+/** Dark stars on a light page look like dust, so they stay hidden there. */
 function makeSkyDot(): Dot {
   const across = random() * 2 - 1;
   const down = random();
@@ -163,17 +164,16 @@ function makeSkyDot(): Dot {
     y: 0,
     size: 2,
     color: palette.ink,
-    // Dark stars on a light page look like dust.
     alpha: palette.isLight ? 0 : 0.05 + 0.25 * random() ** 2,
     place(out, _time, view) {
-      out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
-      out.y = SCENE_HEIGHT / 2 + (down - 0.5) * view.height;
+      out.x = sceneCenter + across * view.halfWidth * 1.28;
+      out.y = sceneHeight / 2 + (down - 0.5) * view.height;
     },
   };
 }
 
-/* The person of the first scene. Each block of the figure is nine dots. */
-export const PERSON = [
+/** The person of the first scene. Each block of the figure is nine dots. */
+export const adultShape = [
   ".###.",
   ".###.",
   ".....",
@@ -187,23 +187,23 @@ export const PERSON = [
   ".#.#.",
 ];
 
-export const WAVE_REST_ANGLE = -1.02;
+export const waveRestAngle = -1.02;
 
-/* The arm waves around the shoulder, and the wave settles after 2.6 seconds. */
+/** The arm waves around the shoulder, and the wave settles after 2.6 seconds. */
 export function waveAngle(time: number) {
   const settled = Math.min(1, time / 2.6);
-  return WAVE_REST_ANGLE + Math.sin(time * 7) * 0.34 * (1 - settled * settled);
+  return waveRestAngle + Math.sin(time * 7) * 0.34 * (1 - settled * settled);
 }
 
 export function makePersonCloud(): Cloud {
   const pitch = 10;
   const block = pitch * 3;
-  const left = SCENE_CENTER - (5 * block) / 2;
-  const top = HORIZON_Y - PERSON.length * block + 2;
+  const left = sceneCenter - (5 * block) / 2;
+  const top = horizonY - adultShape.length * block + 2;
   const dots: Dot[] = [];
   const base = { size: 8, color: palette.ink, alpha: 1, isPerson: true };
 
-  PERSON.forEach(function addRow(row, rowIndex) {
+  adultShape.forEach(function addRow(row, rowIndex) {
     [...row].forEach(function addBlock(cell, columnIndex) {
       if (cell !== "#") return;
       for (let a = 0; a < 3; a++) {
@@ -227,9 +227,8 @@ export function makePersonCloud(): Cloud {
         x: shoulderX + along * pitch * 0.4,
         y: shoulderY - along * pitch,
         place(out, time) {
-          // Whole rows only, so the arm never tears.
-          const shift = Math.round(-along / Math.tan(waveAngle(time)));
-          out.x = shoulderX + (shift + across - 1) * pitch;
+          const wholeRowShift = Math.round(-along / Math.tan(waveAngle(time)));
+          out.x = shoulderX + (wholeRowShift + across - 1) * pitch;
           out.y = shoulderY + (1 - along) * pitch;
         },
       });
@@ -238,9 +237,12 @@ export function makePersonCloud(): Cloud {
   return fillCloud(dots, makeGroundDot);
 }
 
-/* A slow galaxy with one lit heart. */
+/**
+ * A slow galaxy with one lit heart.
+ * On a light page, weak stars are small in place of see-through, and no star covers the heart.
+ */
 export function makeGalaxyCloud(): Cloud {
-  const centerY = SCENE_HEIGHT / 2;
+  const centerY = sceneHeight / 2;
   const pitch = 8;
   const armDots = 1070;
   const tiltCos = Math.cos(-0.2);
@@ -251,7 +253,7 @@ export function makeGalaxyCloud(): Cloud {
     for (let row = -3; row <= 3; row++) {
       if (column * column + row * row > 10) continue;
       dots.push({
-        x: SCENE_CENTER + column * pitch,
+        x: sceneCenter + column * pitch,
         y: centerY + row * pitch,
         size: 7,
         color: litBall((column * pitch) / 28, (row * pitch) / 28),
@@ -273,7 +275,6 @@ export function makeGalaxyCloud(): Cloud {
     dots.push({
       x: 0,
       y: 0,
-      // A weak star is see-through in the dark, and small on a light page.
       size: palette.isLight ? 4.2 * Math.sqrt(light) : 3,
       color: palette.ink,
       alpha: palette.isLight ? 1 : light,
@@ -281,11 +282,10 @@ export function makeGalaxyCloud(): Cloud {
         const angle = startAngle + time * 0.2;
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle) * 0.42;
-        out.x = SCENE_CENTER + x * tiltCos - y * tiltSin;
+        out.x = sceneCenter + x * tiltCos - y * tiltSin;
         out.y = centerY + x * tiltSin + y * tiltCos;
         if (palette.isLight) {
-          // Dark dots would cover the lit heart.
-          const fromHeart = Math.hypot(out.x - SCENE_CENTER, out.y - centerY);
+          const fromHeart = Math.hypot(out.x - sceneCenter, out.y - centerY);
           out.alpha = smooth((fromHeart - 38) / 6);
         }
       },
@@ -294,7 +294,10 @@ export function makeGalaxyCloud(): Cloud {
   return fillCloud(dots, makeSkyDot);
 }
 
-/* Reads a picture's colours once, so its dots can stand exactly where the real thing stands. */
+/**
+ * Reads a picture's colours once, so its dots can stand exactly where the real thing stands.
+ * Pixels that stand out count for more, or thin text would vanish into the page around it.
+ */
 export function makePictureCloud(
   image: HTMLImageElement,
   layer: LayerName,
@@ -320,7 +323,6 @@ export function makePictureCloud(
           const at = ((row * samples + sampleY) * canvas.width + column * samples + sampleX) * 4;
           const opacity = pixels[at + 3] / 255;
           const brightness = pixels[at] + pixels[at + 1] + pixels[at + 2];
-          // Pixels that stand out count for more, or thin text would vanish into the page around it.
           const contrast = palette.isLight ? 3 * 255 - brightness : brightness;
           const weight = (1 + contrast / 60) * opacity;
           sum[0] += pixels[at] * weight;
@@ -350,7 +352,7 @@ export function makePictureCloud(
     }
   }
 
-  if (cells.length > DOT_COUNT) cells.sort((a, b) => b.priority - a.priority);
+  if (cells.length > dotCount) cells.sort((a, b) => b.priority - a.priority);
   return fillCloud(
     cells.map((cell) => cell.dot),
     makeSkyDot,

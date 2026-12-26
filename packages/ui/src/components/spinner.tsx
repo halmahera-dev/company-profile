@@ -11,7 +11,7 @@ const ringSquares = [
   [0, 4],
 ] as const;
 
-/* Sizes that are a multiple of 11px stay sharp. */
+/** Sizes that are a multiple of 11px stay sharp. */
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <svg

@@ -163,7 +163,7 @@ Depth is a surface step plus a hairline. Flat panels do not cast a drop shadow.
 
 ## 7. Components
 
-Components are shadcn/ui on Base UI (style `base-luma`, set in `packages/ui/components.json`). Each one is a file in `packages/ui/src/components/<name>.tsx`. Add more with `bunx shadcn add <name>`, or copy from the `paddy` project, then restyle. ui-sdk stays only for custom primitives that shadcn and Base UI do not have, which today is `hold-button`.
+Components are shadcn/ui on Base UI (style `base-luma`, set in `packages/ui/components.json`). Each one is a file in `packages/ui/src/components/<name>.tsx`. Add more with `bunx shadcn add <name>`, or copy from the `paddy` project, then restyle. We are moving the components from Base UI to UI SDK (`@ui-sdk/react`), one at a time. `navigation-menu` is the first. When you move a component, replace its file and keep its styles on our tokens.
 
 The look lives in the component files, not in global tokens. Fills are flat. Solid buttons have a thin lit rim and a small shadow from the `--button-*` tokens.
 
@@ -278,7 +278,7 @@ Rules:
 
 Build these from tokens and components only.
 
-- **Floating navbar.** `rounded-full glass`. Ghost links. One ink CTA on the end.
+- **Floating navbar.** `rounded-full glass`. Ghost links. One ink CTA on the end. An item with a panel opens on hover, and the open panel moves to the next item when the cursor does. The home page navbar is in `apps/web/src/features/site/site-header.tsx`.
 - **Pricing card.** `Card`, a `type-headline` price, a destructive badge for a short offer, a feature list with rose check icons, a full-width primary button, and a full-width secondary button.
 - **Testimonials.** A two-tone `type-headline` (ink line, then `text-muted-foreground`). One `bg-card` card and one `bg-primary` card. Five rose stars, the quote, then an avatar and a name.
 - **Sunken panel with media cards.** `rounded-4xl bg-surface-raised shadow-inset`, then the media card pattern from section 4. Horizontal scroll on small screens.

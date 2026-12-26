@@ -3,13 +3,13 @@ import { smooth } from "./math";
 
 interface LightGround {
   pitch: number;
-  /* One column of blocks always stands here, so the ground does not slide under the chosen person. */
+  /** One column of blocks always stands here, so the ground does not slide under the chosen person. */
   focusX: number;
   alpha: number;
   edgeAt: (x: number) => number;
 }
 
-/* Thin or see-through colour looks weak on white, so the ground is solid blocks that shrink with depth. */
+/** Thin or see-through colour looks weak on white, so the ground is solid blocks that shrink with depth. */
 export function drawLightGround(
   context: CanvasRenderingContext2D,
   view: View,
@@ -42,12 +42,13 @@ export function drawLightGround(
   context.globalAlpha = 1;
 }
 
-const HALOS = [
+const halos = [
   { share: 0.08, shift: -0.26, size: 1.2, strength: 0.15 },
   { share: 1, shift: 0.26, size: 1.2, strength: 0.15 },
   { share: 0.72, shift: 0, size: 0.75, strength: 0.12 },
 ];
 
+/** Each halo fades in many small steps on a bell curve, so it has no visible edge. */
 export function drawLightGlow(
   context: CanvasRenderingContext2D,
   view: View,
@@ -61,13 +62,12 @@ export function drawLightGlow(
   const rim = Math.exp(-falloff);
   context.globalAlpha = alpha;
 
-  for (const { share, shift, size, strength } of HALOS) {
+  for (const { share, shift, size, strength } of halos) {
     const centerX = (x + shift * radius) * view.pixelRatio;
     const centerY = (y + shift * radius) * view.pixelRatio;
     const reach = radius * size * view.pixelRatio;
     const color = rampColor(share).map(Math.round);
     const halo = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, reach);
-    // Many small steps on a bell curve, so the halo has no visible edge.
     for (let step = 0; step <= steps; step++) {
       const distance = step / steps;
       const light = (Math.exp(-falloff * distance ** 2) - rim) / (1 - rim);

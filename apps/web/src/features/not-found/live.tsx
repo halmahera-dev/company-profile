@@ -5,13 +5,13 @@ import * as React from "react";
 import { IsoFigure } from "@/components/iso/react/draw";
 import { follow, useInView, useLoop, useStillness } from "@/components/iso/react/live";
 import { barSvg, itemsAt, knobPointerSvg, shiftTo } from "@/features/not-found/frame";
-import { ARMS, angleOf, MASTER_RATE } from "@/features/not-found/orrery";
-import { HEIGHT, WIDTH } from "@/features/not-found/view";
+import { arms, angleOf, masterRate } from "@/features/not-found/orrery";
+import { height, width } from "@/features/not-found/view";
 
-const SCRUB = 0.02;
-const NUDGE = 0.8;
-const FASTEST = 40;
-const SETTLE_SECONDS = 0.9;
+const scrub = 0.02;
+const nudge = 0.8;
+const fastest = 40;
+const settleSeconds = 0.9;
 
 interface Props {
   label: string;
@@ -23,10 +23,10 @@ interface Props {
   tips: React.ReactNode[];
 }
 
-const REST_ORDER = itemsAt(0).map((item) => item.id);
-const REST_BARS = ARMS.map((_, index) => barSvg(index, angleOf(index, 0)));
-const REST_SHIFTS = ARMS.map((_, index) => shiftTo(index, angleOf(index, 0)));
-const REST_POINTER = knobPointerSvg(0);
+const restOrder = itemsAt(0).map((item) => item.id);
+const restBars = arms.map((_, index) => barSvg(index, angleOf(index, 0)));
+const restShifts = arms.map((_, index) => shiftTo(index, angleOf(index, 0)));
+const restPointer = knobPointerSvg(0);
 
 export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Props) {
   const root = React.useRef<HTMLDivElement | null>(null);
@@ -39,14 +39,14 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
     dragging: false,
     lastX: 0,
     lastTime: 0,
-    order: REST_ORDER.join(),
+    order: restOrder.join(),
   });
   const inView = useInView(root);
   const still = useStillness();
 
   const draw = React.useCallback(function draw() {
     const { clock } = state.current;
-    ARMS.forEach(function moveArm(_, index) {
+    arms.forEach(function moveArm(_, index) {
       const angle = angleOf(index, clock);
       const shift = shiftTo(index, angle);
       const bar = nodes.current.get(`bar-${index}`);
@@ -63,13 +63,13 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
       }
       state.current.order = signature;
     }
-    if (pointer.current) pointer.current.innerHTML = knobPointerSvg(clock * MASTER_RATE);
+    if (pointer.current) pointer.current.innerHTML = knobPointerSvg(clock * masterRate);
   }, []);
 
   const kick = useLoop(function tick(dt) {
     const current = state.current;
     if (!current.dragging) {
-      current.rate = follow(current.rate, 1, dt, SETTLE_SECONDS);
+      current.rate = follow(current.rate, 1, dt, settleSeconds);
       current.clock += current.rate * dt;
     }
     draw();
@@ -95,10 +95,10 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
     const current = state.current;
     if (!current.dragging) return;
-    const step = (event.clientX - current.lastX) * SCRUB;
+    const step = (event.clientX - current.lastX) * scrub;
     const seconds = Math.max((event.timeStamp - current.lastTime) / 1000, 0.008);
     current.clock += step;
-    current.rate = Math.max(-FASTEST, Math.min(FASTEST, step / seconds));
+    current.rate = Math.max(-fastest, Math.min(fastest, step / seconds));
     current.lastX = event.clientX;
     current.lastTime = event.timeStamp;
     draw();
@@ -112,7 +112,7 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    state.current.clock += event.key === "ArrowRight" ? NUDGE : -NUDGE;
+    state.current.clock += event.key === "ArrowRight" ? nudge : -nudge;
     draw();
   }
 
@@ -120,12 +120,12 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
     const index = Number(id.split("-")[1]);
     if (id.startsWith("bar-")) {
       return (
-        <g key={id} ref={register(id)} dangerouslySetInnerHTML={{ __html: REST_BARS[index] }} />
+        <g key={id} ref={register(id)} dangerouslySetInnerHTML={{ __html: restBars[index] }} />
       );
     }
     if (id.startsWith("tip-")) {
       return (
-        <g key={id} ref={register(id)} transform={REST_SHIFTS[index]}>
+        <g key={id} ref={register(id)} transform={restShifts[index]}>
           {tips[index]}
         </g>
       );
@@ -151,18 +151,18 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
         onPointerCancel={onPointerUp}
         onKeyDown={onKeyDown}
       >
-        <IsoFigure width={WIDTH} height={HEIGHT} label={label}>
+        <IsoFigure width={width} height={height} label={label}>
           {base}
-          <g ref={pointer} dangerouslySetInnerHTML={{ __html: REST_POINTER }} />
+          <g ref={pointer} dangerouslySetInnerHTML={{ __html: restPointer }} />
           {shadows.map(function renderShadow(shadow, index) {
             return (
-              <g key={index} ref={register(`shadow-${index}`)} transform={REST_SHIFTS[index]}>
+              <g key={index} ref={register(`shadow-${index}`)} transform={restShifts[index]}>
                 {shadow}
               </g>
             );
           })}
           {gear}
-          <g ref={layer}>{REST_ORDER.map(renderItem)}</g>
+          <g ref={layer}>{restOrder.map(renderItem)}</g>
         </IsoFigure>
       </div>
     </div>

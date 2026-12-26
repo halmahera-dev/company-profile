@@ -4,23 +4,23 @@ import { useEffect, useRef } from "react";
 
 import type { Photo } from "./use-cases";
 
-import { type LetterSurface, playLetters } from "./play-letters";
+import { playLetters } from "./play-letters";
 import "./letter-photo.css";
 
-/* The photo is a normal image. The letters are drawn on top of it, so it also works without them. */
-export function LetterPhoto({ photo, surface }: { photo: Photo; surface: LetterSurface }) {
+/** The photo is a normal image. The letters are drawn on top of it, so it also works without them. */
+export function LetterPhoto({ photo }: { photo: Photo }) {
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(
     function playWhileMounted() {
-      return playLetters(canvasRef.current!, imageRef.current!, photo, surface);
+      return playLetters(canvasRef.current!, imageRef.current!, photo);
     },
-    [photo, surface],
+    [photo],
   );
 
   return (
-    <div className="letter-photo" data-surface={surface}>
+    <div className="letter-photo">
       <img
         ref={imageRef}
         src={photo.source}

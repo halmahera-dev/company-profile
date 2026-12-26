@@ -1,0 +1,71 @@
+title: Kontainer saya sampai mana? · Halmahera
+description: Pelanggan bisa melacak kontainernya tanpa menelepon Anda.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Kembali ke contoh kasus
+Logistik
+“Kontainer saya sampai mana?”
+Perusahaan yang mengirim barang lewat laut menyerahkan kontainernya kepada perusahaan logistik, lalu menunggu. Jadwal truk, gudang, dan pelanggannya bergantung pada hari kapal tiba. Karena itu, bagi pelanggan, hari tiba sering lebih penting daripada posisi kapal saat ini.
+Setiap kapal punya jadwal, tetapi banyak kapal tidak menepatinya. Pada September 2026, hanya 50,6% kapal kontainer di seluruh dunia yang tiba tepat waktu. Kapal yang terlambat rata-rata mundur 6,65 hari [1]. Kabar keterlambatan juga datang lambat. Dalam survei 2026 oleh Descartes, perusahaan software logistik, 37% perusahaan logistik mengatakan mereka menelepon perusahaan pelayaran untuk menanyakan kiriman, dan 41% memakai spreadsheet dan email [2]. Kesulitan utamanya, tanggal baru sampai ke tim Anda lebih dulu, dan setiap pelanggan harus menelepon untuk mengetahuinya.
+Supaya lebih jelas, berikut contoh yang kami buat. Sebuah kontainer berangkat dari Singapura dan seharusnya tiba di Jakarta hari Kamis. Kapalnya terlambat satu hari, jadi pemeriksaan bea cukai dan kedatangannya mundur ke hari Jumat. Tim Anda tahu soal ini, tetapi pelanggan sudah memesan truk untuk hari Kamis. Satu kapal yang terlambat bisa membawa kontainer milik banyak pelanggan, dan semuanya menanyakan hal yang sama.
+aria-label: Contoh: Kontainer ke Jakarta
+Yang dilihat pelanggan
+Kontainer ke Jakarta
+Tiba Kamis
+Berangkat dari Singapura
+Selesai
+Di laut
+Sekarang
+Pemeriksaan bea cukai di Jakarta
+Kamis pagi
+Kami akan memperbarui halaman ini jika ada perubahan.
+Tambah keterlambatan satu hari
+Untuk menjawab pertanyaan ini sebelum pelanggan bertanya, tanggal baru harus mudah dibagikan. Indonesia sudah mengerjakan sebagiannya. National Logistics Ecosystem, proyek yang dimulai oleh Bea Cukai, mencakup sistem nasional untuk melacak barang sejak kapal tiba sampai berangkat lagi. Pada Oktober 2024, Bea Cukai menulis bahwa platform itu masih diuji, dan beberapa perusahaan belum bisa menghubungkan sistemnya [3]. Sistem nasional seperti ini bisa menunjukkan posisi barang. Namun, pelanggan Anda juga perlu tahu pengaruh keterlambatan pada kontainernya sendiri, dan kabar itu tetap datang dari Anda.
+Karena kabar itu datang dari Anda, kami akan membuat satu halaman untuk setiap pengiriman. Tim Anda mencatat keterlambatan sekali, dan semua jadwal berikutnya di rute itu ikut berubah. Pelanggan membuka halaman itu, lalu melihat hari tiba yang baru dan langkah selanjutnya dengan bahasa yang jelas. Tim Anda yang menentukan apa yang dilihat pelanggan. Pelanggan lalu bisa menggeser jadwal truk ke hari Jumat tanpa menelepon Anda.
+Sistem logistik
+Tim Anda yang memutuskan
+Berangkat dari Singapura
+Selesai
+Di laut
+Sekarang
+Tim Anda
+Mencatat keterlambatan sekali, lalu semua jadwal berikutnya ikut berubah
+Pemeriksaan bea cukai
+Kamis Jumat
+Tiba di Jakarta
+Kamis Jumat
+Yang dilihat pelanggan
+“Kapal terlambat satu hari. Jadwal tiba kontainer Anda mundur ke hari Jumat.”
+Untuk mulai, kami membutuhkan satu rute dan pesan-pesan pelanggan Anda tentang rute itu.
+Sumber
+[1] Sea-Intelligence, “Global Schedule Reliability Records a Marginal Gain in September”, 28 Oktober 2026.
+[2] M. Lloyd, “A Decade of Data Shows Why the Transportation Visibility Bar Keeps Rising”, Logistics Viewpoints, 1 Desember 2026.
+[3] Direktorat Jenderal Bea dan Cukai, “National Logistics Ecosystem: Indonesia’s holistic approach to trade facilitation”, WCO News, no. 105, 31 Oktober 2024.
+Baca berikutnya
+Distributor
+“Toko ini masih punya utang?”
+Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
+Jadwalkan diskusi
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

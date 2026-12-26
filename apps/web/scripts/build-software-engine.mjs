@@ -1,28 +1,34 @@
-// Draws the software engine of the home scroll story: five modules on four corner posts.
-// Run from apps/web: node scripts/build-software-engine.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
 import * as k from "../src/components/iso/iso-kit.ts";
 
-const VW = 700,
-  VH = 730,
+/**
+ * Draws the software engine of the home scroll story: five modules on four corner posts.
+ * play-story.ts writes the names of the floors, so both languages share one drawing.
+ * Run from apps/web: node scripts/build-software-engine.mjs
+ */
+const viewWidth = 700,
+  viewHeight = 730,
   B = { x: -70, y: -70, w: 140, d: 140, r: 9 },
-  POST = 11;
-const SPREAD = 40; // how far each module moves apart, in world units
-const HS = [37, 31, 31, 25, 0]; // module heights: database, queue, cache, logic, interface
+  postSize = 11;
+/** How far each module moves apart, in world units. */
+const spread = 40;
+/** Database, queue, cache, logic, interface. */
+const moduleHeights = [37, 31, 31, 25, 0];
 const Z = [0];
-HS.slice(0, 4).forEach((h) => Z.push(Z.at(-1) + h));
+moduleHeights.slice(0, 4).forEach((h) => Z.push(Z.at(-1) + h));
 const top = Z[4] + 10,
   mid = 2;
-const lo = -9 - SPREAD * mid,
-  hi = top + SPREAD * (4 - mid);
-const P = k.fitProjection(k.boxCorners(B, lo, hi), 480, VH, { pad: 16 });
+const lo = -9 - spread * mid,
+  hi = top + spread * (4 - mid);
+const P = k.fitProjection(k.boxCorners(B, lo, hi), 480, viewHeight, { pad: 16 });
 const S = k.solidSvg,
   L = k.lineSvg,
   D = k.dotsSvg,
   at = (p) => k.iso(p, P);
 const near = (a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P);
-const posts = k.corners(B, POST).sort(near); // back first, front last
+/** Back first, front last. */
+const posts = k.corners(B, postSize).sort(near);
 const paint = (items) =>
   items
     .sort((a, b) => a.k - b.k)
@@ -30,8 +36,8 @@ const paint = (items) =>
     .join("");
 const put = (x, y, s, bias = 0) => ({ k: k.depthOf([x, y, 0], P) + bias, s });
 
+/** The plate every module sits on. */
 function tray(h, tone = "mid") {
-  // the plate every module sits on
   const o = [S(k.slabOf(B, 0, h, P, 9, 1), { tone })];
   o.push(L(k.planOutline(k.insetPlan(B, 4), h, P), { tone: "lo" }));
   const vents = [];
@@ -46,9 +52,9 @@ function tray(h, tone = "mid") {
         { size: 0.35, tone: "lo" },
       ),
     );
-  const port = [-26, -14, 14, 26]; // connectors on the other visible side
+  const connectors = [-26, -14, 14, 26];
   if (h > 4)
-    for (const y of port)
+    for (const y of connectors)
       o.push(
         L(
           [
@@ -86,7 +92,7 @@ const withPosts = (h, z, items) =>
     ...items,
   ]);
 
-/* 1 database: three platters on a spindle, with a reading arm */
+/** 1 database: three platters on a spindle, with a reading arm that turns at the front right */
 function database() {
   const o = [`<path class="iso-halo" d="${k.haloOf(B, -9, 9, P)}"/>`],
     cx = -6,
@@ -126,7 +132,7 @@ function database() {
     { size: 0.6, tone: "mid" },
   );
   const px = 49,
-    py = 44; // arm pivot, front right
+    py = 44;
   const arm =
     S(k.cylinder(px, py, 9, 9, 12, P, 36), { tone: "mid" }) +
     L(k.knurl(px, py, 9, 10, 20, 44, P), { tone: "lo" }) +
@@ -134,7 +140,7 @@ function database() {
     `<g data-e="arm"></g>` +
     S(k.cylinder(px, py, 4.4, 31.6, 2, P, 24, 0.4), { tone: "hi", crease: "lo" }) +
     D([at([px, py, 33.6])], { size: 0.7, tone: "hi" });
-  o.push(withPosts(HS[0], 9, [put(cx, cy, d), put(px, py, arm, 8)]));
+  o.push(withPosts(moduleHeights[0], 9, [put(cx, cy, d), put(px, py, arm, 8)]));
   return o.join("");
 }
 const armD = (swing) => {
@@ -153,7 +159,7 @@ const armD = (swing) => {
   );
 };
 
-/* 2 queue: a belt that carries slow work, one box after another */
+/** 2 queue: a belt that carries slow work, one box after another */
 function queue() {
   const o = [tray(6)],
     belt = { x: -56, y: -17, w: 112, d: 34, r: 5 };
@@ -210,7 +216,7 @@ function queue() {
     )
     .join("");
   o.push(
-    withPosts(HS[1], 6, [
+    withPosts(moduleHeights[1], 6, [
       put(0, -44, buf, -20),
       put(0, 0, d),
       put(26, 42, motor, 6),
@@ -220,7 +226,7 @@ function queue() {
   return o.join("");
 }
 
-/* 3 cache: rows of memory sticks, with one answer already waiting */
+/** 3 cache: rows of memory sticks, with one answer already waiting */
 function cache() {
   const o = [tray(6)],
     items = [];
@@ -260,11 +266,11 @@ function cache() {
     items.push(put(x, 0, s));
   }
   items.sort((a, b) => a.k - b.k);
-  o.push(withPosts(HS[2], 6, [put(0, 0, items.map((i) => i.s).join(""))]));
+  o.push(withPosts(moduleHeights[2], 6, [put(0, 0, items.map((i) => i.s).join(""))]));
   return o.join("");
 }
 
-/* 4 logic: one large chip that decides, and everything that feeds it */
+/** 4 logic: one large chip that decides, and everything that feeds it */
 function logic() {
   const o = [tray(5)],
     tr = [];
@@ -395,11 +401,11 @@ function logic() {
           D([at([x + 4, y + 4, 9])], { size: 0.6, tone: "mid" }),
       ),
     );
-  o.push(withPosts(HS[3], 5, [put(0, 0, c), ...caps, ...small]));
+  o.push(withPosts(moduleHeights[3], 5, [put(0, 0, c), ...caps, ...small]));
   return o.join("");
 }
 
-/* 5 interface: a glass screen in a frame */
+/** 5 interface: a glass screen in a frame, with a sidebar, a list and one button */
 function face() {
   const o = [
     S(k.slabOf(B, 0, 6, P, 9, 0), { tone: "mid" }),
@@ -410,7 +416,6 @@ function face() {
     box = (x, y, w, d, r = 2) => k.planOutline({ x, y, w, d, r }, z, P, 4),
     fillB = (x, y, w, d, r, cls) => `<path class="${cls}" d="${box(x, y, w, d, r)}"/>`;
   o.push(fillB(-60, -60, 120, 120, 4, "e-glass"), L(box(-60, -60, 120, 120, 4), { tone: "lo" }));
-  // read with x to the right and y down: a sidebar, a list and one button
   o.push(
     L(k.lineOnTop([-28, -60], [-28, 60], z, P) + k.lineOnTop([-28, -42], [60, -42], z, P), {
       tone: "faint",
@@ -449,13 +454,6 @@ function face() {
 }
 
 const mods = [database(), queue(), cache(), logic(), face()];
-const names = [
-  ["Database", "It keeps every order safe."],
-  ["Queue", "It carries slow work in the background."],
-  ["Cache", "It remembers recent answers."],
-  ["Logic", "It decides what happens next."],
-  ["Interface", "It answers your tap at once."],
-];
 const right = k.corners(B, 0).sort((a, b) => at([...b, 0])[0] - at([...a, 0])[0])[0],
   hMid = [4.5, 3, 3, 2.5, 4.7];
 let body = "";
@@ -469,27 +467,26 @@ mods.forEach((m, i) => {
 });
 body +=
   `<g data-e="labels">` +
-  names
-    .map(([a, b], i) => {
+  mods
+    .map((_, i) => {
       const p = at([right[0], right[1], hMid[i]]);
-      return `<g data-l="${i}"><path class="iso-line" data-tone="mid" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}H${(p[0] + 26).toFixed(1)}"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" class="e-dot"/><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 4.5).toFixed(1)}" class="e-name">${a}</text><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 23).toFixed(1)}" class="e-say">${b}</text></g>`;
+      return `<g data-l="${i}"><path class="iso-line" data-tone="mid" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}H${(p[0] + 26).toFixed(1)}"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2" class="e-dot"/><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 4.5).toFixed(1)}" class="e-name"></text><text x="${(p[0] + 34).toFixed(1)}" y="${(p[1] + 23).toFixed(1)}" class="e-say"></text></g>`;
     })
     .join("") +
   `</g>`;
-body += `<circle data-e="pulse" r="4" class="e-pulse"/>`;
 const css =
   readFileSync("src/components/iso/iso.css", "utf8")
     .split("@keyframes")[0]
     .replace(/\.dark \.iso \{[^}]*\}/, "") +
   `
 .iso{--anatomy-paper:#08090A;--anatomy-face:#1E1F20;--anatomy-top:#26282A;--anatomy-shade-0:#101112;--anatomy-shade-1:#141516;--anatomy-shade-2:#191A1B;--anatomy-shade-3:#1E1F20;--anatomy-lit-top:#67232C;--anatomy-lit-shade:#39232E;--anatomy-hi:#D9DBDD;--anatomy-mid:#8A8F98;--anatomy-lo:#595C62;--anatomy-faint:#2C2F30;--anatomy-lit:#FF2357;--anatomy-halo:#000;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-weight:.8px}
-.e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}.e-pulse{fill:#FF667F}
+.e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}
 .e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}
 .iso[data-theme="light"]{--anatomy-paper:#F2F1ED;--anatomy-face:#FFFFFF;--anatomy-top:#FCFCFA;--anatomy-shade-0:#CFCDC5;--anatomy-shade-1:#DBD9D2;--anatomy-shade-2:#E6E5DF;--anatomy-shade-3:#EFEEEA;--anatomy-lit-top:#FFC4CE;--anatomy-lit-shade:#FFA3B3;--anatomy-hi:#26251E;--anatomy-mid:#6B675D;--anatomy-lo:#8F8C84;--anatomy-faint:#CFCDC6;--anatomy-lit:#F40B4D;--anatomy-halo:#26251E;--anatomy-halo-opacity:.3;--anatomy-dot:#26251E}
-[data-theme="light"] :is(.e-ink,.e-lit,.e-pulse){fill:#F40B4D}[data-theme="light"] :is(.e-glass,.e-dark){fill:#FFFFFF}[data-theme="light"] .e-a{fill:#45443D}[data-theme="light"] .e-b{fill:#B8B5AD}[data-theme="light"] .e-c{fill:#EFEEEA}[data-theme="light"] .e-dot{fill:#26251E}`;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="A software engine that comes apart into five parts: interface, logic, cache, queue and database."><style>${css}</style>${body}</svg>`;
+[data-theme="light"] :is(.e-ink,.e-lit){fill:#F40B4D}[data-theme="light"] :is(.e-glass,.e-dark){fill:#FFFFFF}[data-theme="light"] .e-a{fill:#45443D}[data-theme="light"] .e-b{fill:#B8B5AD}[data-theme="light"] .e-c{fill:#EFEEEA}[data-theme="light"] .e-dot{fill:#26251E}`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img"><style>${css}</style>${body}</svg>`;
 
-// the few numbers the page needs to move it
+/** the few numbers the page needs to move it */
 const up = at([0, 0, 0])[1] - at([0, 0, 1])[1],
   mv = (x) => {
     const a = at([0, 0, 0]),
@@ -515,20 +512,22 @@ for (let i = 0; i < 14; i++) taps.push(k.ring(41, 44, 3 + i * 1.5, 9.5, P, 36));
 const data = {
   up,
   mid,
-  spread: SPREAD,
+  spread: spread,
   z: Z,
-  hs: HS,
+  hs: moduleHeights,
   posts: posts.map((p) => at([...p, 0])),
   slot: mv(24),
-  right: at([right[0], right[1], 0]),
-  hMid,
   arms,
   marks,
   taps,
-  vw: VW,
-  vh: VH,
+  vw: viewWidth,
+  vh: viewHeight,
 };
-// Its own class names keep the drawing apart from iso.css, which other pages load.
-const scope = (markup) => markup.replaceAll(/(?<=class="|[ .])iso(?=[ "{:[-])/g, "engine");
-data.arms = arms.map(scope);
-writeFileSync("public/home/software-engine.json", JSON.stringify({ svg: scope(svg), data }));
+/** Its own class names keep the drawing apart from iso.css, which other pages load. */
+function scope(markup) {
+  return markup.replaceAll(/(?<=class="|[ .])iso(?=[ "{:[-])/g, "engine");
+}
+writeFileSync(
+  "public/home/software-engine.json",
+  JSON.stringify({ svg: scope(svg), data: { ...data, arms: arms.map(scope) } }),
+);

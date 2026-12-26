@@ -4,10 +4,10 @@ import { cn } from "@halmahera/ui/lib/utils";
 import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: "", dark: ".dark" } as const;
+/** Format: { THEME_NAME: CSS_SELECTOR } */
+const themes = { light: "", dark: ".dark" } as const;
 
-const INITIAL_DIMENSION = { width: 320, height: 200 } as const;
+const fallbackDimension = { width: 320, height: 200 } as const;
 type TooltipNameType = number | string;
 
 export type ChartConfig = Record<
@@ -17,7 +17,7 @@ export type ChartConfig = Record<
     icon?: React.ComponentType;
   } & (
     | { color?: string; theme?: never }
-    | { color?: never; theme: Record<keyof typeof THEMES, string> }
+    | { color?: never; theme: Record<keyof typeof themes, string> }
   )
 >;
 
@@ -42,7 +42,7 @@ function ChartContainer({
   className,
   children,
   config,
-  initialDimension = INITIAL_DIMENSION,
+  initialDimension = fallbackDimension,
   ...props
 }: React.ComponentProps<"div"> & {
   config: ChartConfig;
@@ -85,7 +85,7 @@ function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   return (
     <style
       dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
+        __html: Object.entries(themes)
           .map(
             ([theme, prefix]) => `
 ${prefix} [data-chart=${id}] {

@@ -4,6 +4,8 @@ import { Button } from "@halmahera/ui/components/button";
 import { cn } from "@halmahera/ui/lib/utils";
 import { useRef } from "react";
 
+import { fill } from "@/i18n/fill";
+
 type Tone = "plain" | "good" | "late";
 
 const toneStyles: Record<Tone, string> = {
@@ -12,6 +14,12 @@ const toneStyles: Record<Tone, string> = {
   late: "text-brand-text",
 };
 
+/** The words that every example uses. */
+export interface SharedText {
+  label: string;
+  startAgain: string;
+}
+
 interface Action {
   label: string;
   onPress: () => void;
@@ -19,8 +27,12 @@ interface Action {
   isQuiet?: boolean;
 }
 
-/* A small made-up screen. Screen readers hear the announcement when a button changes something. */
+/**
+ * A small made-up screen. Screen readers hear the announcement when a button changes something.
+ * The same button stays through every step, so keyboard focus is not lost.
+ */
 export function ExampleScreen({
+  label,
   title,
   status,
   statusTone = "plain",
@@ -30,6 +42,8 @@ export function ExampleScreen({
   secondAction,
   children,
 }: {
+  /** Such as "Example: {title}". */
+  label: string;
   title: string;
   status?: string;
   statusTone?: Tone;
@@ -44,7 +58,7 @@ export function ExampleScreen({
   return (
     <div
       role="group"
-      aria-label={`Example: ${title}`}
+      aria-label={fill(label, { title })}
       className="example-screen rounded-4xl bg-card text-sm shadow-card"
     >
       {caption && <p className="px-2.5 pb-2 text-xs text-muted-foreground">{caption}</p>}
@@ -53,7 +67,6 @@ export function ExampleScreen({
         <p className={cn("text-right tabular-nums", toneStyles[statusTone])}>{status}</p>
       </div>
       {children}
-      {/* The same button stays through every step, so keyboard focus is not lost. */}
       <div className="mt-auto flex flex-wrap gap-2 px-2.5 pt-4">
         <Button
           ref={actionRef}

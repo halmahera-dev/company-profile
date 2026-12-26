@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-// Resolves any CSS color to sRGB by painting one pixel over the backdrop.
+/** Resolves any CSS color to sRGB by painting one pixel over the backdrop. */
 function toRgb(color: string, backdrop = "#fff") {
   const canvas = document.createElement("canvas");
   canvas.width = 1;
@@ -80,10 +80,9 @@ export function ColorPair({
       }
     }
     measure();
-    // Re-measure when the theme class on <html> changes.
-    const observer = new MutationObserver(measure);
-    observer.observe(document.documentElement, { attributes: true });
-    return () => observer.disconnect();
+    const themeObserver = new MutationObserver(measure);
+    themeObserver.observe(document.documentElement, { attributes: true });
+    return () => themeObserver.disconnect();
   }, []);
 
   return (

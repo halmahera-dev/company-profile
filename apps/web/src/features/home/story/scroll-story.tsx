@@ -1,46 +1,78 @@
 import { Button } from "@halmahera/ui/components/button";
 import { Fragment } from "react";
 
+import { BookingButton } from "@/components/booking-button";
 import { ThemedImage } from "@/components/themed-image";
-import { bookingLink, thingLinks } from "@/features/home/links";
+import { type Locale } from "@/i18n/locales";
 
+import { homeContent } from "../content";
 import { StoryPlayer } from "./story-player";
-import { screensToStop, TRACK_SCREENS } from "./timeline";
+import { screensToStop, trackScreens } from "./timeline";
 import "./scroll-story.css";
 
-const things = [
-  { name: "Design", body: "We care about every detail, because people can feel it." },
-  { name: "Software", body: "We build with top\u2011notch craft and optimize everything." },
-  {
-    name: "Business",
-    body: "We point every screen at your north star metric.",
-    note: "These numbers are an example.",
-  },
-  {
-    name: "Intelligence",
-    body: "We deliver frontier intelligence at a fraction of the cost.",
-  },
-];
+const thingIds = ["design", "software", "business", "intelligence"] as const;
 
-const metrics = [
-  { value: "9,200", label: "people visit" },
-  { value: "1,150", label: "place a first order" },
-  { value: "96%", label: "get it on time" },
-];
+const pixelIcons = {
+  person: [
+    "..###..",
+    "..###..",
+    "..###..",
+    ".......",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    ".##.##.",
+    ".##.##.",
+    ".##.##.",
+  ],
+  bolt: [
+    "...#####.",
+    "...####..",
+    "..####...",
+    "..#######",
+    ".#######.",
+    ".######..",
+    "....###..",
+    "...###...",
+    "...##....",
+    "..##.....",
+    "..#......",
+  ],
+  star: [
+    ".....#.....",
+    ".....#.....",
+    "....###....",
+    "....###....",
+    "..#######..",
+    "###########",
+    "..#######..",
+    "....###....",
+    "....###....",
+    ".....#.....",
+    ".....#.....",
+  ],
+};
 
-/* The opening and the four things, as one scene that the reader scrolls through. */
-export function ScrollStory() {
+type PixelIconName = keyof typeof pixelIcons;
+
+/** The opening and the four things, as one scene that the reader scrolls through. */
+export function ScrollStory({ locale }: { locale: Locale }) {
+  const { story } = homeContent[locale];
+
   return (
     <StoryPlayer
-      aria-label="Opening, then the four things we focus on"
+      locale={locale}
+      engineText={story.engine}
+      aria-label={story.label}
       className="story-track"
-      style={{ "--track-screens": TRACK_SCREENS } as React.CSSProperties}
+      style={{ "--track-screens": trackScreens } as React.CSSProperties}
     >
-      {thingLinks.map(function renderAnchor(link, index) {
+      {thingIds.map(function renderAnchor(id, index) {
         return (
           <span
-            key={link.id}
-            id={link.id}
+            key={id}
+            id={id}
             className="story-anchor"
             style={{ "--screens": screensToStop(index + 1).toFixed(3) } as React.CSSProperties}
           />
@@ -49,27 +81,17 @@ export function ScrollStory() {
 
       <div data-story="stage" className="story-stage">
         <canvas data-story="canvas" aria-hidden="true" className="story-canvas" />
-        <OpeningCopy />
+        <OpeningCopy locale={locale} />
 
         <div data-story="window" className="story-layer story-window">
-          <ThemedImage
-            light="/home/freight-window-light.webp"
-            dark="/home/freight-window.webp"
-            fetchPriority="low"
-            alt="A shipment from Jakarta to Rotterdam, shown as one line of stops"
-          />
+          <ThemedImage {...story.windowPicture} fetchPriority="low" />
         </div>
         <div data-story="panel" className="story-layer story-panel">
-          <ThemedImage
-            light="/home/freight-panel-light.webp"
-            dark="/home/freight-panel.webp"
-            fetchPriority="low"
-            alt="The truck reached the port, with a note that the container is a day early"
-          />
+          <ThemedImage {...story.panelPicture} fetchPriority="low" />
         </div>
         <div data-story="engine" className="story-layer story-engine" />
 
-        {metrics.map(function renderMetric(metric) {
+        {story.metrics.map(function renderMetric(metric) {
           return (
             <div key={metric.label} data-story="tag" aria-hidden="true" className="story-tag">
               <b>{metric.value}</b>
@@ -78,32 +100,33 @@ export function ScrollStory() {
           );
         })}
         <div data-story="star-tag" aria-hidden="true" className="story-tag story-star-tag">
-          <span className="text-brand-text">North star metric</span>
-          <b>1,284</b>
-          repeat orders a week
+          <span className="text-brand-text">{story.starMetric.name}</span>
+          <b>{story.starMetric.value}</b>
+          {story.starMetric.label}
         </div>
 
-        <h2 data-story="beat" className="story-beat story-headline home-headline">
-          We focus on four things.
+        <h2 data-story="beat" className="story-beat story-headline site-headline">
+          {story.title}
         </h2>
-        {things.map(function renderThing(thing) {
+        {thingIds.map(function renderThing(id) {
+          const thing = story.things[id];
           return (
-            <div key={thing.name} data-story="beat" className="story-beat story-thing">
-              <h3 className="home-headline">{thing.name}</h3>
+            <div key={id} data-story="beat" className="story-beat story-thing">
+              <h3 className="site-headline">{thing.name}</h3>
               <p className="story-body">{thing.body}</p>
               {thing.note ? <p className="story-note">{thing.note}</p> : null}
             </div>
           );
         })}
 
-        <nav data-story="stops" aria-label="Four things" className="story-stops">
-          {thingLinks.map(function renderStop(link) {
+        <nav data-story="stops" aria-label={story.stopsLabel} className="story-stops">
+          {thingIds.map(function renderStop(id) {
             return (
               <a
-                key={link.id}
+                key={id}
                 data-story="stop-link"
-                href={`#${link.id}`}
-                aria-label={link.label}
+                href={`#${id}`}
+                aria-label={story.things[id].name}
                 className="story-stop"
               />
             );
@@ -114,12 +137,12 @@ export function ScrollStory() {
   );
 }
 
-function OpeningCopy() {
-  const headline = "We make software that feels good to use.";
+function OpeningCopy({ locale }: { locale: Locale }) {
+  const { headline, intro, seeUseCases } = homeContent[locale].opening;
 
   return (
     <div data-story="copy" className="story-copy">
-      <h1 className="home-display">
+      <h1 className="site-display">
         {headline.split(" ").map(function renderWord(word, index) {
           return (
             <Fragment key={word}>
@@ -132,40 +155,31 @@ function OpeningCopy() {
         })}
       </h1>
       <p className="story-intro rise-in">
-        We craft every detail for{" "}
-        <strong>
-          <span className="whitespace-nowrap">
-            <PersonIcon /> the people
-          </span>{" "}
-          who use it
-        </strong>
-        , make it{" "}
-        <strong className="whitespace-nowrap">
-          <BoltIcon /> fast
-        </strong>
-        , and point it at{" "}
-        <strong>
-          <span className="whitespace-nowrap">
-            <StarIcon /> the one
-          </span>{" "}
-          number
-        </strong>{" "}
-        your business lives by.
+        {intro.map(function renderPart({ icon, besideIcon, text }) {
+          if (!icon) return text;
+          return (
+            <strong key={icon}>
+              <span className="whitespace-nowrap">
+                <PixelIcon name={icon} /> {besideIcon}
+              </span>
+              {text}
+            </strong>
+          );
+        })}
       </p>
       <div className="mt-8 flex rise-in flex-wrap items-center gap-2">
-        <Button size="lg" nativeButton={false} render={<a href={bookingLink} />}>
-          Book a call
-        </Button>
+        <BookingButton locale={locale} size="lg" />
         <Button size="lg" variant="link" nativeButton={false} render={<a href="#work" />}>
-          See use cases
+          {seeUseCases}
         </Button>
       </div>
     </div>
   );
 }
 
-/* The icons are drawn in the same squares as the people on the horizon. */
-function PixelIcon({ name, rows }: { name: string; rows: string[] }) {
+/** The icons are drawn in the same squares as the people on the horizon. */
+function PixelIcon({ name }: { name: PixelIconName }) {
+  const rows = pixelIcons[name];
   const columns = rows[0].length;
   const squares = rows.flatMap(function toSquares(row, y) {
     return [...row].flatMap((cell, x) => (cell === "#" ? [`M${x} ${y}h1v1h-1z`] : []));
@@ -183,68 +197,5 @@ function PixelIcon({ name, rows }: { name: string; rows: string[] }) {
     >
       <path d={squares.join("")} fill="currentColor" />
     </svg>
-  );
-}
-
-function PersonIcon() {
-  return (
-    <PixelIcon
-      name="person"
-      rows={[
-        "..###..",
-        "..###..",
-        "..###..",
-        ".......",
-        "#######",
-        "#######",
-        "#######",
-        "#######",
-        ".##.##.",
-        ".##.##.",
-        ".##.##.",
-      ]}
-    />
-  );
-}
-
-function BoltIcon() {
-  return (
-    <PixelIcon
-      name="bolt"
-      rows={[
-        "...#####.",
-        "...####..",
-        "..####...",
-        "..#######",
-        ".#######.",
-        ".######..",
-        "....###..",
-        "...###...",
-        "...##....",
-        "..##.....",
-        "..#......",
-      ]}
-    />
-  );
-}
-
-function StarIcon() {
-  return (
-    <PixelIcon
-      name="star"
-      rows={[
-        ".....#.....",
-        ".....#.....",
-        "....###....",
-        "....###....",
-        "..#######..",
-        "###########",
-        "..#######..",
-        "....###....",
-        "....###....",
-        ".....#.....",
-        ".....#.....",
-      ]}
-    />
   );
 }

@@ -1,0 +1,27 @@
+title: Logo · Halmahera
+description: Logo Halmahera. Huruf H, satu cincin, dan sebuah planet kecil.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Logo kami
+Logo Halmahera adalah huruf H. Cincin tipis mengelilinginya. Sebuah planet kecil berada di cincin itu.
+aria-label: Logo Halmahera. Huruf H berdiri di dalam cincin. Sebuah planet kecil berada di cincin itu.
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

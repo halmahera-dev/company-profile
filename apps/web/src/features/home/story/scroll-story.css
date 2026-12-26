@@ -11,7 +11,6 @@
   --story-window-edge: transparent;
 }
 
-/* A link to a stop lands where the story has arrived there. */
 .story-anchor {
   position: absolute;
   top: calc(var(--screen) * var(--screens));
@@ -31,7 +30,6 @@
   height: 100%;
 }
 
-/* Layers, texts and tags are placed on every frame by play-story.ts. */
 .story-layer,
 .story-tag {
   position: absolute;
@@ -96,7 +94,7 @@
 
 .story-thing {
   top: 50%;
-  left: var(--home-margin);
+  left: var(--site-margin);
   width: 270px;
   margin-top: -66px;
 }
@@ -150,7 +148,7 @@
 .story-stops {
   position: absolute;
   top: 50%;
-  right: max(28px, calc(var(--home-margin) - 88px));
+  right: max(28px, calc(var(--site-margin) - 88px));
   display: flex;
   flex-direction: column;
   translate: 0 -50%;
@@ -200,14 +198,13 @@
 .story-copy {
   position: absolute;
   top: clamp(96px, 19%, 190px);
-  left: var(--home-margin);
+  left: var(--site-margin);
   z-index: 2;
-  max-width: 640px;
+  max-width: 680px;
   will-change: transform, opacity;
 }
 
 .story-intro {
-  max-width: 590px;
   margin-top: 24px;
   font-size: 20px;
   line-height: 32px;
@@ -227,7 +224,6 @@
   vertical-align: -3px;
 }
 
-/* The icons follow the light of the horizon, from indigo to rose, and appear just after the sentence. */
 .story-icon[data-icon="person"] {
   color: var(--brand-far);
   animation-delay: 260ms;
@@ -257,7 +253,7 @@
 
 @media (max-width: 1000px) {
   .story-thing {
-    width: 200px;
+    width: min(270px, calc(38.5vw - 24px));
   }
 
   .story-body {
@@ -285,7 +281,7 @@
 
   .story-copy {
     top: 112px;
-    max-width: 480px;
+    max-width: 620px;
   }
 
   .story-intro {
@@ -295,7 +291,28 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 799px) {
+  .story-intro {
+    font-size: 17px;
+  }
+
+  .story-body {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
 @media (max-width: 639px) {
+  .story-copy h1 {
+    --longest-line: 9.2;
+    font-size: min(38px, calc((100vw - 40px) / var(--longest-line)));
+    line-height: 1.08;
+  }
+
+  .story-copy h1:lang(id) {
+    --longest-line: 10.6;
+  }
+
   .story-thing {
     inset: auto 20px 7%;
     width: auto;
@@ -317,7 +334,6 @@
     max-width: none;
   }
 
-  /* The drawing is small here, so only the names of the floors stay, and they grow. */
   .story-engine .e-say {
     display: none;
   }
@@ -327,7 +343,6 @@
   }
 }
 
-/* Without JavaScript nothing can play, so the texts simply follow each other. */
 @media (scripting: none) {
   .story-track,
   .story-stage {
@@ -338,7 +353,7 @@
   .story-stage {
     display: grid;
     gap: 64px;
-    padding: 112px var(--home-margin) 0;
+    padding: 112px var(--site-margin) 0;
   }
 
   .story-anchor {

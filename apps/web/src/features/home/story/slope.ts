@@ -1,11 +1,11 @@
 import { type Cloud, type Dot, type View, fillCloud, litBall, palette, rgb } from "./dots";
 import { mix, random, smooth } from "./math";
 
-const LINE_COUNT = 44;
-const LINE_DOT_GAP = 3.2;
-const FULL_STAR_SIZE = 27;
+const lineCount = 44;
+const lineDotGap = 3.2;
+const fullStarSize = 27;
 
-const ADULT = [
+const adultShape = [
   "###",
   "###",
   "",
@@ -18,14 +18,14 @@ const ADULT = [
   ".#.#.",
   ".#.#.",
 ];
-const CHILD = ["##", "##", "", "####", "####", ".##.", ".##."];
+const childShape = ["##", "##", "", "####", "####", ".##.", ".##."];
 
-/* Where the three groups stand, as shares of the stage width. The last one is under the star. */
+/** Where the three groups stand, as shares of the stage width. The last one is under the star. */
 export function groupSpots(isWide: boolean) {
   return isWide ? [0.235, 0.5, 0.84] : [0.14, 0.46, 0.8];
 }
 
-/* The height of the slope at a share of the width, as a share of the stage height. */
+/** The height of the slope at a share of the width, as a share of the stage height. */
 export function slopeHeight(across: number, isWide: boolean) {
   return isWide ? 0.87 - 0.67 * across ** 2.1 : 0.6 - 0.4 * across ** 1.9;
 }
@@ -43,7 +43,7 @@ export function personBlockPx(isWide: boolean) {
   return isWide ? 4 : 3;
 }
 
-/* The climber walks this part of the slope while the reader scrolls through the stop. */
+/** The climber walks this part of the slope while the reader scrolls through the stop. */
 export function climberSpot(climb: number, isWide: boolean) {
   return isWide ? mix(0.58, 0.73, climb) : mix(0.56, 0.69, climb);
 }
@@ -53,10 +53,10 @@ function lineHeight(across: number, line: number, isWide: boolean) {
 }
 
 function lineAlpha(line: number) {
-  return line < 2 ? 0.85 : 0.62 * (1 - line / LINE_COUNT) ** 1.5;
+  return line < 2 ? 0.85 : 0.62 * (1 - line / lineCount) ** 1.5;
 }
 
-/* The lines fade before the edge on wide screens, and before the text on phones. */
+/** The lines fade before the edge on wide screens, and before the text on phones. */
 function edgeFade(across: number, down: number, isWide: boolean) {
   if (isWide) return 1 - smooth((across - 0.86) / 0.14) * 0.8;
   return down > 0.74 ? 0 : 1 - smooth((down - 0.5) / 0.24);
@@ -114,10 +114,10 @@ function makeWavingArm(): Dot[] {
 
 function makeStar(): Dot[] {
   const dither = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const center = (FULL_STAR_SIZE - 1) / 2;
+  const center = (fullStarSize - 1) / 2;
   const dots: Dot[] = [];
-  for (let row = 0; row < FULL_STAR_SIZE; row++) {
-    for (let column = 0; column < FULL_STAR_SIZE; column++) {
+  for (let row = 0; row < fullStarSize; row++) {
+    for (let column = 0; column < fullStarSize; column++) {
       const x = (column - center) / center;
       const y = (row - center) / center;
       const inside = 1.12 - (Math.abs(x) ** 0.55 + Math.abs(y) ** 0.55);
@@ -142,10 +142,10 @@ function makeStar(): Dot[] {
   return dots;
 }
 
-/* The other dots land exactly on the dotted lines of the slope. */
+/** The other dots land exactly on the dotted lines of the slope. */
 function makeLineDot(): Dot {
   const start = random();
-  const line = Math.floor(LINE_COUNT * random() ** 2);
+  const line = Math.floor(lineCount * random() ** 2);
   return {
     x: 0,
     y: 0,
@@ -153,8 +153,8 @@ function makeLineDot(): Dot {
     color: palette.line,
     alpha: lineAlpha(line) * 1.25,
     place(out, _time, view) {
-      const column = Math.round((start * view.widthPx) / LINE_DOT_GAP);
-      const across = (column * LINE_DOT_GAP + (line % 2) * 1.6) / view.widthPx;
+      const column = Math.round((start * view.widthPx) / lineDotGap);
+      const across = (column * lineDotGap + (line % 2) * 1.6) / view.widthPx;
       const down = lineHeight(across, line, view.isWide);
       out.x = sceneX(across, view);
       out.y = down * view.height;
@@ -168,18 +168,18 @@ export function makeSlopeCloud(): Cloud {
   return fillCloud(
     [
       ...makeStar(),
-      ...makeGroup(ADULT, 0, -3),
-      ...makeGroup(CHILD, 0, 4),
-      ...makeGroup(ADULT, 1, -4),
-      ...makeGroup(ADULT, 1, 3.5),
-      ...makeGroup(ADULT, 2, 0),
+      ...makeGroup(adultShape, 0, -3),
+      ...makeGroup(childShape, 0, 4),
+      ...makeGroup(adultShape, 1, -4),
+      ...makeGroup(adultShape, 1, 3.5),
+      ...makeGroup(adultShape, 2, 0),
       ...makeWavingArm(),
     ],
     makeLineDot,
   );
 }
 
-/* The dotted lines do not move, so they are painted once for each stage size. */
+/** The dotted lines do not move, so they are painted once for each stage size. */
 export function paintSlope(view: View) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(view.widthPx * view.pixelRatio);
@@ -188,8 +188,8 @@ export function paintSlope(view: View) {
   const size = Math.max(1, Math.round(1.3 * view.pixelRatio));
   context.fillStyle = rgb(palette.line);
 
-  for (let line = 0; line < LINE_COUNT; line++) {
-    for (let column = 0; column < view.widthPx; column += LINE_DOT_GAP) {
+  for (let line = 0; line < lineCount; line++) {
+    for (let column = 0; column < view.widthPx; column += lineDotGap) {
       const x = column + (line % 2) * 1.6;
       const across = x / view.widthPx;
       const down = lineHeight(across, line, view.isWide);
@@ -223,7 +223,7 @@ export function drawClimber(
   function drawBlock(column: number, row: number) {
     context.fillRect(
       Math.round((x + (column - 2.5) * block) * view.pixelRatio),
-      Math.round((y - (ADULT.length - row) * block) * view.pixelRatio),
+      Math.round((y - (adultShape.length - row) * block) * view.pixelRatio),
       size,
       size,
     );
@@ -231,7 +231,7 @@ export function drawClimber(
 
   context.fillStyle = rgb(palette.ink);
   context.globalAlpha = alpha;
-  ADULT.slice(0, 7).forEach(function drawRow(row, rowIndex) {
+  adultShape.slice(0, 7).forEach(function drawRow(row, rowIndex) {
     [...row].forEach(function drawCell(cell, columnIndex) {
       if (cell === "#") drawBlock(columnIndex + (5 - row.length) / 2, rowIndex);
     });

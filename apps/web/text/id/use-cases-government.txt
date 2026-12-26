@@ -1,0 +1,68 @@
+title: Kapan jalan ini diperbaiki? · Halmahera
+description: Urus seratus laporan tentang satu jalan rusak sekaligus.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Kembali ke contoh kasus
+Pemerintah
+“Kapan jalan ini diperbaiki?”
+Di Indonesia, warga bisa melaporkan masalah kepada pemerintah lewat ponsel. Mereka bisa melaporkan jalan rusak atau lampu jalan yang mati tanpa datang ke kantor. Salah satu layanannya adalah SP4N-LAPOR!, yang menghubungkan 718 kementerian, pemerintah daerah, dan BUMN. Sampai September 2026, layanan ini sudah menerima lebih dari 1,1 juta laporan [1]. Setiap laporan membantu pemerintah melihat apa yang perlu diperbaiki.
+Mengirim laporan sekarang mudah, tetapi mengurusnya masih lambat. Sebuah studi tahun 2026 tentang SP4N-LAPOR! menyebutkan bahwa petugas masih memilah laporan secara manual. Sebagian laporan juga tidak lengkap atau masuk ke instansi yang salah [2]. Selain itu, setiap orang menulis dengan kata-katanya sendiri. Dua laporan tentang masalah yang sama bisa terlihat seperti dua masalah berbeda. Kesulitan utamanya, petugas harus membaca dan membandingkan semua laporan, dan itu butuh waktu serta ketelitian.
+Supaya lebih jelas, berikut contoh yang kami buat. Sebuah jalan dekat sekolah rusak, dan 100 orang melaporkannya dalam satu minggu. Tiga dari laporan itu ada di bawah ini. Tidak satu pun menyebut nama jalannya, dan hanya dua yang menyebut sekolah. Petugas yang membacanya satu per satu harus menjawab 100 laporan. Bagi tim yang memperbaiki jalan, pekerjaannya hanya satu.
+aria-label: Contoh: Laporan minggu ini
+Laporan minggu ini
+100 baru
+“Ada lubang besar dekat sekolah.”
+Senin
+“Motor saya jatuh di jalan rusak itu.”
+Senin
+“Jalan di samping sekolah rusak lagi.”
+Selasa
+Masih ada 97 laporan lagi.
+Kelompokkan laporan
+Agar petugas tidak perlu mengerjakan semua itu, laporan harus dipilah sebelum dibaca. Bangkok sudah melakukan sebagiannya. Layanannya, Traffy Fondue, memakai AI untuk membaca setiap laporan dan mengirimnya ke instansi yang tepat. Layanan ini sudah mengurus lebih dari 1,33 juta laporan. Rata-rata waktu penyelesaian masalah turun dari sekitar satu bulan menjadi dua hari kerja [2]. Studi yang sama menyarankan agar SP4N-LAPOR! juga menemukan laporan ganda, dan agar laporan penting diperiksa oleh manusia. Namun, studi itu baru berupa rencana, bukan sistem yang sudah berjalan. Jadi, langkah ini masih perlu dikerjakan.
+Karena itu, kami akan membuat sistem yang mengelompokkan laporan lebih dulu. AI membaca setiap laporan, menyatukan laporan tentang masalah yang sama, dan menyarankan instansi yang sebaiknya mengerjakannya. Petugas Anda memeriksa kelompok itu dan menyetujuinya sebelum apa pun dikirim. Pekerjaan memilah jadi berkurang, tetapi keputusan tetap di tangan petugas. Dinas PU lalu menerima satu laporan, bukan 100, dan semua pelapor bisa memantau perbaikannya.
+Sistem pemerintah
+Tim Anda yang memutuskan
+“Ada lubang besar dekat sekolah.”
+“Motor saya jatuh di jalan rusak itu.”
+“Jalan di samping sekolah rusak lagi.”
+97 laporan lagi98 laporan lagi
+Satu masalah
+AI mengelompokkan 100 laporan dan menyarankan siapa yang mengerjakannya
+Petugas Anda
+Menyetujui sebelum laporan dikirim
+Dinas PU
+Menerima satu laporan dan memperbaiki jalan
+Semua pelapor bisa memantau perbaikannya
+Untuk mulai, kami membutuhkan laporan lama selama satu bulan yang nama pelapornya sudah dihapus, serta daftar tugas setiap instansi.
+Sumber
+[1] InfoPublik, “Kanal SP4N-LAPOR! Sarana Informasi untuk Perbaikan Kebijakan dan Layanan Publik”, 29 September 2026.
+[2] M. H. Anwar, S. Ratnawati dan D. Rahmawati, “Pengembangan Artificial Intelligence pada Website SP4N LAPOR dalam Mempermudah Pengaduan”, JoGaPA, vol. 3, no. 3, Juni 2026.
+Baca berikutnya
+Rumah sakit
+“Kenapa klaim kita dikembalikan?”
+Berhenti mengirim klaim dengan rekam medis yang belum lengkap.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
+Jadwalkan diskusi
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

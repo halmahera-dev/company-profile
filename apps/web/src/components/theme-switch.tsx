@@ -6,17 +6,17 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
-const choices = [
-  { value: "system", label: "System theme", icon: ComputerIcon },
-  { value: "light", label: "Light theme", icon: Sun03Icon },
-  { value: "dark", label: "Dark theme", icon: Moon02Icon },
-];
+const icons = [
+  { value: "system", icon: ComputerIcon },
+  { value: "light", icon: Sun03Icon },
+  { value: "dark", icon: Moon02Icon },
+] as const;
 
 function subscribeToNothing() {
   return function stop() {};
 }
 
-/* The server does not know the saved theme, so no choice is marked until the page runs. */
+/** The server does not know the saved theme, so no choice is marked until the page runs. */
 function useIsHydrated() {
   return useSyncExternalStore(
     subscribeToNothing,
@@ -25,14 +25,20 @@ function useIsHydrated() {
   );
 }
 
-export function ThemeSwitch() {
+export function ThemeSwitch({
+  label,
+  choices,
+}: {
+  label: string;
+  choices: Record<"system" | "light" | "dark", string>;
+}) {
   const { theme, setTheme } = useTheme();
   const isHydrated = useIsHydrated();
 
   return (
     <div className="rounded-full inset-ring inset-ring-border">
       <ToggleGroup
-        aria-label="Theme"
+        aria-label={label}
         size="icon"
         spacing={0.5}
         value={isHydrated && theme ? [theme] : []}
@@ -40,9 +46,9 @@ export function ThemeSwitch() {
           if (choice) setTheme(choice);
         }}
       >
-        {choices.map(function renderChoice({ value, label, icon }) {
+        {icons.map(function renderChoice({ value, icon }) {
           return (
-            <ToggleGroupItem key={value} value={value} aria-label={label}>
+            <ToggleGroupItem key={value} value={value} aria-label={choices[value]}>
               <HugeiconsIcon icon={icon} />
             </ToggleGroupItem>
           );

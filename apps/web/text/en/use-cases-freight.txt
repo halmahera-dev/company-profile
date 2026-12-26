@@ -1,0 +1,71 @@
+title: Where is my container? · Halmahera
+description: Let your customers track their container without calling you.
+Halmahera
+aria-label: Main
+Services
+Use cases
+About
+aria-label: ID, baca dalam Bahasa Indonesia
+ID
+Book a call
+aria-label: Main
+aria-label: Menu
+Back to use case
+Freight
+“Where is my container?”
+A company that sends goods by sea gives its container to a freight company and then waits. It plans its trucks, its warehouse and its own customers around the day when the ship arrives. For this reason, the arrival day is often more important to the customer than the place where the ship is now.
+Although every ship has a schedule, many ships do not keep it. In September 2026, only 50.6% of container ships around the world arrived on time, and the late ones were 6.65 days late on average [1]. The news about a delay also moves slowly. In a 2026 survey by Descartes, a logistics software company, 37% of logistics companies said that they phone the carrier to ask about a shipment, and 41% use spreadsheets and emails [2]. The main difficulty is that the new date reaches your team first, and each customer must call to hear it.
+To show this difficulty more clearly, here is an example we made. A container leaves Singapore and should arrive in Jakarta on Thursday. The ship is one day late, so the customs check and the arrival both move to Friday. Your team knows this, but the customer has already booked a truck for Thursday. One late ship can carry containers for many customers, and each of them asks the same question.
+aria-label: Example: Container to Jakarta
+Your customer sees
+Container to Jakarta
+Arrives Thursday
+Left Singapore
+Done
+At sea
+Now
+Customs check in Jakarta
+Thursday morning
+We will update this page if anything changes.
+Add a one-day delay
+To answer this question before the customer asks it, the new date must be easy to share. Indonesia already works on part of this. The National Logistics Ecosystem, a project that Indonesian Customs started, includes a national system to track goods from the arrival of a ship to its departure. In October 2024, Customs wrote that the platform was still being tested, and that some companies could not connect their systems to it [3]. A national system like this can show where the goods are. However, your customer also needs to know what a delay changes for their own container, and that message still comes from you.
+Because that message comes from you, we would build one page for each shipment. Your team adds a delay once, and every later stop on the route changes with it. Your customer opens the page and sees the new arrival day and what happens next, in plain words. Your team decides what the customer sees. The customer can then move the truck to Friday without calling you.
+Freight system
+Your team is in control
+Left Singapore
+Done
+At sea
+Now
+Your team
+Adds a delay once, and every later stop changes
+Customs check
+Thursday Friday
+Reaches Jakarta
+Thursday Friday
+Your customer sees
+“The ship is one day late. Your container now arrives on Friday.”
+To start, we need one route and the messages your customers send you about it.
+Sources
+[1] Sea-Intelligence, “Global Schedule Reliability Records a Marginal Gain in September”, 28 October 2026.
+[2] M. Lloyd, “A Decade of Data Shows Why the Transportation Visibility Bar Keeps Rising”, Logistics Viewpoints, 1 December 2026.
+[3] Indonesian Customs Administration, “National Logistics Ecosystem: Indonesia’s holistic approach to trade facilitation”, WCO News, no. 105, 31 October 2024.
+Read next
+Distributors
+“Does this shop still owe us?”
+Know who still owes you before you send more stock.
+Read
+Tell us your question.
+We’ll show you what we would build first.
+Book a call
+aria-label: Footer
+Design
+Software
+Business
+Intelligence
+Use cases
+GitHub
+support@halmahera.site
+aria-label: Theme
+aria-label: System theme
+aria-label: Light theme
+aria-label: Dark theme

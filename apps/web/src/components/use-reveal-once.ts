@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-// Visible by default. Only an element below the fold is hidden, so nothing flashes on load.
+/** Visible by default. Only an element below the fold is hidden, so nothing flashes on load. */
 export function useRevealOnce(ref: React.RefObject<HTMLElement | null>) {
   useEffect(
     function revealOnceWhenSeen() {

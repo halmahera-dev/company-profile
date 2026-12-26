@@ -1,8 +1,5 @@
 import type { Photo } from "./use-cases";
 
-/* A card opens its letters under the pointer. A chapter opens them once, when the reader arrives. */
-export type LetterSurface = "card" | "chapter";
-
 interface Letter {
   x: number;
   y: number;
@@ -13,13 +10,10 @@ interface Letter {
   pace: number;
 }
 
-const LETTERS = "+xxX00888SS##@@";
-const FRAME_MS = 33;
+const letterRamp = "+xxX00888SS##@@";
+const frameMs = 33;
 
-const letterSizes = {
-  card: { width: 7, height: 11.5, fontPx: 9.5 },
-  chapter: { width: 8, height: 13, fontPx: 10 },
-};
+const letterSize = { width: 8, height: 13, fontPx: 10 };
 
 function clamp(value: number) {
   return Math.min(1, Math.max(0, value));
@@ -30,7 +24,7 @@ function smooth(value: number) {
   return share * share * (3 - 2 * share);
 }
 
-/* The same numbers always give the same result, so a photo keeps its letters when it is resized. */
+/** The same numbers always give the same result, so a photo keeps its letters when it is resized. */
 function chanceAt(a: number, b: number) {
   const value = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
   return value - Math.floor(value);
@@ -49,7 +43,7 @@ function whenLoaded(image: HTMLImageElement, signal: AbortSignal) {
   });
 }
 
-/* A bright version of the colour around a letter, so it blends with its subject and still stands out. */
+/** A bright version of the colour around a letter, so it blends with its subject and still stands out. */
 function tintedColor(color: number[], brightness: number) {
   const grey = color[0] * 0.3 + color[1] * 0.59 + color[2] * 0.11;
   const hue = color.map((channel) => channel - grey);
@@ -62,17 +56,16 @@ function tintedColor(color: number[], brightness: number) {
   return `rgb(${channels})`;
 }
 
-/* Reads the photo once for each size: which cells get a letter, how bright it is and in which colour. */
+/** Reads the photo once for each size: which cells get a letter, how bright it is and in which colour. */
 function placeLetters(
   photo: Photo,
   image: HTMLImageElement,
   mask: HTMLImageElement,
-  cell: { width: number; height: number },
   frame: { width: number; height: number },
 ) {
   const { offsetWidth: width, offsetHeight: height, offsetLeft: left, offsetTop: top } = image;
-  const columns = Math.ceil(width / cell.width);
-  const rows = Math.ceil(height / cell.height);
+  const columns = Math.ceil(width / letterSize.width);
+  const rows = Math.ceil(height / letterSize.height);
   const sampler = document.createElement("canvas");
   sampler.width = columns;
   sampler.height = rows;
@@ -80,7 +73,7 @@ function placeLetters(
   context.imageSmoothingQuality = "high";
 
   function readPixels(picture: HTMLImageElement) {
-    context.drawImage(picture, 0, 0, width / cell.width, height / cell.height);
+    context.drawImage(picture, 0, 0, width / letterSize.width, height / letterSize.height);
     return context.getImageData(0, 0, columns, rows).data;
   }
 
@@ -106,7 +99,7 @@ function placeLetters(
     return Math.hypot((across - point.x) * ratio, down - point.y);
   }
 
-  /* One cell alone can be almost black, so its neighbours on the same subject count too. */
+  /** One cell alone can be almost black, so its neighbours on the same subject count too. */
   function colorAround(column: number, row: number) {
     const sum = [0, 0, 0];
     for (let y = Math.max(0, row - 2); y <= Math.min(rows - 1, row + 2); y++) {
@@ -122,9 +115,10 @@ function placeLetters(
 
   const letters: Letter[] = [];
   for (const { column, row, brightness } of spots) {
-    const x = left + column * cell.width;
-    const y = top + row * cell.height;
-    if (x < -cell.width || x > frame.width || y < -cell.height || y > frame.height) continue;
+    const x = left + column * letterSize.width;
+    const y = top + row * letterSize.height;
+    if (x < -letterSize.width || x > frame.width || y < -letterSize.height || y > frame.height)
+      continue;
 
     const chance = chanceAt(row, column);
     const { face } = photo;
@@ -140,8 +134,8 @@ function placeLetters(
 
     const edgeNoise = (chanceAt(column, row) - 0.5) * 0.16 * (photo.lettersReach.full / 0.62);
     letters.push({
-      x: x + cell.width / 2,
-      y: y + cell.height / 2,
+      x: x + letterSize.width / 2,
+      y: y + letterSize.height / 2,
       light,
       color: tintedColor(colorAround(column, row), brightness * photo.brightness),
       distance: distanceTo(photo.lettersStart, column, row) + edgeNoise,
@@ -152,18 +146,11 @@ function placeLetters(
   return letters;
 }
 
-/* Letters gather on part of a photo and slowly change. Returns a function that stops them. */
-export function playLetters(
-  canvas: HTMLCanvasElement,
-  image: HTMLImageElement,
-  photo: Photo,
-  surface: LetterSurface,
-) {
+/** Letters gather on part of a photo when the reader arrives, and slowly change. Returns a function that stops them. */
+export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, photo: Photo) {
   const frame = canvas.parentElement!;
   const context = canvas.getContext("2d")!;
-  const letterSize = letterSizes[surface];
-  const { full, cardAtRest, chapterAtRest } = photo.lettersReach;
-  const restReach = surface === "card" ? cardAtRest : chapterAtRest;
+  const { full, atRest } = photo.lettersReach;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const cleanup = new AbortController();
   const { signal } = cleanup;
@@ -185,7 +172,7 @@ export function playLetters(
     context.textAlign = "center";
     context.textBaseline = "middle";
 
-    const reach = restReach + (full - restReach) * openness;
+    const reach = atRest + (full - atRest) * openness;
     const softEdge = 0.12 * (full / 0.62);
     for (const letter of letters) {
       const presence = smooth((reach - letter.distance) / softEdge);
@@ -199,22 +186,21 @@ export function playLetters(
         presence * (0.52 + 0.22 * flicker) * fade * (0.85 + 0.15 * letter.light);
       context.fillStyle = letter.color;
       const step = Math.floor(letter.light * 15 + (flicker - 0.5) * 2.4);
-      context.fillText(LETTERS[Math.min(14, Math.max(0, step))], letter.x, letter.y);
+      context.fillText(letterRamp[Math.min(14, Math.max(0, step))], letter.x, letter.y);
     }
   }
 
   function tick(now: number) {
     frameId = requestAnimationFrame(tick);
     const elapsed = now - lastFrame;
-    if (elapsed < FRAME_MS) return;
+    if (elapsed < frameMs) return;
     lastFrame = now;
     clock += Math.min(60, elapsed);
-    const easeMs = surface === "chapter" ? 650 : targetOpenness ? 300 : 180;
-    openness += (targetOpenness - openness) * (1 - Math.exp(-Math.min(60, elapsed) / easeMs));
+    openness += (targetOpenness - openness) * (1 - Math.exp(-Math.min(60, elapsed) / 650));
     draw();
   }
 
-  /* With reduced motion the letters stand still and fully open. */
+  /** With reduced motion the letters stand still and fully open. */
   function update() {
     const shouldPlay = isInView && letters.length > 0 && !reducedMotion.matches;
     if (shouldPlay && !frameId) {
@@ -224,14 +210,9 @@ export function playLetters(
       frameId = 0;
     }
     if (reducedMotion.matches && letters.length > 0) {
-      openness = surface === "chapter" ? 1 : targetOpenness;
+      openness = 1;
       draw();
     }
-  }
-
-  function open(isOpen: boolean) {
-    targetOpenness = Number(isOpen);
-    update();
   }
 
   function resize() {
@@ -239,7 +220,7 @@ export function playLetters(
     const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(frame.clientWidth * pixelRatio);
     canvas.height = Math.round(frame.clientHeight * pixelRatio);
-    letters = placeLetters(photo, image, mask, letterSize, {
+    letters = placeLetters(photo, image, mask, {
       width: frame.clientWidth,
       height: frame.clientHeight,
     });
@@ -251,23 +232,13 @@ export function playLetters(
   const visibility = new IntersectionObserver(
     function onVisibility([entry]) {
       isInView = entry.isIntersecting;
-      if (surface === "chapter" && entry.intersectionRatio > 0.3) targetOpenness = 1;
+      if (entry.intersectionRatio > 0.3) targetOpenness = 1;
       update();
     },
     { threshold: [0, 0.31] },
   );
   visibility.observe(frame);
   reducedMotion.addEventListener("change", update, { signal });
-
-  const link = surface === "card" && canvas.closest("a");
-  if (link) {
-    link.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && open(true), {
-      signal,
-    });
-    link.addEventListener("pointerleave", () => open(false), { signal });
-    link.addEventListener("focus", () => open(link.matches(":focus-visible")), { signal });
-    link.addEventListener("blur", () => open(false), { signal });
-  }
 
   async function start() {
     await whenLoaded(image, signal);

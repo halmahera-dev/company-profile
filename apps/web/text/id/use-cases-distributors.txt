@@ -1,0 +1,77 @@
+title: Toko ini masih punya utang? · Halmahera
+description: Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Kembali ke contoh kasus
+Distributor
+“Toko ini masih punya utang?”
+Banyak orang Indonesia membeli beras, sabun, dan camilan di warung atau toko kecil dekat rumah. Pada awal 2025, toko kecil dan pasar menyumbang 67% penjualan barang kebutuhan sehari-hari di negara ini [1]. Distributor mengantar barang ke toko-toko itu, dan sering mengizinkan toko membayar belakangan. Dengan begitu, rak toko tetap penuh dan distributor bisa menjual lebih banyak.
+Penjualan dengan tempo mendatangkan lebih banyak pesanan, tetapi uangnya bisa lama kembali. Sebuah studi tentang distributor di Padang menunjukkan seberapa lama. Pelanggannya harus membayar dalam 14 hari, tetapi pada 2019 mereka rata-rata baru membayar setelah sekitar 71 hari. Pada akhir tahun itu, 18% dari utang mereka belum dibayar [2]. Kesulitan utamanya, yang bertemu dengan toko adalah tenaga penjual, sedangkan daftar tagihan yang belum dibayar ada di kantor.
+Supaya lebih jelas, berikut contoh yang kami buat. Seorang tenaga penjual mengunjungi Toko Melati, toko keenam dari 14 toko hari itu. Toko itu ingin memesan 20 karung beras lagi, dan stok yang tersedia ada 48 karung. Tagihan terakhirnya sudah terlambat 14 hari. Jika tenaga penjual tidak tahu, toko mendapat beras lagi dan utangnya bertambah. Jika tahu, dia bisa meminta pembayaran selagi masih di toko.
+aria-label: Contoh: Toko Melati
+Toko Melati
+Kunjungan 6 dari 14
+Stok beras
+48 karung
+Pesanan baru
+aria-label: Kurangi empat karung
+−
+20 karung
+aria-label: Tambah empat karung
++
+Tagihan terakhir
+Terlambat 14 hari
+Minta pembayaran tagihan terakhir sebelum mengirim barang lagi.
+Catat pembayaran
+Untuk mencegahnya, beberapa distributor menghentikan pesanan baru dari toko yang belum membayar. Distributor di Padang itu sudah punya aturan ini. Kantornya menahan tagihan baru untuk pelanggan yang masih berutang, lalu mengizinkannya lagi setelah pelanggan membayar. Namun, tim penjualan mengumpulkan pembayaran lebih dulu, baru menyerahkan laporan ke kantor. Kantor lalu mengetiknya ke program akuntansi [2]. Utang pelanggan tetap naik dari Rp2,5 miliar pada 2016 menjadi Rp4,6 miliar pada 2019, sementara penjualan juga naik. Aturan di kantor tidak cukup jika pesanan dibuat di toko.
+Karena pesanan dibuat di toko, kami akan memberi tenaga penjual dan kantor satu catatan yang sama. Di toko, tenaga penjual memeriksa stok dan tagihan yang belum dibayar, menagih pembayaran, lalu mengirim pesanan. Kantor melihat angka yang sama pada waktu yang sama, jadi tidak ada yang mengetik ulang laporan. Sistem ini mulai dari daftar stok dan tagihan Anda yang belum dibayar. Tenaga penjual tetap menentukan cara berbicara dengan pemilik toko, tetapi dia tahu siapa yang masih berutang sebelum barang dikirim lagi.
+Sistem distributor
+Tim Anda yang memutuskan
+Di toko
+Periksa stok dan tagihan yang belum dibayar
+Tagih pembayaran
+Kirim pesanan
+Toko Melati
+Stok beras
+48 karung
+Tagihan terakhir
+Terlambat 14 hari
+Pesanan baru
+20 karung
+Di kantor
+Melihat angka yang sama pada waktu yang sama
+Tahu siapa yang belum membayar sebelum barang dikirim lagi
+Yang Anda punya sekarang
+Daftar stok dan tagihan yang belum dibayar
+Untuk mulai, kami membutuhkan daftar stok, daftar tagihan yang belum dibayar, dan satu hari ikut berkeliling bersama seorang tenaga penjual.
+Sumber
+[1] Databoks, “Indonesia’s FMCG Product Sales Channel Landscape in Early 2025”, dengan data dari Kantar, 23 Juni 2025.
+[2] Yunus dan R. S. Wijaya, “Analisis Efektivitas Pengelolaan dan Sistem Pengendalian Piutang Pada PT. Gunung Naga Distribusi”, Jurnal Ekonomi dan Bisnis Dharma Andalas, vol. 23, no. 2, Juli 2021.
+Baca berikutnya
+Eksportir
+“Lot ini dari kebun mana?”
+Tunjukkan kebun asal setiap lot kepada pembeli Anda.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
+Jadwalkan diskusi
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

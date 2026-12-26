@@ -5,9 +5,9 @@ import "@/features/not-found/orrery.css";
 import type { SolidPaths } from "@/components/iso/iso-kit";
 
 import { barSvg, itemsAt, knobPointerSvg, shiftTo } from "@/features/not-found/frame";
-import { BASE_ART, GEAR_ART, LEVEL_ART, SUN_ART, TIP_ART } from "@/features/not-found/geometry";
-import { ARMS, MISSING, angleOf, planetCount } from "@/features/not-found/orrery";
-import { HEIGHT, WIDTH } from "@/features/not-found/view";
+import { baseArt, gearArt, levelArts, sunArt, tipArts } from "@/features/not-found/geometry";
+import { arms, missing, angleOf, planetCount } from "@/features/not-found/orrery";
+import { height, width } from "@/features/not-found/view";
 
 type Tone = "hi" | "mid" | "lo" | "faint";
 
@@ -99,7 +99,7 @@ function FaceText({
   );
 }
 
-function knob(parts: typeof BASE_ART.knobLeft, key: string, pointer?: string) {
+function knob(parts: typeof baseArt.knobLeft, key: string, pointer?: string) {
   return (
     <g key={key}>
       <Solid paths={parts.washer} tone="lo" crease="faint" />
@@ -187,21 +187,21 @@ function Orb({
   );
 }
 
-const LABEL = `An orrery, a desk model of the solar system, on a round base. A sun sits on a column with ${ARMS.length} arms. ${planetCount} arms carry a planet. Arm ${MISSING + 1} ends in an empty socket where a planet should be, like the page you were looking for.`;
+const label = `An orrery, a desk model of the solar system, on a round base. A sun sits on a column with ${arms.length} arms. ${planetCount} arms carry a planet. Arm ${missing + 1} ends in an empty socket where a planet should be, like the page you were looking for.`;
 
-const REST_ORDER = itemsAt(0).map(function idOf(item) {
+const restOrder = itemsAt(0).map(function idOf(item) {
   return item.id;
 });
-const REST_BARS = ARMS.map(function barAt(_, index) {
+const restBars = arms.map(function barAt(_, index) {
   return barSvg(index, angleOf(index, 0));
 });
-const REST_SHIFTS = ARMS.map(function shiftAt(_, index) {
+const restShifts = arms.map(function shiftAt(_, index) {
   return shiftTo(index, angleOf(index, 0));
 });
-const REST_POINTER = knobPointerSvg(0);
+const restPointer = knobPointerSvg(0);
 
 export function OrreryFigure() {
-  const tips = TIP_ART.map(function renderTip(tip, index) {
+  const tips = tipArts.map(function renderTip(tip, index) {
     if (tip.kind === "planet") {
       return (
         <g key={`tip-${index}`}>
@@ -239,7 +239,7 @@ export function OrreryFigure() {
     );
   });
 
-  const levels = LEVEL_ART.map(function renderLevel(level, index) {
+  const levels = levelArts.map(function renderLevel(level, index) {
     return (
       <g key={`level-${index}`}>
         <Solid
@@ -260,14 +260,14 @@ export function OrreryFigure() {
   const sun = (
     <g key="sun">
       <Solid
-        paths={SUN_ART.neck}
+        paths={sunArt.neck}
         tone="mid"
         crease="faint"
-        inner={<Line d={SUN_ART.neckSeam} tone="faint" />}
+        inner={<Line d={sunArt.neckSeam} tone="faint" />}
       />
-      <Glow id="orrery-glow-sun" hue="orrery-sun" {...SUN_ART.glow} spread={6} />
-      <Orb id="orrery-orb-sun" hue="orrery-sun" {...SUN_ART.glow}>
-        <Line d={SUN_ART.equator} tone="lo" />
+      <Glow id="orrery-glow-sun" hue="orrery-sun" {...sunArt.glow} spread={6} />
+      <Orb id="orrery-orb-sun" hue="orrery-sun" {...sunArt.glow}>
+        <Line d={sunArt.equator} tone="lo" />
       </Orb>
     </g>
   );
@@ -275,11 +275,11 @@ export function OrreryFigure() {
   function renderItem(id: string) {
     const index = Number(id.split("-")[1]);
     if (id.startsWith("bar-")) {
-      return <g key={id} dangerouslySetInnerHTML={{ __html: REST_BARS[index] }} />;
+      return <g key={id} dangerouslySetInnerHTML={{ __html: restBars[index] }} />;
     }
     if (id.startsWith("tip-")) {
       return (
-        <g key={id} transform={REST_SHIFTS[index]}>
+        <g key={id} transform={restShifts[index]}>
           {tips[index]}
         </g>
       );
@@ -293,14 +293,14 @@ export function OrreryFigure() {
         <div className="iso-stage">
           <svg
             className="iso-svg"
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            viewBox={`0 0 ${width} ${height}`}
             role="img"
-            aria-label={LABEL}
+            aria-label={label}
             focusable="false"
           >
             <g key="base">
-              <path className="iso-halo" d={BASE_ART.halo} />
-              {BASE_ART.feet.map(function renderFoot([flange, foot], index) {
+              <path className="iso-halo" d={baseArt.halo} />
+              {baseArt.feet.map(function renderFoot([flange, foot], index) {
                 return (
                   <g key={index}>
                     <Solid paths={flange} tone="lo" crease="faint" />
@@ -308,60 +308,60 @@ export function OrreryFigure() {
                   </g>
                 );
               })}
-              <Solid paths={BASE_ART.lower} tone="mid" crease="faint" />
-              <Line d={BASE_ART.ledgeRings} tone="lo" />
-              <Dots points={BASE_ART.ledgeScrews} size={0.5} tone="mid" />
-              <Solid paths={BASE_ART.upper} tone="lo" crease="faint" />
-              <Line d={BASE_ART.ticksMinor} tone="lo" />
-              <Line d={BASE_ART.ticksMajor} tone="mid" />
-              <Line d={BASE_ART.tracks} tone="faint" />
-              <Solid paths={BASE_ART.pad} tone="mid" crease="faint" />
-              <Line d={BASE_ART.padRings} tone="lo" />
-              <Dots points={BASE_ART.padScrews} size={0.5} tone="mid" />
-              <Solid paths={BASE_ART.plate} tone="mid" crease="faint" />
-              <Line d={BASE_ART.plateInner} tone="faint" />
-              <FaceText transform={BASE_ART.plateText} size={8} tone="hi" anchor="middle">
+              <Solid paths={baseArt.lower} tone="mid" crease="faint" />
+              <Line d={baseArt.ledgeRings} tone="lo" />
+              <Dots points={baseArt.ledgeScrews} size={0.5} tone="mid" />
+              <Solid paths={baseArt.upper} tone="lo" crease="faint" />
+              <Line d={baseArt.ticksMinor} tone="lo" />
+              <Line d={baseArt.ticksMajor} tone="mid" />
+              <Line d={baseArt.tracks} tone="faint" />
+              <Solid paths={baseArt.pad} tone="mid" crease="faint" />
+              <Line d={baseArt.padRings} tone="lo" />
+              <Dots points={baseArt.padScrews} size={0.5} tone="mid" />
+              <Solid paths={baseArt.plate} tone="mid" crease="faint" />
+              <Line d={baseArt.plateInner} tone="faint" />
+              <FaceText transform={baseArt.plateText} size={8} tone="hi" anchor="middle">
                 404
               </FaceText>
-              <Dots points={BASE_ART.plateScrews} size={0.45} tone="mid" />
-              {knob(BASE_ART.knobLeft, "knob-left", BASE_ART.knobLeftPointer)}
-              {knob(BASE_ART.knobRight, "knob-right")}
+              <Dots points={baseArt.plateScrews} size={0.45} tone="mid" />
+              {knob(baseArt.knobLeft, "knob-left", baseArt.knobLeftPointer)}
+              {knob(baseArt.knobRight, "knob-right")}
             </g>
-            <g dangerouslySetInnerHTML={{ __html: REST_POINTER }} />
-            {TIP_ART.map(function renderShadow(tip, index) {
+            <g dangerouslySetInnerHTML={{ __html: restPointer }} />
+            {tipArts.map(function renderShadow(tip, index) {
               return (
-                <g key={`shadow-${index}`} transform={REST_SHIFTS[index]}>
+                <g key={`shadow-${index}`} transform={restShifts[index]}>
                   <path className="iso-halo orrery-shadow" d={tip.shadow} />
                 </g>
               );
             })}
             <g key="gear">
-              <Solid paths={GEAR_ART.flange} tone="mid" crease="faint" />
-              <Line d={GEAR_ART.flangeRings} tone="lo" />
-              <Dots points={GEAR_ART.flangeScrews} size={0.5} tone="mid" />
+              <Solid paths={gearArt.flange} tone="mid" crease="faint" />
+              <Line d={gearArt.flangeRings} tone="lo" />
+              <Dots points={gearArt.flangeScrews} size={0.5} tone="mid" />
               <Solid
-                paths={GEAR_ART.body}
+                paths={gearArt.body}
                 tone="mid"
                 crease="faint"
                 inner={
                   <>
-                    <Line d={GEAR_ART.knurl} tone="lo" />
-                    <Line d={GEAR_ART.seamLow} tone="faint" />
-                    <Line d={GEAR_ART.seamHigh} tone="faint" />
+                    <Line d={gearArt.knurl} tone="lo" />
+                    <Line d={gearArt.seamLow} tone="faint" />
+                    <Line d={gearArt.seamHigh} tone="faint" />
                   </>
                 }
               />
-              <Solid paths={GEAR_ART.cap} tone="mid" crease="faint" />
-              <Line d={GEAR_ART.capRings} tone="lo" />
-              <Dots points={GEAR_ART.capScrews} size={0.5} tone="mid" />
+              <Solid paths={gearArt.cap} tone="mid" crease="faint" />
+              <Line d={gearArt.capRings} tone="lo" />
+              <Dots points={gearArt.capScrews} size={0.5} tone="mid" />
               <Solid
-                paths={GEAR_ART.neck}
+                paths={gearArt.neck}
                 tone="mid"
                 crease="faint"
-                inner={<Line d={GEAR_ART.neckSeam} tone="faint" />}
+                inner={<Line d={gearArt.neckSeam} tone="faint" />}
               />
             </g>
-            <g>{REST_ORDER.map(renderItem)}</g>
+            <g>{restOrder.map(renderItem)}</g>
           </svg>
         </div>
       </div>

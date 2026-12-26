@@ -3,6 +3,7 @@
   "name": "halmahera-web",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-05-05",
+  "keep_names": false,
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",

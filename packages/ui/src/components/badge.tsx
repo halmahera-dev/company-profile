@@ -49,7 +49,7 @@ function Badge({
   });
 }
 
-/* A square status mark. Always put a word beside it. */
+/** A square status mark. Always put a word beside it. */
 function BadgeMarker({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span

@@ -30,12 +30,12 @@ export interface SolidPaths {
 export type Tone = "hi" | "mid" | "lo" | "faint";
 export type LineTone = Tone | "lit" | "red" | "green" | "blue";
 
-export const AZIMUTH = 45;
-export const ELEVATION = 30;
-export const SHADES = 4;
+export const defaultAzimuth = 45;
+export const defaultElevation = 30;
+export const shades = 4;
 
-const RADIANS = Math.PI / 180;
-const UNIT = Math.sqrt(1.6);
+const radians = Math.PI / 180;
+const unit = Math.sqrt(1.6);
 
 interface Camera {
   sinA: number;
@@ -45,15 +45,19 @@ interface Camera {
   k: number;
 }
 
-export function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }: Projection): Camera {
-  const a = azimuth * RADIANS;
-  const e = elevation * RADIANS;
+export function cameraOf({
+  scale,
+  azimuth = defaultAzimuth,
+  elevation = defaultElevation,
+}: Projection): Camera {
+  const a = azimuth * radians;
+  const e = elevation * radians;
   return {
     sinA: Math.sin(a),
     cosA: Math.cos(a),
     sinE: Math.sin(e),
     cosE: Math.cos(e),
-    k: scale * UNIT,
+    k: scale * unit,
   };
 }
 
@@ -105,7 +109,7 @@ export function roundedPlan({ x, y, w, d, r }: Plan, steps = 8): Plane[] {
   for (const [cx, cy, start] of corners) {
     const count = radius > 0 ? steps : 0;
     for (let step = 0; step <= count; step++) {
-      const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+      const angle = (start + (count ? (90 * step) / count : 45)) * radians;
       out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
     }
   }
@@ -229,14 +233,14 @@ export function extrude(
     }
     fill = parts.join("");
   }
-  const buckets: string[][] = Array.from({ length: SHADES }, () => []);
+  const buckets: string[][] = Array.from({ length: shades }, () => []);
   if (height > 0) {
     const [lx, ly] = [-sinA, cosA];
     for (let index = 0; index < count; index++) {
       if (!facing[index]) continue;
       const [nx, ny] = normals[index]!;
       const lit = (nx * lx + ny * ly + 1) / 2;
-      const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+      const shade = Math.min(shades - 1, Math.max(0, Math.floor(lit * shades)));
       const next = (index + 1) % count;
       buckets[shade]!.push(
         pathOf(oriented([top[index]!, top[next]!, bottom[next]!, bottom[index]!]), true),
@@ -680,7 +684,12 @@ export function fitProjection(
   points: Point3[],
   width: number,
   height: number,
-  { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION }: FitOptions = {},
+  {
+    pad = 24,
+    headroom = 0,
+    azimuth = defaultAzimuth,
+    elevation = defaultElevation,
+  }: FitOptions = {},
 ): Projection {
   const unit: Projection = { origin: [0, 0], scale: 1, azimuth, elevation };
   const flat = points.map((point) => iso(point, unit));
@@ -960,7 +969,7 @@ export function figureSvg({
   standalone = false,
   className,
 }: FigureOptions) {
-  const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+  const style = standalone ? `<style>${isoCss}</style>` : "";
   return `<svg${attrs({
     xmlns: "http://www.w3.org/2000/svg",
     class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
@@ -1037,10 +1046,10 @@ export interface PageOptions {
 }
 
 export function pageHtml({ title, theme = "dark", body, script = "", width = 650 }: PageOptions) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${isoCss}${pageCss.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}</script>` : ""}</body></html>`;
 }
 
-const PAGE_CSS = `
+const pageCss = `
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body[data-theme="light"]{color-scheme:light}
@@ -1048,7 +1057,7 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
 `;
 
-export const ISO_CSS = `
+export const isoCss = `
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;

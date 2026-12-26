@@ -1,21 +1,21 @@
 import { cameraOf, fitProjection, type Point3, type Projection } from "@/components/iso/iso-kit";
 
-export const WIDTH = 640;
-export const HEIGHT = 640;
+export const width = 640;
+export const height = 640;
 
-export const RING_R = 28;
-export const RING_BAND = 1.35;
-export const THICK = 4.2;
-export const PLANET_R = 3.5;
-export const LETTER_W = 22;
-export const LETTER_H = 28;
-export const STEM_W = 5.5;
-export const BAR_H = 5.5;
+export const ringR = 28;
+export const ringBand = 1.35;
+export const thick = 4.2;
+export const planetR = 3.5;
+export const letterW = 22;
+export const letterH = 28;
+export const stemW = 5.5;
+export const barH = 5.5;
 
-const AZIMUTH = 45;
-const ELEVATION = 30;
-const YAW = (16 * Math.PI) / 180;
-const TILT = (18 * Math.PI) / 180;
+const azimuth = 45;
+const elevation = 30;
+const yaw = (16 * Math.PI) / 180;
+const tilt = (18 * Math.PI) / 180;
 
 function cross(a: Point3, b: Point3): Point3 {
   return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -33,23 +33,23 @@ function turn(axis: Point3, vec: Point3, angle: number): Point3 {
   ];
 }
 
-const AIM: Projection = { origin: [0, 0], scale: 1, azimuth: AZIMUTH, elevation: ELEVATION };
-const { sinA, cosA, sinE, cosE } = cameraOf(AIM);
+const aim: Projection = { origin: [0, 0], scale: 1, azimuth: azimuth, elevation: elevation };
+const { sinA, cosA, sinE, cosE } = cameraOf(aim);
 const view: Point3 = [cosA * cosE, sinA * cosE, sinE];
 const right: Point3 = [sinA, -cosA, 0];
 const up0: Point3 = [-cosA * sinE, -sinA * sinE, cosE];
-const yawedRight = turn(up0, right, YAW);
-const yawedView = turn(up0, view, YAW);
+const yawedRight = turn(up0, right, yaw);
+const yawedView = turn(up0, view, yaw);
 
 export const U = yawedRight;
-export const N = turn(yawedRight, yawedView, TILT);
-export const UP = turn(yawedRight, up0, TILT);
+export const N = turn(yawedRight, yawedView, tilt);
+export const up = turn(yawedRight, up0, tilt);
 
 export function onMark(x: number, y: number, s = 0): Point3 {
   return [
-    N[0] * s + U[0] * x + UP[0] * y,
-    N[1] * s + U[1] * x + UP[1] * y,
-    N[2] * s + U[2] * x + UP[2] * y,
+    N[0] * s + U[0] * x + up[0] * y,
+    N[1] * s + U[1] * x + up[1] * y,
+    N[2] * s + U[2] * x + up[2] * y,
   ];
 }
 
@@ -60,16 +60,16 @@ function around(radius: number, s: number): Point3[] {
   });
 }
 
-const reach = RING_R + RING_BAND + PLANET_R;
+const reach = ringR + ringBand + planetR;
 
 export const P = fitProjection(
   [
-    ...around(reach, THICK / 2),
-    ...around(reach, -THICK / 2),
-    onMark(-LETTER_W / 2, -LETTER_H / 2, THICK / 2),
-    onMark(LETTER_W / 2, LETTER_H / 2, -THICK / 2),
+    ...around(reach, thick / 2),
+    ...around(reach, -thick / 2),
+    onMark(-letterW / 2, -letterH / 2, thick / 2),
+    onMark(letterW / 2, letterH / 2, -thick / 2),
   ],
-  WIDTH,
-  HEIGHT,
-  { pad: 48, azimuth: AZIMUTH, elevation: ELEVATION },
+  width,
+  height,
+  { pad: 48, azimuth: azimuth, elevation: elevation },
 );

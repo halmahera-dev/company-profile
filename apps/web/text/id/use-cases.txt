@@ -1,0 +1,49 @@
+title: Contoh kasus · Halmahera
+description: Pertanyaan yang setiap hari didengar pemerintah, rumah sakit, perusahaan logistik, distributor, dan eksportir, serta cara kami menjawabnya.
+Halmahera
+aria-label: Utama
+Layanan
+Contoh kasus
+Tentang kami
+aria-label: EN, read in English
+EN
+Jadwalkan diskusi
+aria-label: Utama
+aria-label: Menu
+Temukan pertanyaan yang Anda dengar setiap hari.
+Pilih satu pertanyaan untuk membaca cara kami menjawabnya. Kami membuat contoh ini untuk menunjukkan apa yang bisa kami bangun. Ini bukan cerita klien kami.
+Pemerintah
+“Kapan jalan ini diperbaiki?”
+Urus seratus laporan tentang satu jalan rusak sekaligus.
+Baca
+Rumah sakit
+“Kenapa klaim kita dikembalikan?”
+Berhenti mengirim klaim dengan rekam medis yang belum lengkap.
+Baca
+Logistik
+“Kontainer saya sampai mana?”
+Pelanggan bisa melacak kontainernya tanpa menelepon Anda.
+Baca
+Distributor
+“Toko ini masih punya utang?”
+Ketahui siapa yang belum membayar sebelum Anda mengirim barang lagi.
+Baca
+Eksportir
+“Lot ini dari kebun mana?”
+Tunjukkan kebun asal setiap lot kepada pembeli Anda.
+Baca
+Ceritakan pertanyaan Anda.
+Kami akan menunjukkan apa yang kami buat lebih dulu.
+Jadwalkan diskusi
+aria-label: Bagian bawah halaman
+Desain
+Software
+Bisnis
+Kecerdasan
+Contoh kasus
+GitHub
+support@halmahera.site
+aria-label: Tema
+aria-label: Tema sistem
+aria-label: Tema terang
+aria-label: Tema gelap

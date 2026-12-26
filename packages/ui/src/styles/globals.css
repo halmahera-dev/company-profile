@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -20,7 +21,6 @@
   );
 }
 
-/* Dark is the source scheme. Light is warm cream paper. Rose is the only accent. */
 :root {
   color-scheme: light;
   --background: #f2f1ed;
@@ -119,7 +119,6 @@
   --toast-shadow: 0 8px 24px #00000066, 0 0 0 1px var(--border);
 }
 
-/* Tints mix from the literals above. Declared on .dark too so a dark band recomputes them. */
 :root,
 .dark {
   --faint-foreground: color-mix(in srgb, var(--muted-foreground) 62%, var(--background));
@@ -214,33 +213,29 @@
   --color-button-secondary-hover: var(--button-secondary-hover);
   --color-surface-raised: var(--surface-raised);
   --color-faint-foreground: var(--faint-foreground);
-  /* Flat panels get a hairline rim inside the edge. Only floating layers cast a shadow. */
   --shadow-card: inset 0 0 0 1px var(--border);
   --shadow-inset: inset 0 0 0 1px var(--border), inset 0 1px 2px var(--edge-shade);
   --shadow-button: var(--button-shadow);
   --shadow-button-brand: var(--button-brand-shadow);
   --shadow-button-secondary: var(--button-secondary-shadow);
   --shadow-toast: var(--toast-shadow);
-  --radius-sm: 4px; /* inline code, tags, checkboxes, keys */
-  --radius-md: 8px; /* rows */
-  --radius-lg: 8px; /* tooltips */
-  --radius-xl: 8px; /* small cards */
-  --radius-2xl: 8px; /* fields, menu rows, alerts */
-  --radius-3xl: 12px; /* menus, popovers, toasts */
-  --radius-4xl: 12px; /* cards, dialogs, panels */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
 }
 
 @theme {
   --text-xs--letter-spacing: -0.01em;
   --font-weight-medium: 510;
   --font-weight-semibold: 590;
-  /* Color fades and enter/exit. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* Elements that move or resize on screen. */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --default-transition-duration: 160ms;
   --default-transition-timing-function: var(--ease-out);
-  /* Only floating layers cast a shadow. */
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 0 #0000;
@@ -250,7 +245,6 @@
   --shadow-2xl: var(--shadow-md);
 }
 
-/* The sticky header material. */
 @utility glass {
   background-color: var(--glass);
   box-shadow: var(--button-secondary-shadow);
@@ -268,7 +262,6 @@
   }
 }
 
-/* Every text field and select trigger. The line sits outside the box, so states never change its size. */
 @utility field-control {
   --field-focus-shadow:
     0 0 0 1px var(--brand), 0 0 0 4px color-mix(in srgb, var(--brand) 40%, transparent);
@@ -298,13 +291,11 @@
   }
 }
 
-/* An input inside a group. The group draws the field. */
 @utility field-plain {
   background-color: transparent;
   outline: none;
 }
 
-/* Press feedback on pointer-down. Popup triggers stay still so the popup does not jump. */
 @utility pressable {
   @media (prefers-reduced-motion: no-preference) {
     &:active:not([aria-haspopup]) {
@@ -313,7 +304,6 @@
   }
 }
 
-/* A side panel that opens and closes by size. Reduced motion jumps straight to the end. */
 @utility transition-panel-resize {
   @media (prefers-reduced-motion: no-preference) {
     transition-property: width, height;
@@ -322,14 +312,6 @@
   }
 }
 
-/* Resize and press on one element. Each property gets its own duration and curve. */
-@utility transition-resize-press {
-  transition-property: flex-grow, scale;
-  transition-duration: 500ms, 160ms;
-  transition-timing-function: var(--ease-in-out), var(--ease-out);
-}
-
-/* A device frame that changes between phone and laptop. */
 @utility transition-device {
   transition-property: width, height, border-radius;
   transition-duration: 500ms;
@@ -379,21 +361,18 @@
   letter-spacing: -0.012em;
 }
 
-/* Buttons, fields, menu rows, meta and help text. */
 @utility type-ui {
   font-size: 0.8125rem;
   line-height: 1.25rem;
   letter-spacing: -0.01em;
 }
 
-/* Text inside cards and dialogs. */
 @utility type-body {
   font-size: 0.9375rem;
   line-height: 1.5rem;
   letter-spacing: -0.011em;
 }
 
-/* Captions for figures, IDs, branch names and dates. */
 @utility type-label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -416,13 +395,6 @@
   }
 }
 
-@keyframes autoplay-progress {
-  from {
-    scale: 0 1;
-  }
-}
-
-/* The hero settles in one soft rise, then nothing else moves. */
 @utility rise-in {
   @media (prefers-reduced-motion: no-preference) {
     animation: rise-in 630ms var(--ease-out) both;
@@ -451,7 +423,6 @@
   }
 }
 
-/* Only the hero headline. One time per load. */
 @utility blur-in {
   display: inline-block;
 
@@ -465,7 +436,6 @@
   }
 }
 
-/* Section headings. Hidden below the fold, then blur in once when they enter view. */
 @utility blur-in-view {
   &[data-reveal="pending"] {
     opacity: 0;
@@ -482,7 +452,6 @@
   }
 }
 
-/* Content blocks. Hidden below the fold, then rise in once when they enter view. No blur. */
 @utility rise-in-view {
   &[data-reveal="pending"] {
     opacity: 0;
@@ -518,13 +487,11 @@
   }
 }
 
-/* One square of the loader. The light moves to the next square every 120ms. */
 @utility loader-square {
   animation: loader-step 960ms steps(1, end) infinite;
   animation-delay: calc(var(--square) * 120ms - 960ms);
 }
 
-/* A new screen fades in when it replaces the last one. */
 @utility fade-in {
   animation: fade-in 240ms var(--ease-out) both;
 }
@@ -536,7 +503,6 @@
   }
 }
 
-/* Content that replaces other content in place. It does not move, so the swap stays calm. */
 @utility swap-in {
   animation: swap-in 180ms var(--ease-out) both;
 
@@ -545,7 +511,6 @@
   }
 }
 
-/* A <details> opens and closes smoothly. Browsers without ::details-content keep the instant toggle. */
 @utility details-reveal {
   interpolate-size: allow-keywords;
 
@@ -573,7 +538,6 @@
   }
 }
 
-/* The orbit canvas shows after its first frame, not before. */
 @utility fade-in-ready {
   opacity: 0;
   transition: opacity 480ms var(--ease-out);
@@ -583,18 +547,6 @@
   }
 }
 
-/* A carousel advances when this bar finishes, and pauses with it. */
-@utility autoplay-progress {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: autoplay-progress 8s linear both;
-
-    [data-paused="true"] & {
-      animation-play-state: paused;
-    }
-  }
-}
-
-/* An image chip that sits inside a line of display text. */
 @utility inline-swatch {
   display: inline-block;
   height: 0.8em;
@@ -602,14 +554,12 @@
   vertical-align: -0.05em;
 }
 
-/* A dot field that fades out at the edges, like a map of islands. */
 @utility dot-field {
   background-image: radial-gradient(currentColor 1.2px, transparent 1.6px);
   background-size: 14px 14px;
   mask-image: radial-gradient(ellipse 70% 45% at 55% 40%, black, transparent);
 }
 
-/* A static near-white glow. A plain gradient: no blur filter, no animation, one paint. */
 @utility neutral-glow {
   background-image: radial-gradient(
     closest-side,
@@ -619,11 +569,6 @@
   );
 }
 
-/*
- * A 1px rose and indigo ring that follows the pointer.
- * Set --glow-x and --glow-y on the element. Plain gradients: no blur filter.
- * Active and reduced-motion states show a still ring.
- */
 @utility glow-ring {
   --glow-x: 50%;
   --glow-y: 50%;
@@ -659,8 +604,6 @@
   }
 }
 
-/* Sparse stars. Prime tile sizes keep the layers from lining up into a grid. */
-/* A card row that runs edge to edge. The first card lines up with the 72rem page column. */
 @utility card-row-inset {
   --row-inset: 1rem;
   padding-inline: max(var(--row-inset), calc((100% - 72rem) / 2 + var(--row-inset)));
@@ -671,7 +614,6 @@
   }
 }
 
-/* One, two, or three cards fit the row. The 1.5rem gap is subtracted first. */
 @utility card-row-item {
   flex-basis: 100%;
 
@@ -698,7 +640,6 @@
   mask-image: radial-gradient(ellipse 75% 70% at 65% 50%, black 20%, transparent);
 }
 
-/* A copy of a headline that glitches in short steps. Add glitch-mirror to flip its direction. */
 @utility glitch-layer {
   position: absolute;
   inset: 0;
@@ -787,17 +728,6 @@
   }
 }
 
-@utility caption-blur {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  mask-image: linear-gradient(to top, black 35%, transparent);
-
-  @media (prefers-reduced-transparency: reduce) {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -809,7 +739,6 @@
     @apply font-sans;
   }
 
-  /* Forced colors drop box shadows, so controls get a real edge and focus outline. */
   @media (forced-colors: active) {
     [data-slot]:is(button, [role="checkbox"], [role="radio"], [role="switch"]) {
       outline: 1px solid ButtonBorder !important;
@@ -820,7 +749,6 @@
     }
   }
 
-  /* Reduced motion keeps the fade of menus and dialogs and drops the movement. */
   @media (prefers-reduced-motion: reduce) {
     [data-slot$="-content"] {
       --tw-enter-scale: 1 !important;
