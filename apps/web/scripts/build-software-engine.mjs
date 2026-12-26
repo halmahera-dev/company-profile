@@ -481,7 +481,9 @@ const css =
   `
 .iso{--anatomy-paper:#08090A;--anatomy-face:#1E1F20;--anatomy-top:#26282A;--anatomy-shade-0:#101112;--anatomy-shade-1:#141516;--anatomy-shade-2:#191A1B;--anatomy-shade-3:#1E1F20;--anatomy-lit-top:#67232C;--anatomy-lit-shade:#39232E;--anatomy-hi:#D9DBDD;--anatomy-mid:#8A8F98;--anatomy-lo:#595C62;--anatomy-faint:#2C2F30;--anatomy-lit:#FF2357;--anatomy-halo:#000;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-weight:.8px}
 .e-ink,.e-lit{fill:#FF2357}.e-glass{fill:#0A0B0C}.e-a{fill:#C9CCD1}.e-b{fill:#595C62}.e-c{fill:#1E2122}.e-dark{fill:#33101A}.e-dot{fill:#F7F8F8}
-.e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}`;
+.e-name{fill:#F7F8F8;font:590 15px/20px "Inter Variable",Inter,system-ui,sans-serif;letter-spacing:-.01em}.e-say{fill:#8A8F98;font:400 13px/18px "Inter Variable",Inter,system-ui,sans-serif}
+.iso[data-theme="light"]{--anatomy-paper:#F2F1ED;--anatomy-face:#FFFFFF;--anatomy-top:#FCFCFA;--anatomy-shade-0:#CFCDC5;--anatomy-shade-1:#DBD9D2;--anatomy-shade-2:#E6E5DF;--anatomy-shade-3:#EFEEEA;--anatomy-lit-top:#FFC4CE;--anatomy-lit-shade:#FFA3B3;--anatomy-hi:#26251E;--anatomy-mid:#6B675D;--anatomy-lo:#8F8C84;--anatomy-faint:#CFCDC6;--anatomy-lit:#F40B4D;--anatomy-halo:#26251E;--anatomy-halo-opacity:.3;--anatomy-dot:#26251E}
+[data-theme="light"] :is(.e-ink,.e-lit){fill:#F40B4D}[data-theme="light"] :is(.e-glass,.e-dark){fill:#FFFFFF}[data-theme="light"] .e-a{fill:#45443D}[data-theme="light"] .e-b{fill:#B8B5AD}[data-theme="light"] .e-c{fill:#EFEEEA}[data-theme="light"] .e-dot{fill:#26251E}`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img"><style>${css}</style>${body}</svg>`;
 
 /** the few numbers the page needs to move it */
@@ -523,7 +525,7 @@ const data = {
 };
 /** Its own class names keep the drawing apart from iso.css, which other pages load. */
 function scope(markup) {
-  return markup.replaceAll(/(?<=class="|[ .])iso(?=[ "{:-])/g, "engine");
+  return markup.replaceAll(/(?<=class="|[ .])iso(?=[ "{:[-])/g, "engine");
 }
 writeFileSync(
   "public/home/software-engine.json",

@@ -1,17 +1,12 @@
 import { BlurInHeading } from "@/components/blur-in-heading";
 import { BookingButton } from "@/components/booking-button";
+import { ThemedImage } from "@/components/themed-image";
 import { type Locale } from "@/i18n/locales";
 
 import { homeContent } from "./content";
 import "./ending.css";
 
-const crew = [
-  { id: "product", picture: "/home/person-product.webp" },
-  { id: "design", picture: "/home/person-design.webp" },
-  { id: "research", picture: "/home/person-research.webp" },
-  { id: "software", picture: "/home/person-software.webp" },
-  { id: "data", picture: "/home/person-data.webp" },
-] as const;
+const crew = ["product", "design", "research", "software", "data"] as const;
 
 export function Ending({ locale }: { locale: Locale }) {
   const { title, body, crew: roles } = homeContent[locale].ending;
@@ -27,13 +22,24 @@ export function Ending({ locale }: { locale: Locale }) {
       </div>
 
       <div id="about" className="crew">
-        <img src="/home/horizon.webp" alt="" loading="lazy" className="crew-horizon" />
-        {crew.map(function renderMember(member) {
+        <ThemedImage
+          light="/home/horizon-light.webp"
+          dark="/home/horizon.webp"
+          alt=""
+          className="crew-horizon"
+        />
+        {crew.map(function renderMember(id) {
           return (
-            <div key={member.id} className="crew-member">
-              <img src={member.picture} alt="" width={96} height={200} loading="lazy" />
+            <div key={id} className="crew-member">
+              <ThemedImage
+                light={`/home/person-${id}-light.webp`}
+                dark={`/home/person-${id}.webp`}
+                alt=""
+                width={96}
+                height={200}
+              />
               <p className="px-1 text-center text-xs text-balance text-muted-foreground sm:text-sm">
-                {roles[member.id]}
+                {roles[id]}
               </p>
             </div>
           );

@@ -75,6 +75,10 @@ const windowWords = [
   { area: [850, 1006, 990, 1048], from: "12,400 kg", to: "12.400 kg" },
   { area: [570, 1196, 684, 1242], from: "People", to: "Kontak", weight: 550 },
   { area: [570, 1270, 678, 1316], from: "Shipper", to: "Pengirim" },
+];
+
+/** The dark window picture also shows the panel. The light one does not. */
+const darkWindowPanelWords = [
   { area: [1586, 874, 1664, 912], from: "Truck", to: "Truk", weight: 510, align: "center" },
   { area: [1698, 874, 1800, 916], from: "Activity", to: "Aktivitas" },
   { area: [1836, 874, 1930, 912], from: "Photos", to: "Foto" },
@@ -245,8 +249,10 @@ async function buildPictures(siteUrl) {
     const face = new FontFace("Inter", `url(${source})`, { weight: "100 900" });
     document.fonts.add(await face.load());
   }, font);
-  await translatePicture(page, "freight-window.webp", windowWords);
+  await translatePicture(page, "freight-window.webp", [...windowWords, ...darkWindowPanelWords]);
+  await translatePicture(page, "freight-window-light.webp", windowWords);
   await translatePicture(page, "freight-panel.webp", panelWords);
+  await translatePicture(page, "freight-panel-light.webp", panelWords);
   await browser.close();
 }
 

@@ -1,4 +1,5 @@
 import { type View, groundColor, palette, adultShape, rgb, waveRestAngle, waveAngle } from "./dots";
+import { drawLightGround } from "./light-art";
 import { clamp, mix, random, smooth } from "./math";
 
 const childShape = [".##.", ".##.", "....", "####", ".##.", ".##.", ".##."];
@@ -21,7 +22,8 @@ interface Horizon {
   centerX: number;
   centerY: number;
   radius: number;
-  picture: HTMLCanvasElement;
+  /** On a light page the ground is drawn on every frame instead. */
+  picture: HTMLCanvasElement | null;
 }
 
 interface OpeningFrame {
@@ -82,16 +84,22 @@ function horizonTop(widthPx: number, heightPx: number, textBottom: number) {
   return Math.min(Math.max(usual, textBottom + 130), heightPx * 0.85);
 }
 
+function makeHorizon(view: View, textBottom: number): Horizon {
+  const { widthPx: width, heightPx: height } = view;
+  const radius = Math.max(1500, width * 2.4);
+  const centerX = width * (width < 640 ? 0.6 : 0.64);
+  const centerY = horizonTop(width, height, textBottom) + radius;
+  const picture = palette.isLight ? null : paintHorizon(view, centerX, centerY, radius);
+  return { centerX, centerY, radius, picture };
+}
+
 /**
  * The air above the edge is a soft ring of alpha with the ground colours painted into it.
  * The ground is rings of dots that thin out and darken with depth.
  */
-function paintHorizon(view: View, textBottom: number): Horizon {
+function paintHorizon(view: View, centerX: number, centerY: number, radius: number) {
   const { widthPx: width, heightPx: height, pixelRatio } = view;
-  const radius = Math.max(1500, width * 2.4);
-  const centerX = width * (width < 640 ? 0.6 : 0.64);
-  const top = horizonTop(width, height, textBottom);
-  const centerY = top + radius;
+  const top = centerY - radius;
   const picture = document.createElement("canvas");
   picture.width = Math.round(width * pixelRatio);
   picture.height = Math.round(height * pixelRatio);
@@ -146,9 +154,7 @@ function paintHorizon(view: View, textBottom: number): Horizon {
       if (x < 0 || x > width || y > height) continue;
       const distance = (x - centerX) / width;
       const shine =
-        line < 3 && !palette.isLight
-          ? 0.42 * Math.max(0, 1 - Math.abs(distance) / 0.5) ** 1.5 * (1 - line / 3)
-          : 0;
+        line < 3 ? 0.42 * Math.max(0, 1 - Math.abs(distance) / 0.5) ** 1.5 * (1 - line / 3) : 0;
       const [red, green, blue] = groundColor(distance * 1.5).map(
         (channel) => mix(channel, 255, shine) * (1 - 0.35 * depth),
       );
@@ -160,7 +166,7 @@ function paintHorizon(view: View, textBottom: number): Horizon {
     ringRadius -= gap;
     gap *= 1.035;
   }
-  return { centerX, centerY, radius, picture };
+  return picture;
 }
 
 /** One person at any size. Up close, every block opens into nine dots. */
@@ -229,7 +235,7 @@ function drawPerson(
 export function createOpening() {
   const crowd = makeCrowd();
   const smallCrowd = makeSmallCrowd();
-  const stars = Array.from({ length: 240 }, function makeStar() {
+  const stars = Array.from({ length: palette.isLight ? 0 : 240 }, function makeStar() {
     return { turn: random(), altitude: random() ** 1.6, light: 0.2 + 0.7 * random() };
   });
   let horizon: Horizon | null = null;
@@ -246,7 +252,7 @@ export function createOpening() {
   }
 
   function resize(view: View, textBottom: number) {
-    horizon = paintHorizon(view, textBottom);
+    horizon = makeHorizon(view, textBottom);
   }
 
   /** Where the chosen person stands on the horizon, in pixels. */
@@ -271,7 +277,25 @@ export function createOpening() {
     const focusY = mix(start.y, landing.y, closeness) + (1 - appear) * heightPx * 0.16;
     const planetAlpha = appear * frame.alpha * (1 - smooth((closeness - 0.16) / 0.34));
 
-    if (planetAlpha > 0.01) {
+    function groundLevelAt(x: number) {
+      const homeX = start.x + (x - focusX) / zoom;
+      const onHorizon = focusY + (groundY(homeX) - start.y) * zoom;
+      const groundReach = view.halfWidth * view.zoom * 1.28 * (1.5 - 0.5 * closeness);
+      const onHill = focusY + 58 * view.zoom * ((x - focusX) / groundReach) ** 2;
+      return mix(onHorizon, onHill, arrival);
+    }
+
+    if (palette.isLight) {
+      const soleGap = mix(1, 2 * view.zoom, closeness);
+      drawLightGround(context, view, {
+        pitch: 7 * ((largeBlock * view.zoom) / 3 / 7) ** closeness,
+        focusX,
+        alpha: appear * frame.alpha,
+        edgeAt: (x) => groundLevelAt(x) - soleGap,
+      });
+    }
+
+    if (horizon.picture && planetAlpha > 0.01) {
       context.globalAlpha = planetAlpha;
       context.imageSmoothingEnabled = false;
       context.drawImage(
@@ -304,10 +328,7 @@ export function createOpening() {
     peopleFor(widthPx).forEach(function drawOne(person, index) {
       const homeX = person.across * widthPx;
       const x = focusX + (homeX - start.x) * zoom;
-      const onHorizon = focusY + (groundY(homeX) - start.y) * zoom;
-      const groundReach = view.halfWidth * view.zoom * 1.28 * (1.5 - 0.5 * closeness);
-      const onHill = focusY + 58 * view.zoom * ((x - focusX) / groundReach) ** 2;
-      const y = mix(onHorizon, onHill, arrival);
+      const y = groundLevelAt(x);
 
       const greetingStart = 1 + person.across * 1.1;
       const isGreeting = time > greetingStart && time < greetingStart + 1.1;

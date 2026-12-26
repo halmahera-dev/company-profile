@@ -134,7 +134,7 @@ function makeStar(): Dot[] {
           out.x = sceneX(groupSpots(view.isWide)[2], view) + (column - center - 0.4) * block;
           out.y = starHeight(view.isWide) * view.height + (row - center) * block;
           out.size = block * 0.8;
-          out.alpha = 0.86 + 0.14 * Math.sin(time * 2.2 - reach * 0.45);
+          if (!palette.isLight) out.alpha = 0.86 + 0.14 * Math.sin(time * 2.2 - reach * 0.45);
         },
       });
     }

@@ -27,10 +27,6 @@
   translate: 0 var(--drop);
 }
 
-html:not(.dark) .crew-member img {
-  filter: invert(1) hue-rotate(180deg);
-}
-
 .crew-member p {
   margin-top: 99px;
 }

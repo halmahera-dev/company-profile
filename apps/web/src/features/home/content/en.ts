@@ -59,11 +59,13 @@ export const en = {
       ],
     },
     windowPicture: {
-      source: "/home/freight-window.webp",
+      light: "/home/freight-window-light.webp",
+      dark: "/home/freight-window.webp",
       alt: "A shipment from Jakarta to Rotterdam, shown as one line of stops",
     },
     panelPicture: {
-      source: "/home/freight-panel.webp",
+      light: "/home/freight-panel-light.webp",
+      dark: "/home/freight-panel.webp",
       alt: "The truck reached the port, with a note that the container is a day early",
     },
     metrics: [

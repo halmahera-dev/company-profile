@@ -27,7 +27,8 @@ This file maps the Halmahera design language to CSS tokens. The values match `pa
 | `--foreground`       | `#26251e`                   | `#f7f8f8`                   | Ink                       |
 | `--body`             | `#45443d`                   | `#d3d4d5`                   | Text on status panels     |
 | `--muted-foreground` | `#6b675d`                   | `#8a8f98`                   | Meta and help text        |
-| `--brand`            | `oklch(64.5% 0.246 16.439)` | same                        | Rose accent               |
+| `--brand`            | `oklch(61.5% 0.243 17)`     | `oklch(64.5% 0.246 16.439)` | Rose accent               |
+| `--brand-far`        | `oklch(52% 0.245 277)`      | `oklch(58.5% 0.233 277)`    | Indigo end of the light   |
 | `--brand-foreground` | `#ffffff`                   | same                        | Text on a rose fill       |
 | `--brand-text`       | `oklch(51.4% 0.222 16.935)` | `oklch(71.2% 0.194 13.428)` | Small rose text           |
 | `--destructive`      | `#c9372c`                   | `#eb5757`                   | Errors and urgency        |

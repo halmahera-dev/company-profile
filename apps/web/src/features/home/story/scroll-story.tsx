@@ -2,6 +2,7 @@ import { Button } from "@halmahera/ui/components/button";
 import { Fragment } from "react";
 
 import { BookingButton } from "@/components/booking-button";
+import { ThemedImage } from "@/components/themed-image";
 import { type Locale } from "@/i18n/locales";
 
 import { homeContent } from "../content";
@@ -83,15 +84,10 @@ export function ScrollStory({ locale }: { locale: Locale }) {
         <OpeningCopy locale={locale} />
 
         <div data-story="window" className="story-layer story-window">
-          <img
-            data-story="window-image"
-            src={story.windowPicture.source}
-            fetchPriority="low"
-            alt={story.windowPicture.alt}
-          />
+          <ThemedImage {...story.windowPicture} fetchPriority="low" />
         </div>
         <div data-story="panel" className="story-layer story-panel">
-          <img src={story.panelPicture.source} fetchPriority="low" alt={story.panelPicture.alt} />
+          <ThemedImage {...story.panelPicture} fetchPriority="low" />
         </div>
         <div data-story="engine" className="story-layer story-engine" />
 

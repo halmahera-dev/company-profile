@@ -16,6 +16,8 @@ Kami menggarap setiap detail untuk pemakainya, membuatnya cepat, dan mengarahkan
 Jadwalkan diskusi
 Lihat contoh kasus
 alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan
+alt: Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan
+alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal
 alt: Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal
 9.200orang berkunjung
 1.150memesan pertama kali

@@ -54,11 +54,13 @@ export const id: typeof en = {
       ],
     },
     windowPicture: {
-      source: "/home/id/freight-window.webp",
+      light: "/home/id/freight-window-light.webp",
+      dark: "/home/id/freight-window.webp",
       alt: "Pengiriman dari Jakarta ke Rotterdam, ditampilkan sebagai satu garis perjalanan",
     },
     panelPicture: {
-      source: "/home/id/freight-panel.webp",
+      light: "/home/id/freight-panel-light.webp",
+      dark: "/home/id/freight-panel.webp",
       alt: "Truk sudah sampai di pelabuhan, dengan catatan bahwa kontainer datang sehari lebih awal",
     },
     metrics: [

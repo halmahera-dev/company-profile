@@ -16,6 +16,8 @@ We craft every detail for the people who use it, make it fast, and point it at t
 Book a call
 See use cases
 alt: A shipment from Jakarta to Rotterdam, shown as one line of stops
+alt: A shipment from Jakarta to Rotterdam, shown as one line of stops
+alt: The truck reached the port, with a note that the container is a day early
 alt: The truck reached the port, with a note that the container is a day early
 9,200people visit
 1,150place a first order
