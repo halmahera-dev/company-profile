@@ -1,14 +1,15 @@
 import { Button } from "@halmahera/ui/components/button";
 
 import { BlurInHeading } from "@/components/blur-in-heading";
+import { ThemedImage } from "@/components/themed-image";
 import { bookingLink } from "@/features/home/links";
 
 const crew = [
-  { role: "Product and business", picture: "/home/person-product.webp" },
-  { role: "Design engineering", picture: "/home/person-design.webp" },
-  { role: "Research", picture: "/home/person-research.webp" },
-  { role: "AI and software", picture: "/home/person-software.webp" },
-  { role: "Data", picture: "/home/person-data.webp" },
+  { role: "Product and business", picture: "product" },
+  { role: "Design engineering", picture: "design" },
+  { role: "Research", picture: "research" },
+  { role: "AI and software", picture: "software" },
+  { role: "Data", picture: "data" },
 ];
 
 export function Ending() {
@@ -30,11 +31,22 @@ export function Ending() {
       </div>
 
       <div className="crew">
-        <img src="/home/horizon.webp" alt="" loading="lazy" className="crew-horizon" />
+        <ThemedImage
+          light="/home/horizon-light.webp"
+          dark="/home/horizon.webp"
+          alt=""
+          className="crew-horizon"
+        />
         {crew.map(function renderMember(member) {
           return (
             <div key={member.role} className="crew-member">
-              <img src={member.picture} alt="" width={96} height={200} loading="lazy" />
+              <ThemedImage
+                light={`/home/person-${member.picture}-light.webp`}
+                dark={`/home/person-${member.picture}.webp`}
+                alt=""
+                width={96}
+                height={200}
+              />
               <p className="px-1 text-center text-xs text-balance text-muted-foreground sm:text-sm">
                 {member.role}
               </p>

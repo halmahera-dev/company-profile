@@ -8,6 +8,7 @@ import {
   choosePalette,
   DOT_COUNT,
   glowColors,
+  HORIZON_Y,
   makeGalaxyCloud,
   makeGroundDot,
   makePersonCloud,
@@ -19,6 +20,7 @@ import {
   SCENE_HEIGHT,
   SCENE_WIDTH,
 } from "./dots";
+import { drawLightGlow, drawLightGround } from "./light-art";
 import { clamp, mix, random, restartRandom, smooth } from "./math";
 import { createOpening } from "./opening";
 import {
@@ -134,7 +136,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   const cleanup = new AbortController();
   const opening = createOpening();
   const layers: Partial<Record<LayerName, Layer>> = {};
-  const farStars = Array.from({ length: 360 }, function makeFarStar() {
+  const farStars = Array.from({ length: palette.isLight ? 0 : 360 }, function makeFarStar() {
     return {
       across: random() * 2 - 1,
       down: random(),
@@ -335,7 +337,8 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   function drawGlow(view: View, x: number, y: number, radius: number, alpha: number) {
     if (alpha < 0.01) return;
     // Light adds up in the dark. On a light page it would turn white.
-    context.globalCompositeOperation = palette.isLight ? "source-over" : "lighter";
+    if (palette.isLight) return drawLightGlow(context, view, x, y, radius, alpha);
+    context.globalCompositeOperation = "lighter";
     context.globalAlpha = alpha * 0.4;
     for (const { color, shift } of glowColors()) {
       const centerX = (x + shift * radius * 0.45) * view.pixelRatio;
@@ -455,7 +458,19 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     const fall = current * view.height * 0.75;
     const from: Placement = { x: 0, y: 0, size: 0, alpha: 0 };
     const to: Placement = { x: 0, y: 0, size: 0, alpha: 0 };
-    if (fall < view.height * 0.5 && arrival > 0) {
+    const isHillVisible = fall < view.height * 0.5 && arrival > 0;
+    if (isHillVisible && palette.isLight && !isOpening) {
+      const focusX = (SCENE_CENTER + offsetX) * zoom;
+      const reach = view.halfWidth * 1.28 * zoom;
+      const top = (HORIZON_Y + groundDrop + fall) * zoom;
+      drawLightGround(context, view, {
+        pitch: 10 * zoom,
+        focusX,
+        alpha: arrival,
+        edgeAt: (x) => top + 58 * zoom * ((x - focusX) / reach) ** 2,
+      });
+    }
+    if (isHillVisible && !palette.isLight) {
       for (const dot of hillside) {
         context.fillStyle = rgb(dot.color);
         dot.place!(from, 0, view);
@@ -472,7 +487,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
       groupSpots(view.isWide)[2] * widthPx,
       starHeight(view.isWide) * view.heightPx,
       starBlockPx(view.isWide) * 20,
-      solidity(BUSINESS, current) * dim * 0.75,
+      solidity(BUSINESS, current) * dim * (palette.isLight ? 1 : 0.75),
     );
     drawGlow(
       view,
@@ -628,7 +643,11 @@ export function playStory(track: HTMLElement, isLight: boolean) {
   }
 
   async function loadWindow() {
-    const picture = await loadImage(find<HTMLImageElement>("window-image").src);
+    const theme = isLight ? "light" : "dark";
+    const windowImage = layerElements.window.querySelector<HTMLImageElement>(
+      `[data-theme="${theme}"]`,
+    )!;
+    const picture = await loadImage(windowImage.src);
     if (cleanup.signal.aborted) return;
     const cloud = makePictureCloud(picture, "window", 66, 37);
     stops[DESIGN] = { arriving: cloud, leaving: cloud };
@@ -641,6 +660,7 @@ export function playStory(track: HTMLElement, isLight: boolean) {
     if (cleanup.signal.aborted) return;
     layerElements.engine.innerHTML = markup;
     const svg = layerElements.engine.querySelector("svg")!;
+    svg.dataset.theme = isLight ? "light" : "dark";
     const pose = createEnginePoser(svg, data);
     const aspect = data.vh / data.vw;
     machine = { pose, aspect };

@@ -1,6 +1,7 @@
 import { Button } from "@halmahera/ui/components/button";
 import { Fragment } from "react";
 
+import { ThemedImage } from "@/components/themed-image";
 import { bookingLink, thingLinks } from "@/features/home/links";
 
 import { StoryPlayer } from "./story-player";
@@ -51,16 +52,17 @@ export function ScrollStory() {
         <OpeningCopy />
 
         <div data-story="window" className="story-layer story-window">
-          <img
-            data-story="window-image"
-            src="/home/freight-window.webp"
+          <ThemedImage
+            light="/home/freight-window-light.webp"
+            dark="/home/freight-window.webp"
             fetchPriority="low"
             alt="A shipment from Jakarta to Rotterdam, shown as one line of stops"
           />
         </div>
         <div data-story="panel" className="story-layer story-panel">
-          <img
-            src="/home/freight-panel.webp"
+          <ThemedImage
+            light="/home/freight-panel-light.webp"
+            dark="/home/freight-panel.webp"
             fetchPriority="low"
             alt="The truck reached the port, with a note that the container is a day early"
           />

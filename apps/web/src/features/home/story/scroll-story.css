@@ -1,12 +1,14 @@
 .story-track {
   --screen: 100svh;
-  --story-shadow: rgb(0 0 0 / 0.28);
+  --story-shadow: rgb(38 37 30 / 0.22);
+  --story-window-edge: var(--border);
   position: relative;
   height: calc(var(--screen) * var(--track-screens));
 }
 
 .dark .story-track {
   --story-shadow: #000;
+  --story-window-edge: transparent;
 }
 
 /* A link to a stop lands where the story has arrived there. */
@@ -44,7 +46,6 @@
 }
 
 .story-layer img {
-  display: block;
   width: 100%;
   height: 100%;
 }
@@ -56,7 +57,9 @@
 
 .story-window {
   border-radius: 1.2%;
-  box-shadow: 0 40px 120px var(--story-shadow);
+  box-shadow:
+    0 0 0 1px var(--story-window-edge),
+    0 40px 120px var(--story-shadow);
 }
 
 .story-panel {
@@ -226,18 +229,30 @@
 
 /* The icons follow the light of the horizon, from indigo to rose, and appear just after the sentence. */
 .story-icon[data-icon="person"] {
-  color: #9384ff;
+  color: var(--brand-far);
   animation-delay: 260ms;
 }
 
 .story-icon[data-icon="bolt"] {
-  color: #e065cc;
+  color: #bb20bf;
   animation-delay: 320ms;
 }
 
 .story-icon[data-icon="star"] {
-  color: #ff5478;
+  color: var(--brand);
   animation-delay: 380ms;
+}
+
+.dark .story-icon[data-icon="person"] {
+  color: #9384ff;
+}
+
+.dark .story-icon[data-icon="bolt"] {
+  color: #e065cc;
+}
+
+.dark .story-icon[data-icon="star"] {
+  color: #ff5478;
 }
 
 @media (max-width: 1000px) {

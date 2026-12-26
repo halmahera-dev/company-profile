@@ -16,11 +16,29 @@ const INDIGO: Color = [97, 95, 255];
 interface Palette {
   ink: Color;
   line: Color;
+  ramp: Color[];
   isLight: boolean;
 }
 
-const nightPalette: Palette = { ink: [247, 248, 248], line: [208, 211, 217], isLight: false };
-const dayPalette: Palette = { ink: [38, 37, 30], line: [107, 103, 93], isLight: true };
+const nightPalette: Palette = {
+  ink: [247, 248, 248],
+  line: [208, 211, 217],
+  ramp: [INDIGO, ROSE],
+  isLight: false,
+};
+/* The ramp goes from --brand-far to --brand of the light theme, through purple, so the middle stays strong. */
+const dayPalette: Palette = {
+  ink: [38, 37, 30],
+  line: [107, 103, 93],
+  ramp: [
+    [81, 68, 240],
+    [141, 50, 226],
+    [187, 32, 191],
+    [221, 5, 140],
+    [244, 11, 77],
+  ],
+  isLight: true,
+};
 
 /* Dots keep the colour they are made with, so choose the palette before making them. */
 export let palette = nightPalette;
@@ -76,13 +94,25 @@ export function mixColor(from: Color, to: Color, share: number): Color {
   return [mix(from[0], to[0], share), mix(from[1], to[1], share), mix(from[2], to[2], share)];
 }
 
+/* 0 is the indigo end, 1 is the rose end. */
+export function rampColor(share: number): Color {
+  const { ramp } = palette;
+  const position = clamp(share, 0, 1) * (ramp.length - 1);
+  const start = Math.min(ramp.length - 2, Math.floor(position));
+  return mixColor(ramp[start], ramp[start + 1], position - start);
+}
+
 /* Rose is a light, not a paint: indigo on the far side, rose where the light falls, white where it shines. */
 function litColor(shadow: number) {
-  return mixColor(ROSE, INDIGO, clamp(shadow, 0, 1));
+  return rampColor(1 - shadow);
 }
 
 export function litBall(x: number, y: number, shadowStrength = 1): Color {
   const color = litColor((0.5 - (x * 0.6 + y * 0.8) * 0.62) * shadowStrength);
+  if (palette.isLight) {
+    const core = 0.45 * clamp(1 - Math.hypot(x, y) / 0.85, 0, 1) ** 1.2;
+    return mixColor(color, [255, 255, 255], core);
+  }
   const shine = 0.5 * clamp(1 - Math.hypot(x + 0.35, y + 0.4) / 1.05, 0, 1);
   const shade = 1 - 0.3 * clamp((Math.hypot(x, y) - 0.5) / 0.6, 0, 1);
   return mixColor(color, [255, 255, 255], shine).map((channel) => channel * shade) as Color;
@@ -106,7 +136,7 @@ export function fillCloud(dots: Dot[], makeDot: () => Dot, cell = 0): Cloud {
   return { dots: filled, cell };
 }
 
-const HORIZON_Y = 488;
+export const HORIZON_Y = 488;
 
 export function makeGroundDot(): Dot {
   const across = random() * 2 - 1;
@@ -116,7 +146,8 @@ export function makeGroundDot(): Dot {
     y: 0,
     size: 2,
     color: groundColor(across),
-    alpha: (0.95 * (1 - depth) ** 2 + 0.05) * (1 - 0.6 * across * across),
+    // On a light page the ground is made of blocks instead.
+    alpha: palette.isLight ? 0 : (0.95 * (1 - depth) ** 2 + 0.05) * (1 - 0.6 * across * across),
     place(out, _time, view) {
       out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
       out.y = HORIZON_Y + 58 * across * across + depth * 110;
@@ -132,7 +163,8 @@ function makeSkyDot(): Dot {
     y: 0,
     size: 2,
     color: palette.ink,
-    alpha: 0.05 + 0.25 * random() ** 2,
+    // Dark stars on a light page look like dust.
+    alpha: palette.isLight ? 0 : 0.05 + 0.25 * random() ** 2,
     place(out, _time, view) {
       out.x = SCENE_CENTER + across * view.halfWidth * 1.28;
       out.y = SCENE_HEIGHT / 2 + (down - 0.5) * view.height;
@@ -237,18 +269,25 @@ export function makeGalaxyCloud(): Cloud {
     const arm = random() < 0.5 ? 0 : Math.PI;
     const startAngle =
       arm + 4.2 * Math.log(outward * 6 + 0.6) + randomSpread() * (0.42 + 0.4 * (1 - outward));
+    const light = (0.95 - 0.62 * outward) * (0.4 + 0.6 * random());
     dots.push({
       x: 0,
       y: 0,
-      size: 3,
+      // A weak star is see-through in the dark, and small on a light page.
+      size: palette.isLight ? 4.2 * Math.sqrt(light) : 3,
       color: palette.ink,
-      alpha: (0.95 - 0.62 * outward) * (0.4 + 0.6 * random()),
+      alpha: palette.isLight ? 1 : light,
       place(out, time) {
         const angle = startAngle + time * 0.2;
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle) * 0.42;
         out.x = SCENE_CENTER + x * tiltCos - y * tiltSin;
         out.y = centerY + x * tiltSin + y * tiltCos;
+        if (palette.isLight) {
+          // Dark dots would cover the lit heart.
+          const fromHeart = Math.hypot(out.x - SCENE_CENTER, out.y - centerY);
+          out.alpha = smooth((fromHeart - 38) / 6);
+        }
       },
     });
   }
@@ -269,7 +308,7 @@ export function makePictureCloud(
   const context = canvas.getContext("2d", { willReadFrequently: true })!;
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-  const cells: { dot: Dot; light: number }[] = [];
+  const cells: { dot: Dot; priority: number }[] = [];
 
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
@@ -281,8 +320,9 @@ export function makePictureCloud(
           const at = ((row * samples + sampleY) * canvas.width + column * samples + sampleX) * 4;
           const opacity = pixels[at + 3] / 255;
           const brightness = pixels[at] + pixels[at + 1] + pixels[at + 2];
-          // Bright pixels count for more, or thin text would vanish into the dark around it.
-          const weight = (1 + brightness / 60) * opacity;
+          // Pixels that stand out count for more, or thin text would vanish into the page around it.
+          const contrast = palette.isLight ? 3 * 255 - brightness : brightness;
+          const weight = (1 + contrast / 60) * opacity;
           sum[0] += pixels[at] * weight;
           sum[1] += pixels[at + 1] * weight;
           sum[2] += pixels[at + 2] * weight;
@@ -291,11 +331,13 @@ export function makePictureCloud(
         }
       }
       if (coverage <= samples * samples * 0.25) continue;
-      const color = sum.map((channel, index) =>
-        Math.min(255, (channel / weightTotal) * 1.25 + (index === 0 ? 14 : 16)),
-      ) as Color;
+      const color = sum.map(function strengthen(channel, index) {
+        const average = channel / weightTotal;
+        if (palette.isLight) return average * [0.77, 0.765, 0.74][index];
+        return Math.min(255, average * 1.25 + (index === 0 ? 14 : 16));
+      }) as Color;
       cells.push({
-        light: sum[0] + sum[1] + sum[2],
+        priority: palette.isLight ? weightTotal : sum[0] + sum[1] + sum[2],
         dot: {
           x: (column + 0.5) / columns,
           y: (row + 0.5) / rows,
@@ -308,7 +350,7 @@ export function makePictureCloud(
     }
   }
 
-  if (cells.length > DOT_COUNT) cells.sort((a, b) => b.light - a.light);
+  if (cells.length > DOT_COUNT) cells.sort((a, b) => b.priority - a.priority);
   return fillCloud(
     cells.map((cell) => cell.dot),
     makeSkyDot,
