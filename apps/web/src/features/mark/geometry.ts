@@ -45,7 +45,7 @@ export const letters = [
   letter(-halfW, -halfH, stemW, letterH, onMark(-halfW + stemW / 2, 0)),
   letter(-halfW + stemW, -barH / 2, barW, barH, onMark(0, 0)),
   letter(halfW - stemW, -halfH, stemW, letterH, onMark(halfW - stemW / 2, 0)),
-].sort(function farFirst(a, b) {
+].sort((a, b) => {
   return a.depth - b.depth;
 });
 
@@ -96,7 +96,7 @@ export const nearClip = [
   nudge(overlapB, close, 900),
   nudge(overlapA, close, 900),
 ]
-  .map(function place([x, y]) {
+  .map(([x, y]) => {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   })
   .join(" ");

@@ -24,17 +24,24 @@ const lo = -9 - spread * mid,
 const P = k.fitProjection(k.boxCorners(B, lo, hi), 480, viewHeight, { pad: 16 });
 const S = k.solidSvg,
   L = k.lineSvg,
-  D = k.dotsSvg,
-  at = (p) => k.iso(p, P);
-const near = (a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P);
+  D = k.dotsSvg;
+function at(p) {
+  return k.iso(p, P);
+}
+function near(a, b) {
+  return k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P);
+}
 /** Back first, front last. */
 const posts = k.corners(B, postSize).sort(near);
-const paint = (items) =>
-  items
+function paint(items) {
+  return items
     .sort((a, b) => a.k - b.k)
     .map((i) => i.s)
     .join("");
-const put = (x, y, s, bias = 0) => ({ k: k.depthOf([x, y, 0], P) + bias, s });
+}
+function put(x, y, s, bias = 0) {
+  return { k: k.depthOf([x, y, 0], P) + bias, s };
+}
 
 /** The plate every module sits on. */
 function tray(h, tone = "mid") {
@@ -86,11 +93,12 @@ function post([x, y], z, h) {
     L(k.ring(x, y, 2.2, z + h, P, 16), { tone: "lo" })
   );
 }
-const withPosts = (h, z, items) =>
-  paint([
+function withPosts(h, z, items) {
+  return paint([
     ...posts.map((p, i) => put(p[0], p[1], post(p, z, h - z), i === 0 ? -50 : i === 3 ? 50 : 0)),
     ...items,
   ]);
+}
 
 /** 1 database: three platters on a spindle, with a reading arm that turns at the front right */
 function database() {
@@ -143,7 +151,7 @@ function database() {
   o.push(withPosts(moduleHeights[0], 9, [put(cx, cy, d), put(px, py, arm, 8)]));
   return o.join("");
 }
-const armD = (swing) => {
+function armD(swing) {
   const px = 49,
     py = 44,
     a = Math.PI + 0.72 + swing,
@@ -157,7 +165,7 @@ const armD = (swing) => {
     P,
     { bevel: 0.3 },
   );
-};
+}
 
 /** 2 queue: a belt that carries slow work, one box after another */
 function queue() {
@@ -487,12 +495,12 @@ const css =
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="iso iso-svg" viewBox="0 0 ${viewWidth} ${viewHeight}" role="img"><style>${css}</style>${body}</svg>`;
 
 /** the few numbers the page needs to move it */
-const up = at([0, 0, 0])[1] - at([0, 0, 1])[1],
-  mv = (x) => {
-    const a = at([0, 0, 0]),
-      b = at([x, 0, 0]);
-    return [b[0] - a[0], b[1] - a[1]];
-  };
+const up = at([0, 0, 0])[1] - at([0, 0, 1])[1];
+function mv(x) {
+  const a = at([0, 0, 0]),
+    b = at([x, 0, 0]);
+  return [b[0] - a[0], b[1] - a[1]];
+}
 const arms = [];
 for (let i = 0; i <= 12; i++) arms.push(S(armD(-0.12 + i * 0.02), { tone: "hi", crease: "lo" }));
 const marks = [];

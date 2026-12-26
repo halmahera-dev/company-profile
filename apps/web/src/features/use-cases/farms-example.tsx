@@ -73,7 +73,7 @@ export function FarmsExample({
       }}
     >
       <div className="farm-map mb-1.5 rounded-xl bg-background">
-        {farms.map(function renderFarm([farmAcross, farmDown], index) {
+        {farms.map(([farmAcross, farmDown], index) => {
           return (
             <button
               key={index}

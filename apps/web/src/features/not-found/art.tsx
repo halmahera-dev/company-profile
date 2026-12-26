@@ -25,7 +25,7 @@ function Solid({
   return (
     <g className="iso-solid" data-seamless={paths.seamless ? "" : undefined}>
       <path className="iso-fill" d={paths.fill} />
-      {paths.shades.map(function renderShade(d, shade) {
+      {paths.shades.map((d, shade) => {
         return d ? <path key={shade} className="iso-shade" data-shade={shade} d={d} /> : null;
       })}
       <path className="iso-top" d={paths.top} />
@@ -66,7 +66,7 @@ function Line({
 function Dots({ points, size, tone }: { points: [number, number][]; size: number; tone: Tone }) {
   return (
     <g className="iso-dots" data-tone={tone}>
-      {points.map(function renderDot([x, y], index) {
+      {points.map(([x, y], index) => {
         return <circle key={index} cx={x} cy={y} r={size} />;
       })}
     </g>
@@ -189,19 +189,19 @@ function Orb({
 
 const label = `An orrery, a desk model of the solar system, on a round base. A sun sits on a column with ${arms.length} arms. ${planetCount} arms carry a planet. Arm ${missing + 1} ends in an empty socket where a planet should be, like the page you were looking for.`;
 
-const restOrder = itemsAt(0).map(function idOf(item) {
+const restOrder = itemsAt(0).map((item) => {
   return item.id;
 });
-const restBars = arms.map(function barAt(_, index) {
+const restBars = arms.map((_, index) => {
   return barSvg(index, angleOf(index, 0));
 });
-const restShifts = arms.map(function shiftAt(_, index) {
+const restShifts = arms.map((_, index) => {
   return shiftTo(index, angleOf(index, 0));
 });
 const restPointer = knobPointerSvg(0);
 
 export function OrreryFigure() {
-  const tips = tipArts.map(function renderTip(tip, index) {
+  const tips = tipArts.map((tip, index) => {
     if (tip.kind === "planet") {
       return (
         <g key={`tip-${index}`}>
@@ -239,7 +239,7 @@ export function OrreryFigure() {
     );
   });
 
-  const levels = levelArts.map(function renderLevel(level, index) {
+  const levels = levelArts.map((level, index) => {
     return (
       <g key={`level-${index}`}>
         <Solid
@@ -300,7 +300,7 @@ export function OrreryFigure() {
           >
             <g key="base">
               <path className="iso-halo" d={baseArt.halo} />
-              {baseArt.feet.map(function renderFoot([flange, foot], index) {
+              {baseArt.feet.map(([flange, foot], index) => {
                 return (
                   <g key={index}>
                     <Solid paths={flange} tone="lo" crease="faint" />
@@ -328,7 +328,7 @@ export function OrreryFigure() {
               {knob(baseArt.knobRight, "knob-right")}
             </g>
             <g dangerouslySetInnerHTML={{ __html: restPointer }} />
-            {tipArts.map(function renderShadow(tip, index) {
+            {tipArts.map((tip, index) => {
               return (
                 <g key={`shadow-${index}`} transform={restShifts[index]}>
                   <path className="iso-halo orrery-shadow" d={tip.shadow} />

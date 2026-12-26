@@ -203,8 +203,8 @@ export function makePersonCloud(): Cloud {
   const dots: Dot[] = [];
   const base = { size: 8, color: palette.ink, alpha: 1, isPerson: true };
 
-  adultShape.forEach(function addRow(row, rowIndex) {
-    [...row].forEach(function addBlock(cell, columnIndex) {
+  adultShape.forEach((row, rowIndex) => {
+    [...row].forEach((cell, columnIndex) => {
       if (cell !== "#") return;
       for (let a = 0; a < 3; a++) {
         for (let b = 0; b < 3; b++) {
@@ -333,7 +333,7 @@ export function makePictureCloud(
         }
       }
       if (coverage <= samples * samples * 0.25) continue;
-      const color = sum.map(function strengthen(channel, index) {
+      const color = sum.map((channel, index) => {
         const average = channel / weightTotal;
         if (palette.isLight) return average * [0.77, 0.765, 0.74][index];
         return Math.min(255, average * 1.25 + (index === 0 ? 14 : 16));

@@ -67,8 +67,8 @@ function sceneX(across: number, view: View) {
 }
 
 function makeGroup(rows: string[], spot: number, shift: number): Dot[] {
-  return rows.flatMap(function toRowDots(row, rowIndex) {
-    return [...row].flatMap(function toDot(cell, columnIndex): Dot[] {
+  return rows.flatMap((row, rowIndex) => {
+    return [...row].flatMap((cell, columnIndex): Dot[] => {
       if (cell !== "#") return [];
       return [
         {
@@ -93,7 +93,7 @@ function makeGroup(rows: string[], spot: number, shift: number): Dot[] {
 }
 
 function makeWavingArm(): Dot[] {
-  return [0, 1, 2].map(function toDot(along) {
+  return [0, 1, 2].map((along) => {
     return {
       x: 0,
       y: 0,
@@ -231,12 +231,12 @@ export function drawClimber(
 
   context.fillStyle = rgb(palette.ink);
   context.globalAlpha = alpha;
-  adultShape.slice(0, 7).forEach(function drawRow(row, rowIndex) {
-    [...row].forEach(function drawCell(cell, columnIndex) {
+  adultShape.slice(0, 7).forEach((row, rowIndex) => {
+    [...row].forEach((cell, columnIndex) => {
       if (cell === "#") drawBlock(columnIndex + (5 - row.length) / 2, rowIndex);
     });
   });
-  [1, 3].forEach(function drawLeg(hipColumn, side) {
+  [1, 3].forEach((hipColumn, side) => {
     const phase = stride + side * Math.PI;
     const legLength = Math.cos(phase) > 0.3 ? 3 : 4;
     for (let row = 0; row < legLength; row++) {

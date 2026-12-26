@@ -7,6 +7,7 @@
   },
   "rules": {
     "halmahera/jsdoc-only": "error",
+    "halmahera/function-style": "error",
     "id-match": [
       "error",
       "^(.*[a-z].*|_|[A-Z]|JSX)$",
@@ -75,11 +76,7 @@
       }
     },
     {
-      "files": [
-        "apps/web/src/features/home/**",
-        "apps/web/src/features/use-cases/**",
-        "apps/web/src/features/site/**"
-      ],
+      "files": ["apps/web/src/features/**", "apps/web/src/components/contact-ending.tsx"],
       "rules": {
         "shadcn/no-unknown-classes": "off"
       }
@@ -122,7 +119,7 @@
       }
     },
     {
-      "files": ["apps/web/src/features/{use-cases,mark,not-found}/**"],
+      "files": ["apps/web/src/features/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -191,7 +188,7 @@
       }
     },
     {
-      "files": ["apps/web/src/features/{home,site,use-cases,mark}/**"],
+      "files": ["apps/web/src/features/**"],
       "plugins": ["react"],
       "rules": {
         "react/jsx-no-literals": [
@@ -201,6 +198,57 @@
             "ignoreProps": true
           }
         ]
+      }
+    },
+    {
+      "files": ["apps/web/src/**"],
+      "rules": {
+        "halmahera/text-only-button": "error",
+        "halmahera/design-classes": "error"
+      }
+    },
+    {
+      "files": [
+        "apps/web/src/{components,lib}/**",
+        "apps/web/src/app/\\[lang\\]/**",
+        "apps/web/src/features/**"
+      ],
+      "rules": {
+        "halmahera/localized-links": "error",
+        "halmahera/plain-copy": "error"
+      }
+    },
+    {
+      "files": ["apps/web/src/features/design-system/**"],
+      "plugins": ["react"],
+      "rules": {
+        "react/jsx-no-literals": "off",
+        "no-restricted-imports": "off",
+        "halmahera/localized-links": "off",
+        "halmahera/plain-copy": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/features/not-found/**"],
+      "plugins": ["react"],
+      "rules": {
+        "react/jsx-no-literals": "off"
+      }
+    },
+    {
+      "files": [
+        "apps/web/src/features/design-system/**",
+        "apps/web/src/features/home/use-cases.tsx",
+        "apps/web/src/features/use-cases/use-case-detail.tsx"
+      ],
+      "rules": {
+        "halmahera/text-only-button": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/features/design-system/components/foundations-section.tsx"],
+      "rules": {
+        "halmahera/design-classes": "off"
       }
     }
   ],

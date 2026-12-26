@@ -44,9 +44,9 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
   const inView = useInView(root);
   const still = useStillness();
 
-  const draw = React.useCallback(function draw() {
+  const draw = React.useCallback(() => {
     const { clock } = state.current;
-    arms.forEach(function moveArm(_, index) {
+    arms.forEach((_, index) => {
       const angle = angleOf(index, clock);
       const shift = shiftTo(index, angle);
       const bar = nodes.current.get(`bar-${index}`);
@@ -66,7 +66,7 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
     if (pointer.current) pointer.current.innerHTML = knobPointerSvg(clock * masterRate);
   }, []);
 
-  const kick = useLoop(function tick(dt) {
+  const kick = useLoop((dt) => {
     const current = state.current;
     if (!current.dragging) {
       current.rate = follow(current.rate, 1, dt, settleSeconds);
@@ -77,7 +77,7 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
   }, inView && !still);
 
   function register(id: string) {
-    return function setNode(node: SVGGElement | null) {
+    return (node: SVGGElement | null) => {
       if (node) nodes.current.set(id, node);
       else nodes.current.delete(id);
     };
@@ -154,7 +154,7 @@ export function OrreryLive({ label, base, gear, levels, sun, shadows, tips }: Pr
         <IsoFigure width={width} height={height} label={label}>
           {base}
           <g ref={pointer} dangerouslySetInnerHTML={{ __html: restPointer }} />
-          {shadows.map(function renderShadow(shadow, index) {
+          {shadows.map((shadow, index) => {
             return (
               <g key={index} ref={register(`shadow-${index}`)} transform={restShifts[index]}>
                 {shadow}

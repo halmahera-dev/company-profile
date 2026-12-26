@@ -38,7 +38,7 @@ function loadImage(source: string) {
 
 function whenLoaded(image: HTMLImageElement, signal: AbortSignal) {
   if (image.complete && image.naturalWidth > 0) return Promise.resolve();
-  return new Promise<void>(function waitForLoad(resolve) {
+  return new Promise<void>((resolve) => {
     image.addEventListener("load", () => resolve(), { once: true, signal });
   });
 }
@@ -230,7 +230,7 @@ export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, 
 
   const sizes = new ResizeObserver(resize);
   const visibility = new IntersectionObserver(
-    function onVisibility([entry]) {
+    ([entry]) => {
       isInView = entry.isIntersecting;
       if (entry.intersectionRatio > 0.3) targetOpenness = 1;
       update();
@@ -245,11 +245,11 @@ export function playLetters(canvas: HTMLCanvasElement, image: HTMLImageElement, 
     mask = await loadImage(photo.letterMask);
     if (!signal.aborted) sizes.observe(frame);
   }
-  start().catch(function reportMissingMask(error) {
+  start().catch((error) => {
     if (!signal.aborted) console.error("The letters of a photo did not load", error);
   });
 
-  return function stopLetters() {
+  return () => {
     cleanup.abort();
     sizes.disconnect();
     visibility.disconnect();

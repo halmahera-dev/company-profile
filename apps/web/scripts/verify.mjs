@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:net";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
@@ -16,7 +17,6 @@ const { values: options, positionals } = parseArgs({
 const webFolder = path.resolve(import.meta.dirname, "..");
 const pictureFolder = path.join(webFolder, ".verify");
 const textFolder = path.join(webFolder, "text");
-const ownPort = 3199;
 const screens = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 const narrowestWidth = 320;
 const storyStops = ["design", "software", "business", "intelligence"];
@@ -32,10 +32,19 @@ function runNext(...args) {
   return ["node", [path.join(webFolder, "node_modules/next/dist/bin/next"), ...args]];
 }
 
-async function startSite() {
+/** Two runs at the same time must not read the site of each other. */
+async function findFreePort() {
+  const server = createServer();
+  await new Promise((resolve) => server.listen(0, resolve));
+  const { port } = server.address();
+  await new Promise((resolve) => server.close(resolve));
+  return port;
+}
+
+async function startSite(port) {
   const build = spawnSync(...runNext("build"), { cwd: webFolder, stdio: "inherit" });
   if (build.status !== 0) process.exit(1);
-  return spawn(...runNext("start", "--port", String(ownPort)), { cwd: webFolder });
+  return spawn(...runNext("start", "--port", String(port)), { cwd: webFolder });
 }
 
 async function waitForSite(url) {
@@ -206,9 +215,35 @@ async function checkScripts(url, route, html) {
   if (totalKb > scriptBudgetKb) report(route, `scripts are ${totalKb.toFixed(1)} kB`);
 }
 
+/** Moving properties. A fade or a color change is fine for visitors who ask for less motion. */
+const movingProperties = ["transform", "translate", "scale", "rotate", "filter", "height", "width"];
+
+async function checkStillness(page, route) {
+  const movements = await page.evaluate((properties) => {
+    const animations = document.getAnimations().filter((animation) => {
+      if (animation.playState !== "running") return false;
+      const frames = animation.effect.getKeyframes();
+      return properties.some((name) => new Set(frames.map((frame) => frame[name])).size > 1);
+    });
+    return animations.map(({ effect }) => `${effect.target.tagName}.${effect.target.className}`);
+  }, movingProperties);
+  for (const element of new Set(movements)) report(route, `${element} moves with reduced motion`);
+}
+
+/** The visitor keeps the language on each link, except on the link to the other language. */
+async function checkLinks(page, route) {
+  const paths = await page.evaluate(() =>
+    [...document.querySelectorAll("a[href^='/']:not([hreflang])")].map((link) => link.pathname),
+  );
+  for (const path of new Set(paths)) {
+    if (localeOf(path) !== localeOf(route))
+      report(route, `the link to ${path} changes the language`);
+  }
+}
+
 /** Late images load and headings appear only when they are on screen. */
 async function scrollThrough(page) {
-  await page.evaluate(async function scrollInSteps() {
+  await page.evaluate(async () => {
     const step = window.innerHeight / 2;
     for (let top = 0; top < document.body.scrollHeight; top += step) {
       window.scrollTo({ top, behavior: "instant" });
@@ -224,7 +259,7 @@ async function checkOnScreen(browser, url, route, [screenName, viewport]) {
   const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
   const page = await context.newPage();
   page.on("pageerror", (error) => report(route, `error: ${error.message}`));
-  page.on("console", function reportError(message) {
+  page.on("console", (message) => {
     if (message.type() === "error") report(route, `console: ${message.text()}`);
   });
   await page.goto(new URL(route, url).href, { waitUntil: "networkidle" });
@@ -234,7 +269,10 @@ async function checkOnScreen(browser, url, route, [screenName, viewport]) {
     return page.screenshot({ path: path.join(pictureFolder, localeOf(route), file), fullPage });
   }
 
+  await checkStillness(page, route);
   await scrollThrough(page);
+  await checkStillness(page, route);
+  await checkLinks(page, route);
   await takePicture("", true);
   if (isHome(route)) {
     for (const stop of storyStops) {
@@ -301,7 +339,8 @@ async function checkFile(url, file) {
   if (status !== 200) report(file, `status is ${status}`);
 }
 
-const site = options.url ? undefined : await startSite();
+const ownPort = await findFreePort();
+const site = options.url ? undefined : await startSite(ownPort);
 const siteUrl = options.url ?? `http://localhost:${ownPort}`;
 
 try {

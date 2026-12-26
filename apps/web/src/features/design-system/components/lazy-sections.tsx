@@ -3,42 +3,42 @@
 import dynamic from "next/dynamic";
 
 const ControlsSection = dynamic(
-  function loadControls() {
-    return import("./controls-section").then(function pick(module) {
+  () => {
+    return import("./controls-section").then((module) => {
       return module.ControlsSection;
     });
   },
   {
     ssr: false,
-    loading: function ControlsLoading() {
+    loading: () => {
       return <section className="mx-auto min-h-96 max-w-6xl px-4" aria-busy />;
     },
   },
 );
 
 const ComponentsSection = dynamic(
-  function loadComponents() {
-    return import("./components-section").then(function pick(module) {
+  () => {
+    return import("./components-section").then((module) => {
       return module.ComponentsSection;
     });
   },
   {
     ssr: false,
-    loading: function ComponentsLoading() {
+    loading: () => {
       return <section className="mx-auto min-h-96 max-w-6xl px-4" aria-busy />;
     },
   },
 );
 
 const RecipesSection = dynamic(
-  function loadRecipes() {
-    return import("./recipes-section").then(function pick(module) {
+  () => {
+    return import("./recipes-section").then((module) => {
       return module.RecipesSection;
     });
   },
   {
     ssr: false,
-    loading: function RecipesLoading() {
+    loading: () => {
       return <section className="mx-auto min-h-96 max-w-6xl px-4" aria-busy />;
     },
   },

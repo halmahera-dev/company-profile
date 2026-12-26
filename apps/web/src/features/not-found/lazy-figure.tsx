@@ -8,7 +8,7 @@ import dynamic from "next/dynamic";
  * The empty box has the size of the drawing in view.ts. Importing that file would load drawing code on every page.
  */
 export const LazyOrreryFigure = dynamic(
-  function loadFigure() {
+  () => {
     return import("./art").then((module) => module.OrreryFigure);
   },
   {

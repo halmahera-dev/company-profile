@@ -40,7 +40,7 @@ interface OpeningFrame {
 }
 
 function makePeople(spots: { across: number; isChild?: boolean; isChosen?: boolean }[]) {
-  return spots.map(function toPerson(spot): Person {
+  return spots.map((spot): Person => {
     return { isChild: false, isChosen: false, wave: 0, lift: 0, ...spot };
   });
 }
@@ -196,8 +196,8 @@ function drawPerson(
     );
   }
 
-  rows.forEach(function drawRow(row, rowIndex) {
-    [...row].forEach(function drawBlock(cell, columnIndex) {
+  rows.forEach((row, rowIndex) => {
+    [...row].forEach((cell, columnIndex) => {
       if (cell !== "#") return;
       const x = left + columnIndex * block;
       const y = top + rowIndex * block;
@@ -235,7 +235,7 @@ function drawPerson(
 export function createOpening() {
   const crowd = makeCrowd();
   const smallCrowd = makeSmallCrowd();
-  const stars = Array.from({ length: palette.isLight ? 0 : 240 }, function makeStar() {
+  const stars = Array.from({ length: palette.isLight ? 0 : 240 }, () => {
     return { turn: random(), altitude: random() ** 1.6, light: 0.2 + 0.7 * random() };
   });
   let horizon: Horizon | null = null;
@@ -325,7 +325,7 @@ export function createOpening() {
 
     context.fillStyle = rgb(palette.ink);
     context.globalAlpha = appear * frame.alpha;
-    peopleFor(widthPx).forEach(function drawOne(person, index) {
+    peopleFor(widthPx).forEach((person, index) => {
       const homeX = person.across * widthPx;
       const x = focusX + (homeX - start.x) * zoom;
       const y = groundLevelAt(x);

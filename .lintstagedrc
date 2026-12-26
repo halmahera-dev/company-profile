@@ -1,5 +1,5 @@
 {
   "*.{js,jsx,mjs,cjs,ts,tsx}": ["oxfmt --write --no-error-on-unmatched-pattern", "oxlint"],
-  "*.css": ["oxfmt --write --no-error-on-unmatched-pattern", "node tools/lint/css-comments.mjs"],
+  "*.css": ["oxfmt --write --no-error-on-unmatched-pattern", "node tools/lint/css.mjs"],
   "*.{json,jsonc,html,md,mdx,yml,yaml}": "oxfmt --write --no-error-on-unmatched-pattern"
 }

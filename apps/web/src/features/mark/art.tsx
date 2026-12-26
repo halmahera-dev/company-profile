@@ -14,7 +14,7 @@ export function MarkFigure({ label }: { label: string }) {
           </clipPath>
         </defs>
         <Solid paths={ring} tone="mid" />
-        {letters.map(function renderLetter(part, index) {
+        {letters.map((part, index) => {
           return <Solid key={index} paths={part.paths} tone="hi" lit />;
         })}
         <g clipPath="url(#mark-near)">

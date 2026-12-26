@@ -19,12 +19,9 @@ export function StoryPlayer({
   const { resolvedTheme } = useTheme();
   const isLight = resolvedTheme === "light";
 
-  useEffect(
-    function playWhileMounted() {
-      return playStory(trackRef.current!, { isLight, locale, engineText });
-    },
-    [isLight, locale, engineText],
-  );
+  useEffect(() => {
+    return playStory(trackRef.current!, { isLight, locale, engineText });
+  }, [isLight, locale, engineText]);
 
   return <section ref={trackRef} {...props} />;
 }

@@ -29,7 +29,7 @@ export function MainMenu({ items, label }: { items: MenuItem[]; label: string })
       className="max-md:hidden"
     >
       <NavigationMenuList>
-        {items.map(function renderItem(item) {
+        {items.map((item) => {
           if (!item.panel) {
             return (
               <NavigationMenuItem key={item.label}>
@@ -52,7 +52,7 @@ export function MainMenu({ items, label }: { items: MenuItem[]; label: string })
                   </p>
                 )}
                 <ul>
-                  {item.panel.links.map(function renderLink(link) {
+                  {item.panel.links.map((link) => {
                     return (
                       <li key={link.href}>
                         <NavigationMenuLink variant="panel" render={<Link href={link.href} />}>
@@ -100,7 +100,7 @@ export function PhoneMenu({
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="phone-menu">
-              {items.map(function renderLink(item) {
+              {items.map((item) => {
                 return (
                   <li key={item.label}>
                     <NavigationMenuLink

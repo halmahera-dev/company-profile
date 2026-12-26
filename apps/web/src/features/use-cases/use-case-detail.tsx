@@ -3,12 +3,12 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 
+import { ContactEnding } from "@/components/contact-ending";
 import { type Locale } from "@/i18n/locales";
 import { localizePath } from "@/i18n/paths";
 
 import { storyContent, useCaseContent } from "./content";
 import { LetterPhoto } from "./letter-photo";
-import { QuestionEnding } from "./question-ending";
 import { sources } from "./sources";
 import { SystemDiagram, SystemTitle } from "./system-diagrams";
 import { UseCaseExample } from "./use-case-example";
@@ -33,7 +33,7 @@ function BackButton({ locale }: { locale: Locale }) {
 }
 
 function Paragraphs({ texts }: { texts: string[] }) {
-  return texts.map(function renderParagraph(text) {
+  return texts.map((text) => {
     return <p key={text}>{text}</p>;
   });
 }
@@ -45,7 +45,7 @@ function nextUseCase({ id }: UseCase) {
 }
 
 export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: Locale }) {
-  const { names, story, diagrams, examples } = useCaseContent[locale];
+  const { names, story, diagrams, examples, ending } = useCaseContent[locale];
   const { industry, question } = names[useCase.id];
   const { beforeExample, afterExample, toStart } = storyContent[locale][useCase.id];
 
@@ -90,7 +90,7 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
           <h2 id="sources" className="border-t border-rule pt-6 font-semibold text-foreground">
             {story.sources}
           </h2>
-          {sources[useCase.id].map(function renderSource({ text, link }, index) {
+          {sources[useCase.id].map(({ text, link }, index) => {
             return (
               <p key={link} className="mt-2.5 text-pretty">
                 <a href={link} className="transition-colors hover:text-foreground">
@@ -105,7 +105,7 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: L
         <p className="mb-5 text-muted-foreground">{story.readNext}</p>
         <UseCaseRow useCase={nextUseCase(useCase)} locale={locale} />
       </aside>
-      <QuestionEnding locale={locale} />
+      <ContactEnding {...ending} locale={locale} />
     </>
   );
 }

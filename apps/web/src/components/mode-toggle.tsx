@@ -24,7 +24,7 @@ export function ModeToggle() {
       variant="outline"
       size="icon"
       type="button"
-      onClick={function cycleTheme() {
+      onClick={() => {
         setTheme(nextTheme(theme));
       }}
     >

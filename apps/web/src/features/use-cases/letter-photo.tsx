@@ -12,12 +12,9 @@ export function LetterPhoto({ photo }: { photo: Photo }) {
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useEffect(
-    function playWhileMounted() {
-      return playLetters(canvasRef.current!, imageRef.current!, photo);
-    },
-    [photo],
-  );
+  useEffect(() => {
+    return playLetters(canvasRef.current!, imageRef.current!, photo);
+  }, [photo]);
 
   return (
     <div className="letter-photo">

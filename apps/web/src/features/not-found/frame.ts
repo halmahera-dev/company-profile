@@ -45,7 +45,7 @@ export function barSvg(index: number, angle: number) {
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
   const top = height + barHeight;
-  const screws: Point3[] = [hubScrewR, root + 6, radius - 6].map(function onBar(along): Point3 {
+  const screws: Point3[] = [hubScrewR, root + 6, radius - 6].map((along): Point3 => {
     return [along * cos, along * sin, top];
   });
   const paths = extrude(barRing(radius, angle), height, barHeight, P, { bevel: 0.5 });
@@ -84,18 +84,18 @@ export function knobPointerSvg(angle: number) {
 }
 
 export function itemsAt(clock: number) {
-  const items = arms.flatMap(function armItems(_, index) {
+  const items = arms.flatMap((_, index) => {
     const angle = angleOf(index, clock);
     return [
       { id: `bar-${index}`, key: barKey(index, angle) },
       { id: `tip-${index}`, key: tipKey(index, angle) },
     ];
   });
-  arms.forEach(function levelItem(_, index) {
+  arms.forEach((_, index) => {
     items.push({ id: `level-${index}`, key: levelKeys[index] });
   });
   items.push({ id: "sun", key: sunKey });
-  return items.sort(function nearerLast(a, b) {
+  return items.sort((a, b) => {
     return a.key - b.key;
   });
 }

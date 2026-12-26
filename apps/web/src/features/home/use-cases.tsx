@@ -78,7 +78,7 @@ function IndustryTabs({
         className="industry-pill"
         style={{ "--column": selected + 1 } as React.CSSProperties}
       />
-      {industries.map(function renderTab(useCase, index) {
+      {industries.map((useCase, index) => {
         return (
           <Button
             key={useCase.id}
@@ -142,7 +142,7 @@ export function UseCases({
         onSelect={showSystem}
       />
       <div className="system dark" data-animated={view.isAnimated || undefined}>
-        {photos.map(function renderPhoto(index) {
+        {photos.map((index) => {
           const useCase = industries[index];
           return (
             <div

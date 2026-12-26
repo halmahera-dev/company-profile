@@ -16,7 +16,7 @@ import { MainMenu, PhoneMenu } from "./main-menu";
 function useHiddenInStory() {
   const [isHidden, setIsHidden] = useState(false);
 
-  useEffect(function watchScrollDirection() {
+  useEffect(() => {
     const story = document.querySelector(".story-track");
     if (!story) return;
     const headerBottom = 64;
@@ -32,7 +32,7 @@ function useHiddenInStory() {
     }
 
     window.addEventListener("scroll", updateHeader, { passive: true });
-    return function stopWatching() {
+    return () => {
       window.removeEventListener("scroll", updateHeader);
     };
   }, []);

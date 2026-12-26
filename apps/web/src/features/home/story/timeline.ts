@@ -26,7 +26,7 @@ function buildKeyframes(): Keyframe[] {
   ];
 
   let distance = openingEnd;
-  restLengths.forEach(function addStop(restLength, stop) {
+  restLengths.forEach((restLength, stop) => {
     const isLast = stop === lastStop;
     distance += restLength;
     keyframes.push({ progress: distance, position: isLast ? stop + 0.2 : stop + restEdge });
@@ -35,7 +35,7 @@ function buildKeyframes(): Keyframe[] {
     keyframes.push({ progress: distance, position: stop + 1 - restEdge });
   });
 
-  return keyframes.map(function normalize(keyframe) {
+  return keyframes.map((keyframe) => {
     return { ...keyframe, progress: keyframe.progress / distance };
   });
 }

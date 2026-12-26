@@ -26,7 +26,7 @@ export function ReportsExample({
         announcement=""
         action={{ label: text.group, onPress: () => setStep("grouped") }}
       >
-        {text.reports.map(function renderReport(report) {
+        {text.reports.map((report) => {
           return (
             <ExampleRow key={report.text} label={report.text}>
               {report.day}

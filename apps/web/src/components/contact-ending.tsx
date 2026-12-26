@@ -1,12 +1,18 @@
-import { BlurInHeading } from "@/components/blur-in-heading";
-import { BookingButton } from "@/components/booking-button";
 import { type Locale } from "@/i18n/locales";
 
-import { useCaseContent } from "./content";
+import { BlurInHeading } from "./blur-in-heading";
+import { BookingButton } from "./booking-button";
 
-export function QuestionEnding({ locale }: { locale: Locale }) {
-  const { title, body } = useCaseContent[locale].ending;
-
+/** The last section of a page. Set hasContact on SiteShell when a page has it. */
+export function ContactEnding({
+  title,
+  body,
+  locale,
+}: {
+  title: string;
+  body: string;
+  locale: Locale;
+}) {
   return (
     <section id="contact" className="pt-20 text-center lg:pt-30">
       <div className="site-column grid justify-items-center">

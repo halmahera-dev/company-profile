@@ -90,7 +90,7 @@ function ShareCard({ locale }: { locale: Locale }) {
         <circle cx="930" cy="340" r="66" fill="url(#planet)" />
         <circle cx="930" cy="340" r="66" fill="url(#shade)" />
         <g fill="#f7f8f8" className="font-mono" fontSize="26" textAnchor="middle">
-          {glyphs.map(function renderGlyph(glyph, index) {
+          {glyphs.map((glyph, index) => {
             return (
               <text key={index} x={glyph.x} y={glyph.y} opacity={glyph.o}>
                 {glyph.c}

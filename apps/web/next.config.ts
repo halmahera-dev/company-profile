@@ -5,6 +5,7 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
+  agentRules: false,
   reactCompiler: true,
   experimental: {
     agentUpgrade: "security",

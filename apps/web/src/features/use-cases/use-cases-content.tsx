@@ -1,13 +1,14 @@
+import { ContactEnding } from "@/components/contact-ending";
 import { type Locale } from "@/i18n/locales";
 
 import { useCaseContent } from "./content";
-import { QuestionEnding } from "./question-ending";
 import { UseCaseRow } from "./use-case-row";
 import { useCases } from "./use-cases";
 import "./use-cases.css";
 
 export function UseCasesContent({ locale }: { locale: Locale }) {
-  const { title, intro } = useCaseContent[locale].list;
+  const { list, ending } = useCaseContent[locale];
+  const { title, intro } = list;
 
   return (
     <>
@@ -16,7 +17,7 @@ export function UseCasesContent({ locale }: { locale: Locale }) {
         <p className="max-w-150 text-lg/relaxed text-pretty text-muted-foreground">{intro}</p>
       </div>
       <ul className="site-column lg:pt-6">
-        {Object.values(useCases).map(function renderUseCase(useCase) {
+        {Object.values(useCases).map((useCase) => {
           return (
             <li key={useCase.id}>
               <UseCaseRow useCase={useCase} locale={locale} />
@@ -24,7 +25,7 @@ export function UseCasesContent({ locale }: { locale: Locale }) {
           );
         })}
       </ul>
-      <QuestionEnding locale={locale} />
+      <ContactEnding {...ending} locale={locale} />
     </>
   );
 }

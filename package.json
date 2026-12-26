@@ -34,12 +34,12 @@
     "dev:web": "turbo run dev -F web",
     "deploy": "turbo run deploy -F web",
     "build:cloudflare": "turbo run build:cloudflare -F web",
-    "test": "bun run --cwd apps/web test",
-    "lint": "oxlint && node tools/lint/css-comments.mjs",
+    "test": "bun test apps/web/src packages/ui/src",
+    "lint": "oxlint && node tools/lint/css.mjs",
     "format:check": "oxfmt --check",
     "check": "bun run lint && oxfmt --write",
     "verify": "bun run --cwd apps/web verify",
-    "prepare": "husky"
+    "prepare": "husky && node tools/link-skills.mjs"
   },
   "dependencies": {
     "zod": "catalog:"

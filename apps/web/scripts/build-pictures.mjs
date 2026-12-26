@@ -245,7 +245,7 @@ async function buildPictures(siteUrl) {
 
   const font = `data:font/woff2;base64,${(await readFile(interFont)).toString("base64")}`;
   await page.goto("about:blank");
-  await page.evaluate(async function loadInter(source) {
+  await page.evaluate(async (source) => {
     const face = new FontFace("Inter", `url(${source})`, { weight: "100 900" });
     document.fonts.add(await face.load());
   }, font);

@@ -209,7 +209,7 @@ function DistributorDiagram({ text }: { text: DiagramTexts["distributors"] }) {
     <div className="diagram distributor-diagram">
       <Part name={text.shop} isTeam className="shop-visit">
         <ol className="shop-steps">
-          {text.steps.map(function renderStep(step) {
+          {text.steps.map((step) => {
             return <li key={step}>{step}</li>;
           })}
         </ol>
@@ -233,7 +233,7 @@ function DistributorDiagram({ text }: { text: DiagramTexts["distributors"] }) {
       </Part>
       <Wire isTwoWay isRightWhenWide className="office-wire" />
       <Part name={text.office} className="office">
-        {text.officeDetails.map(function renderDetail(detail) {
+        {text.officeDetails.map((detail) => {
           return <p key={detail}>{detail}</p>;
         })}
       </Part>
@@ -278,7 +278,7 @@ function ExporterDiagram({ text }: { text: DiagramTexts["exporters"] }) {
         </Part>
       </div>
       <ul className="collectors">
-        {[1, 2, 3, 4].map(function renderCollector(number) {
+        {[1, 2, 3, 4].map((number) => {
           return (
             <Collector
               key={number}

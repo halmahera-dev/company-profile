@@ -43,13 +43,13 @@ function frameAt(z: number, x = 0, y = 0) {
 }
 
 function byDepth(points: [number, number][]) {
-  return [...points].sort(function nearerLast(a, b) {
+  return [...points].sort((a, b) => {
     return depthOf([a[0], a[1], 0], P) - depthOf([b[0], b[1], 0], P);
   });
 }
 
 function around(radius: number, count: number, phase = 0): [number, number][] {
-  return Array.from({ length: count }, function place(_, index) {
+  return Array.from({ length: count }, (_, index) => {
     const angle = phase + (index / count) * Math.PI * 2;
     return [Math.cos(angle) * radius, Math.sin(angle) * radius];
   });
@@ -78,7 +78,7 @@ function knobArt([x, y]: [number, number]) {
 
 export const baseArt = {
   halo: cylinder(0, 0, plinthR, footZ, 18, P, 96).fill,
-  feet: byDepth(around(96, 4, Math.PI / 4)).map(function foot([x, y]) {
+  feet: byDepth(around(96, 4, Math.PI / 4)).map(([x, y]) => {
     return [cylinder(x, y, 8, footZ, 1.6, P, 28), cylinder(x, y, 6, footZ + 1.6, 3.4, P, 28)];
   }),
   lower: cylinder(0, 0, plinthR, -14, 10, P, 96, 1.2),

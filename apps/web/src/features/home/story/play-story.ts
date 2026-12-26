@@ -144,7 +144,7 @@ export function playStory(
   const cleanup = new AbortController();
   const opening = createOpening();
   const layers: Partial<Record<LayerName, Layer>> = {};
-  const farStars = Array.from({ length: palette.isLight ? 0 : 360 }, function makeFarStar() {
+  const farStars = Array.from({ length: palette.isLight ? 0 : 360 }, () => {
     return {
       across: random() * 2 - 1,
       down: random(),
@@ -153,14 +153,14 @@ export function playStory(
     };
   });
   const hillside = Array.from({ length: 700 }, makeGroundDot);
-  const flights = Array.from({ length: dotCount }, function makeFlight() {
+  const flights = Array.from({ length: dotCount }, () => {
     return { delay: random(), bendX: random() * 2 - 1, bendY: random() };
   });
 
   const person = makePersonCloud();
   const slope = makeSlopeCloud();
   const galaxy = makeGalaxyCloud();
-  const stops: Stop[] = [person, slope, slope, slope, galaxy].map(function toStop(cloud) {
+  const stops: Stop[] = [person, slope, slope, slope, galaxy].map((cloud) => {
     return { arriving: cloud, leaving: cloud };
   });
 
@@ -321,7 +321,7 @@ export function playStory(
       { spot: spots[1], text: formatNumber(mix(420, 1150, climb), locale) },
       { spot: climberSpot(climb, isWide), text: `${formatNumber(mix(81, 96, climb), locale)}%` },
     ];
-    tags.forEach(function placeTag(tag, index) {
+    tags.forEach((tag, index) => {
       const { spot, text } = metrics[index];
       const isShown = isWide || index === 0;
       const appear = isStill ? 1 : smooth((climb - 0.05 - index * 0.12) / 0.25);
@@ -391,7 +391,7 @@ export function playStory(
     const known = pairedDots.get(key);
     if (known) return known;
     const sorted = cloud.dots
-      .map(function withOrder(dot) {
+      .map((dot) => {
         const spot = { x: 0, y: 0, size: 0, alpha: 0 };
         placeDot(dot, spot, time, view, drop, cloud.cell);
         return { dot, order: spot.x + spot.y * 0.02 };
@@ -591,7 +591,7 @@ export function playStory(
     stopNav.style.opacity = String(arrival);
     stopNav.style.visibility = arrival > 0.01 ? "visible" : "hidden";
 
-    beats.forEach(function showBeat(beat, stop) {
+    beats.forEach((beat, stop) => {
       let distance = stopTime - stop;
       if (stop === intelligenceStop) distance = Math.min(0, distance);
       let alpha = 1 - smooth((Math.abs(distance) - 0.22) / 0.18);
@@ -601,7 +601,7 @@ export function playStory(
     });
 
     const activeStop = position > 0.3 ? Math.round(stopTime) : 0;
-    stopLinks.forEach(function markLink(link, index) {
+    stopLinks.forEach((link, index) => {
       if (index + 1 === activeStop) link.setAttribute("aria-current", "step");
       else link.removeAttribute("aria-current");
     });
@@ -693,7 +693,7 @@ export function playStory(
   const { signal } = cleanup;
   stage.addEventListener(
     "pointermove",
-    function followPointer(event) {
+    (event) => {
       const box = stage.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
     },
@@ -702,7 +702,7 @@ export function playStory(
   stage.addEventListener("pointerleave", () => (pointer = null), { signal });
   document.addEventListener("visibilitychange", playWhenVisible, { signal });
 
-  const visibility = new IntersectionObserver(function onVisibility([entry]) {
+  const visibility = new IntersectionObserver(([entry]) => {
     isInView = entry.isIntersecting;
     playWhenVisible();
   });
@@ -711,11 +711,11 @@ export function playStory(
   sizes.observe(stage);
   sizes.observe(copy);
 
-  Promise.all([loadWindow(), loadEngine()]).catch(function reportMissingPicture(error) {
+  Promise.all([loadWindow(), loadEngine()]).catch((error) => {
     if (!signal.aborted) console.error("A picture of the scroll story did not load", error);
   });
 
-  return function stopStory() {
+  return () => {
     cleanup.abort();
     visibility.disconnect();
     sizes.disconnect();

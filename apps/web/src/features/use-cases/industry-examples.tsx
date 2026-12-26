@@ -24,16 +24,13 @@ export function ClaimsExample({
   const { status, announcement } = text.steps[step];
   const isSigned = step === "signed";
 
-  useEffect(
-    function signAfterAMoment() {
-      if (step !== "waiting") return;
-      const timer = setTimeout(() => setStep("signed"), 1500);
-      return function stopWaiting() {
-        clearTimeout(timer);
-      };
-    },
-    [step],
-  );
+  useEffect(() => {
+    if (step !== "waiting") return;
+    const timer = setTimeout(() => setStep("signed"), 1500);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [step]);
 
   return (
     <ExampleScreen

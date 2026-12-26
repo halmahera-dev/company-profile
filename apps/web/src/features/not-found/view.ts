@@ -10,7 +10,7 @@ export const sunZ = 130;
 export const sunR = 12;
 
 function ringPoints(radius: number, z: number): Point3[] {
-  return Array.from({ length: 24 }, function onRing(_, index) {
+  return Array.from({ length: 24 }, (_, index) => {
     const angle = (index / 24) * Math.PI * 2;
     return [Math.cos(angle) * radius, Math.sin(angle) * radius, z];
   });

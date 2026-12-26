@@ -13,7 +13,7 @@ const icons = [
 ] as const;
 
 function subscribeToNothing() {
-  return function stop() {};
+  return () => {};
 }
 
 /** The server does not know the saved theme, so no choice is marked until the page runs. */
@@ -42,11 +42,11 @@ export function ThemeSwitch({
         size="icon"
         spacing={0.5}
         value={isHydrated && theme ? [theme] : []}
-        onValueChange={function chooseTheme([choice]) {
+        onValueChange={([choice]) => {
           if (choice) setTheme(choice);
         }}
       >
-        {icons.map(function renderChoice({ value, icon }) {
+        {icons.map(({ value, icon }) => {
           return (
             <ToggleGroupItem key={value} value={value} aria-label={choices[value]}>
               <HugeiconsIcon icon={icon} />

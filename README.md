@@ -30,27 +30,27 @@ Open [http://localhost:3001](http://localhost:3001).
 
 ## Scripts
 
-| Command                    | What it does                                                          |
-| -------------------------- | --------------------------------------------------------------------- |
-| `bun run dev`              | Start every package dev task. Today that is the site on port 3001     |
-| `bun run dev:web`          | Start the web package on port 3001                                    |
-| `bun run build`            | Next.js production build                                              |
-| `bun run build:cloudflare` | OpenNext build for the Worker                                         |
-| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`                   |
-| `bun run check-types`      | Typecheck every package                                               |
-| `bun run lint`             | Run Oxlint                                                            |
-| `bun run format:check`     | Report format issues and leave files unchanged                        |
-| `bun run check`            | Run Oxlint, then write formatting with Oxfmt                          |
-| `bun run test`             | Compare the numbers and sources of the English and Indonesian stories |
-| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`       |
+| Command                    | What it does                                                         |
+| -------------------------- | -------------------------------------------------------------------- |
+| `bun run dev`              | Start every package dev task. Today that is the site on port 3001    |
+| `bun run dev:web`          | Start the web package on port 3001                                   |
+| `bun run build`            | Next.js production build                                             |
+| `bun run build:cloudflare` | OpenNext build for the Worker                                        |
+| `bun run deploy`           | OpenNext build, then `opennextjs-cloudflare deploy`                  |
+| `bun run check-types`      | Typecheck every package                                              |
+| `bun run lint`             | Check the code, the design rules, and the stylesheets                |
+| `bun run format:check`     | Report format issues and leave files unchanged                       |
+| `bun run check`            | Run `lint`, then write formatting with Oxfmt                         |
+| `bun run test`             | Test the text of both languages, the sitemap, and the color contrast |
+| `bun run verify`           | Build, open every page, and save pictures in `apps/web/.verify`      |
 
 Run `bun run check` before you commit.
 
 Two scripts in `apps/web/scripts` draw pictures that contain words. Run `node scripts/build-pictures.mjs http://localhost:3001` from `apps/web` while the site runs, after a change to the share line or the freight pictures. `build-software-engine.mjs` builds the engine drawing of the home story.
 
-`bun run verify` fails when a page has an error, a wrong heading or language link, sideways scroll, too many scripts, Indonesian text that is still English, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
+`bun run verify` fails when a page has an error, a wrong heading or language link, sideways scroll, too many scripts, a link that changes the language, movement for visitors who ask for less motion, Indonesian text that is still English, or text that differs from `apps/web/text`. Use `bun run verify mark` for one page, `--url http://localhost:3001` for a site that already runs, and `--update` to accept new text.
 
-The pre-commit hook runs `bunx lint-staged`. On staged JavaScript and TypeScript it writes formatting and runs Oxlint. On staged JSON, CSS, HTML, Markdown, and YAML it writes formatting.
+The pre-commit hook runs `bunx lint-staged`. On staged JavaScript and TypeScript it writes formatting and runs Oxlint. On staged JSON, CSS, HTML, Markdown, and YAML it writes formatting. The commit-msg hook stops a `Co-authored-by` line.
 
 ## Layout
 
@@ -61,7 +61,7 @@ halmahera/
 ├── packages/
 │   ├── ui/           # Shared components and styles
 │   └── config/       # Shared TypeScript config
-└── plans/            # Plans for work in progress
+└── tools/lint/       # Lint rules of this repo
 ```
 
 | Path                                 | Purpose                                                                        |
@@ -72,7 +72,6 @@ halmahera/
 | `packages/ui/src/styles/globals.css` | Design tokens and global styles                                                |
 | `packages/ui/components.json`        | shadcn config for shared components. Style is `base-luma`. Icons are Hugeicons |
 | `packages/config/tsconfig.base.json` | Shared TypeScript config                                                       |
-| `design.md`                          | Design language. Update it in the same change as the tokens                    |
 
 ## UI
 
@@ -107,10 +106,5 @@ Web deploys to Cloudflare Workers with [OpenNext](https://opennext.js.org/cloudf
 - Local auth: `bunx wrangler login`
 - CI auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 - Deploy: `bun run deploy`
-
-## Related docs
-
-- [design.md](design.md): design language
-- [plans/i18n-and-agent-ready.md](plans/i18n-and-agent-ready.md): plan for the Indonesian site
 
 Last reviewed: 26 December 2026.

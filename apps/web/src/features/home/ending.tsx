@@ -28,7 +28,7 @@ export function Ending({ locale }: { locale: Locale }) {
           alt=""
           className="crew-horizon"
         />
-        {crew.map(function renderMember(id) {
+        {crew.map((id) => {
           return (
             <div key={id} className="crew-member">
               <ThemedImage

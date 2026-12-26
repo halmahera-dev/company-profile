@@ -32,7 +32,7 @@ export function writeEngineText(svg: SVGSVGElement, { label, floors }: EngineTex
   svg.setAttribute("aria-label", label);
   const names = svg.querySelectorAll(".e-name");
   const details = svg.querySelectorAll(".e-say");
-  floors.forEach(function writeFloor(floor, index) {
+  floors.forEach((floor, index) => {
     names[index].textContent = floor.name;
     details[index].textContent = floor.detail;
   });
@@ -55,18 +55,18 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
 
   /** The outer floors leave first, so it opens like a hand. */
   function poseModules(opened: number) {
-    const floors = data.z.map(function toHeight(height, index) {
+    const floors = data.z.map((height, index) => {
       const fromMiddle = index - data.mid;
       const delay = (2 - Math.abs(fromMiddle)) * 0.08;
       return height + data.spread * fromMiddle * easeOut(opened * 1.25 - delay);
     });
-    modules.forEach(function moveModule(module, index) {
+    modules.forEach((module, index) => {
       module.setAttribute("transform", `translate(0 ${(-floors[index] * data.up).toFixed(1)})`);
     });
-    rods.forEach(function stretchRods(group, index) {
+    rods.forEach((group, index) => {
       const bottom = floors[index] + data.hs[index];
       const top = floors[index + 1];
-      group.forEach(function drawRod(rod, postIndex) {
+      group.forEach((rod, postIndex) => {
         const [x, y] = data.posts[postIndex];
         const isHidden = top - bottom < 0.3;
         const from = (y - bottom * data.up).toFixed(1);
@@ -74,7 +74,7 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
         rod.setAttribute("d", isHidden ? "" : `M${x.toFixed(1)} ${from}V${to}`);
       });
     });
-    labels.forEach(function showLabel(label, index) {
+    labels.forEach((label, index) => {
       const shown = easeOut((opened - 0.35 - (4 - index) * 0.07) / 0.3);
       const x = ((1 - shown) * -10).toFixed(1);
       label.setAttribute("transform", `translate(${x} ${(-floors[index] * data.up).toFixed(1)})`);
@@ -90,7 +90,7 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
       shownArm = armPose;
     }
     const belt = (time * 0.28) % 1;
-    boxes.forEach(function moveBox(box, index) {
+    boxes.forEach((box, index) => {
       const x = (data.slot[0] * belt).toFixed(1);
       const y = (data.slot[1] * belt).toFixed(1);
       box.setAttribute("transform", `translate(${x} ${y})`);
@@ -113,7 +113,7 @@ export function createEnginePoser(svg: SVGSVGElement, data: EngineData) {
     tap.setAttribute("opacity", isTapped ? (1 - ripple / data.taps.length).toFixed(2) : "0");
   }
 
-  return function pose(opened: number, time: number) {
+  return (opened: number, time: number) => {
     poseModules(opened);
     runMachine(time);
     answerTaps(time);

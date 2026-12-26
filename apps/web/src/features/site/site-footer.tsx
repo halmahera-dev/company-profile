@@ -22,7 +22,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <Mark className="size-5 text-foreground" />
         <nav aria-label={footer} className="flex flex-wrap gap-x-6 gap-y-3">
-          {links.map(function renderLink(link) {
+          {links.map((link) => {
             return (
               <Link key={link.href} href={link.href} className={linkStyle}>
                 {link.label}

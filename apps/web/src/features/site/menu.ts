@@ -40,14 +40,14 @@ export function buildLanguageLink(locale: Locale, path: `/${string}`): LanguageL
 }
 
 export function buildServiceLinks(locale: Locale): PanelLink[] {
-  return siteContent[locale].services.links.map(function toLink({ stop, label, description }) {
+  return siteContent[locale].services.links.map(({ stop, label, description }) => {
     return { href: localizePath(`/#${stop}`, locale), label, description };
   });
 }
 
 export function buildMainMenu(locale: Locale, path: `/${string}`): MenuItem[] {
   const { services, useCases: useCaseLabels, about } = siteContent[locale];
-  const useCaseLinks = Object.values(useCases).map(function toLink({ id }) {
+  const useCaseLinks = Object.values(useCases).map(({ id }) => {
     const { industry, summary } = useCaseContent[locale].names[id];
     return {
       href: localizePath(`/use-cases/${id}`, locale),

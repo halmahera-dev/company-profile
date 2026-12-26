@@ -68,7 +68,7 @@ export function ScrollStory({ locale }: { locale: Locale }) {
       className="story-track"
       style={{ "--track-screens": trackScreens } as React.CSSProperties}
     >
-      {thingIds.map(function renderAnchor(id, index) {
+      {thingIds.map((id, index) => {
         return (
           <span
             key={id}
@@ -91,7 +91,7 @@ export function ScrollStory({ locale }: { locale: Locale }) {
         </div>
         <div data-story="engine" className="story-layer story-engine" />
 
-        {story.metrics.map(function renderMetric(metric) {
+        {story.metrics.map((metric) => {
           return (
             <div key={metric.label} data-story="tag" aria-hidden="true" className="story-tag">
               <b>{metric.value}</b>
@@ -108,7 +108,7 @@ export function ScrollStory({ locale }: { locale: Locale }) {
         <h2 data-story="beat" className="story-beat story-headline site-headline">
           {story.title}
         </h2>
-        {thingIds.map(function renderThing(id) {
+        {thingIds.map((id) => {
           const thing = story.things[id];
           return (
             <div key={id} data-story="beat" className="story-beat story-thing">
@@ -120,7 +120,7 @@ export function ScrollStory({ locale }: { locale: Locale }) {
         })}
 
         <nav data-story="stops" aria-label={story.stopsLabel} className="story-stops">
-          {thingIds.map(function renderStop(id) {
+          {thingIds.map((id) => {
             return (
               <a
                 key={id}
@@ -143,7 +143,7 @@ function OpeningCopy({ locale }: { locale: Locale }) {
   return (
     <div data-story="copy" className="story-copy">
       <h1 className="site-display">
-        {headline.split(" ").map(function renderWord(word, index) {
+        {headline.split(" ").map((word, index) => {
           return (
             <Fragment key={word}>
               {index > 0 && " "}
@@ -155,7 +155,7 @@ function OpeningCopy({ locale }: { locale: Locale }) {
         })}
       </h1>
       <p className="story-intro rise-in">
-        {intro.map(function renderPart({ icon, besideIcon, text }) {
+        {intro.map(({ icon, besideIcon, text }) => {
           if (!icon) return text;
           return (
             <strong key={icon}>
@@ -181,7 +181,7 @@ function OpeningCopy({ locale }: { locale: Locale }) {
 function PixelIcon({ name }: { name: PixelIconName }) {
   const rows = pixelIcons[name];
   const columns = rows[0].length;
-  const squares = rows.flatMap(function toSquares(row, y) {
+  const squares = rows.flatMap((row, y) => {
     return [...row].flatMap((cell, x) => (cell === "#" ? [`M${x} ${y}h1v1h-1z`] : []));
   });
 

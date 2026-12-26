@@ -13,7 +13,7 @@ export const arms: readonly Arm[] = [
   { radius: 106, height: 44, planet: 9, start: 4.9 },
 ];
 
-export const missing = arms.findIndex(function isEmpty(arm) {
+export const missing = arms.findIndex((arm) => {
   return arm.planet === null;
 });
 
@@ -25,6 +25,6 @@ export function angleOf(index: number, clock: number) {
   return arm.start + clock * masterRate * slowdown;
 }
 
-export const planetCount = arms.filter(function hasPlanet(arm) {
+export const planetCount = arms.filter((arm) => {
   return arm.planet !== null;
 }).length;

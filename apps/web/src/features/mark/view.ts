@@ -54,7 +54,7 @@ export function onMark(x: number, y: number, s = 0): Point3 {
 }
 
 function around(radius: number, s: number): Point3[] {
-  return Array.from({ length: 12 }, function place(_, index) {
+  return Array.from({ length: 12 }, (_, index) => {
     const angle = (index / 12) * Math.PI * 2;
     return onMark(Math.cos(angle) * radius, Math.sin(angle) * radius, s);
   });

@@ -48,7 +48,7 @@
   --warning-text: #844b00;
   --warning-subtle: #eae1d8;
   --warning-edge: #d5c1af;
-  --destructive-text: #c9372c;
+  --destructive-text: #bd3429;
   --destructive-subtle: #f5e1db;
   --destructive-edge: #f0c1b7;
   --info-subtle: #e5e5e1;
@@ -518,6 +518,7 @@
     height: 0;
     opacity: 0;
     overflow: clip;
+    overflow-clip-margin: 4px;
     transition:
       height 200ms var(--ease-in-out),
       opacity 200ms var(--ease-out),
